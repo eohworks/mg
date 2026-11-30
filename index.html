@@ -7,192 +7,43 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="https://use.typekit.net/pdy4ucr.css">
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/type.css">
-  <link rel="stylesheet" href="css/grid.css">
-  <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/menu.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/hero2.css">
 </head>
 <body>
-  <header class="site-header">
-    <img class="site-header__icon site-header__icon--menu" src="assets/edit.svg" alt="Menu">
-    <img class="site-header__logo" id="wordmark" src="assets/original-1row.svg" alt="" data-wordmark="original">
-    <img class="site-header__icon site-header__icon--theme" id="themeToggle" src="assets/asleep.svg" alt="Switch to dark mode">
-  </header>
-  <section class="hero">
-    <div class="hero__image">
-      <img src="assets/hexagon-bottle.png" alt="">
+  <section class="hero2" id="hero2">
+    <div class="hero2__image hero2__image--model"><img src="assets/hero2/model.png" alt=""></div>
+    <div class="hero2__image hero2__image--bottles"><img src="assets/hero2/bottles.png" alt=""></div>
+
+    <button class="hero2__tag" type="button" id="hero2Tag" aria-label="Menu">
+      <img src="assets/hero2/menu-toggle.svg" alt="">
+    </button>
+
+    <div class="hero2__badge">
+      <img class="hero2__wordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
     </div>
-    <div class="hero__image">
-      <img src="assets/hero-r.jpeg" alt="">
-    </div>
-    <img class="hero__hexagon" src="assets/wheel-hexagon.svg" alt="" style="display: none;">
-    <div class="hero__wheel-wrap" id="wheelWrap">
-      <img class="hero__wheel is-glass-active" id="wheel" src="assets/monogram-m.svg" alt="" data-wheel="monogram-m">
-      <div class="hero__wheel-glass is-glass-active" id="wheelGlass" aria-hidden="true" style="mask-image:url(assets/monogram-m.svg); -webkit-mask-image:url(assets/monogram-m.svg);"></div>
-    </div>
-    <nav class="menu" id="menu" hidden>
-      <div class="menu__section">
-        <p class="menu__heading">WORDMARK</p>
-        <div class="menu__group" hidden>
-          <p class="menu__group-label">MODERN</p>
-          <button class="menu__row" type="button" data-wordmark-option="modern-v1">v. 1</button>
-          <button class="menu__row" type="button" data-wordmark-option="modern-v2">v. 2</button>
-        </div>
-        <div class="menu__group">
-          <p class="menu__group-label">GOTHIC</p>
-          <button class="menu__row menu__row--active" type="button" data-wordmark-option="original" data-asset="assets/original-1row.svg" data-mark-asset="assets/original-2row.svg" data-mark-dark="true">Original<img class="menu__row-view" src="assets/view-icon.svg" alt=""></button>
-          <button class="menu__row" type="button" data-wordmark-option="original-mono" data-asset="assets/original-mono-1row.svg" data-mark-asset="assets/original-mono-2row.svg">Original Mono</button>
-          <button class="menu__row" type="button" data-wordmark-option="geometric" data-asset="assets/geometric-1row.svg" data-mark-asset="assets/geometric-2row.svg">Geometric</button>
-          <button class="menu__row" type="button" data-wordmark-option="geometric-bold" data-asset="assets/geometric-bold.svg" data-mark-asset="assets/geometric-bold-2row.svg">Geometric Bold</button>
-        </div>
-        <div class="menu__group">
-          <p class="menu__group-label">CLASSIC</p>
-          <button class="menu__row" type="button" data-wordmark-option="classic-v1" data-asset="assets/classic-v1.svg" data-height="24" data-mark-asset="assets/classic-v1-2row.svg">V. 1</button>
-          <button class="menu__row" type="button" data-wordmark-option="classic-v1-alt" data-asset="assets/classic-v2-alt.svg" data-height="24" data-mark-asset="assets/classic-v1-alt-2row.svg">V. 1 alt.</button>
-          <button class="menu__row" type="button" data-wordmark-option="classic-v2" data-asset="assets/classic-v2.svg" data-height="24" data-mark-asset="assets/classic-v2-2row.svg">V. 2</button>
-        </div>
+
+    <button class="hero2__toggle" type="button" id="hero2Toggle" aria-expanded="false" aria-controls="hero2Menu" aria-label="Open menu">
+      <img id="hero2ToggleIcon" src="assets/hero2/theme-toggle-closed.svg" alt="">
+    </button>
+
+    <nav class="hero2__menu" id="hero2Menu" hidden>
+      <div class="hero2__menu-top">
+        <p class="hero2__menu-item">OBJECTS</p>
+        <p class="hero2__menu-item">FRAGRANCE</p>
+        <p class="hero2__menu-item">NEW IN</p>
+        <p class="hero2__menu-item">HOLIDAY</p>
       </div>
-      <div class="menu__section">
-        <p class="menu__heading">SYMBOL</p>
-        <div class="menu__group">
-          <button class="menu__row" type="button" data-wheel-option="flame" data-asset="assets/wheel-icon.svg">Flame</button>
-          <button class="menu__row" type="button" data-wheel-option="weave" data-asset="assets/wheel-weave.svg">Weave</button>
-          <button class="menu__row" type="button" data-wheel-option="monogram" data-asset="assets/monogram.svg">Monogram MG</button>
-          <button class="menu__row menu__row--active" type="button" data-wheel-option="monogram-m" data-asset="assets/monogram-m.svg">Monogram M<img class="menu__row-view" src="assets/view-icon.svg" alt=""></button>
-          <button class="menu__row menu__row--toggle" type="button" id="hexagonToggle">Hexagon<img class="menu__row-toggle-icon" id="hexagonToggleIcon" src="assets/toggle-off.svg" alt=""></button>
-        </div>
+
+      <div class="hero2__menu-spacer" aria-hidden="true"></div>
+
+      <img class="hero2__mark" src="assets/hero2/mark.png" alt="" aria-hidden="true">
+
+      <div class="hero2__menu-bottom">
+        <p class="hero2__menu-item">ABOUT M.G.</p>
       </div>
     </nav>
   </section>
 
-  <section class="quote">
-    <p class="quote__text">&ldquo;A home is never merely a place. It is the quiet expression of a way of living.&rdquo;</p>
-    <p class="quote__attribution">&mdash; BEN GORHAM</p>
-  </section>
-
-  <div class="ad-grid-wrap">
-    <section class="ad-grid" id="adGrid">
-      <div class="ad-spacer" aria-hidden="true"></div>
-      <article class="ad"><img src="assets/ad-1.png" alt=""></article>
-      <article class="ad"><img src="assets/ad-2.png" alt=""></article>
-      <article class="ad"><img src="assets/ad-3.png" alt=""></article>
-      <article class="ad"><img src="assets/ad-4.jpeg" alt=""></article>
-      <article class="ad"><img src="assets/ad-5.jpeg" alt=""></article>
-      <article class="ad"><img src="assets/ad-6.jpeg" alt=""></article>
-      <div class="ad-spacer" aria-hidden="true"></div>
-    </section>
-    <img class="ad-grid__mark is-dark-source" id="adGridMark" src="assets/original-2row.svg" alt="">
-  </div>
-  <div class="ad-nav" id="adNav">
-    <button class="ad-nav__dot" type="button" aria-label="Go to ad 1"></button>
-    <button class="ad-nav__dot ad-nav__dot--active" type="button" aria-label="Go to ad 2"></button>
-    <button class="ad-nav__dot" type="button" aria-label="Go to ad 3"></button>
-    <button class="ad-nav__dot" type="button" aria-label="Go to ad 4"></button>
-    <button class="ad-nav__dot" type="button" aria-label="Go to ad 5"></button>
-    <button class="ad-nav__dot" type="button" aria-label="Go to ad 6"></button>
-  </div>
-
-  <section class="product-grid">
-    <article class="product-card-sm">
-      <div class="product-card-sm__image"><img src="assets/product-1.jpg" alt=""><img class="product-card-sm__image-hexagon" src="assets/product-1-hover.jpeg" alt=""></div>
-      <div class="product-card-sm__nav"><span class="product-card-sm__nav-line"></span></div>
-      <div class="product-card-sm__info">
-        <div class="product-card-sm__category-row">
-          <p class="product-card-sm__category">Category</p>
-          <img class="product-card-sm__bookmark" src="assets/bookmark-icon.svg" alt="">
-        </div>
-        <p class="product-card-sm__name">Product Name</p>
-        <p class="product-card-sm__price">$ 0.000</p>
-      </div>
-    </article>
-    <article class="product-card-sm">
-      <div class="product-card-sm__image"><img src="assets/product-2.jpg" alt=""></div>
-      <div class="product-card-sm__info">
-        <div class="product-card-sm__category-row">
-          <p class="product-card-sm__category">Category</p>
-          <img class="product-card-sm__bookmark" src="assets/bookmark-icon.svg" alt="">
-        </div>
-        <p class="product-card-sm__name">Product Name</p>
-        <p class="product-card-sm__price">$ 0.000</p>
-      </div>
-    </article>
-    <article class="product-card-sm">
-      <div class="product-card-sm__image"><img src="assets/product-3.jpg" alt=""></div>
-      <div class="product-card-sm__info">
-        <div class="product-card-sm__category-row">
-          <p class="product-card-sm__category">Category</p>
-          <img class="product-card-sm__bookmark" src="assets/bookmark-icon.svg" alt="">
-        </div>
-        <p class="product-card-sm__name">Product Name</p>
-        <p class="product-card-sm__price">$ 0.000</p>
-      </div>
-    </article>
-    <article class="product-card-sm">
-      <div class="product-card-sm__image"><img src="assets/product-4.jpg" alt=""><img class="product-card-sm__image-hexagon" src="assets/product-4-hover.jpeg" alt=""></div>
-      <div class="product-card-sm__nav"><span class="product-card-sm__nav-line"></span></div>
-      <div class="product-card-sm__info">
-        <div class="product-card-sm__category-row">
-          <p class="product-card-sm__category">Category</p>
-          <img class="product-card-sm__bookmark" src="assets/bookmark-icon.svg" alt="">
-        </div>
-        <p class="product-card-sm__name">Product Name</p>
-        <p class="product-card-sm__price">$ 0.000</p>
-      </div>
-    </article>
-    <article class="product-card-sm">
-      <div class="product-card-sm__image"><img src="assets/product-5.jpg" alt=""><img class="product-card-sm__image-hexagon" src="assets/product-5-hover.jpeg" alt=""></div>
-      <div class="product-card-sm__nav"><span class="product-card-sm__nav-line"></span></div>
-      <div class="product-card-sm__info">
-        <div class="product-card-sm__category-row">
-          <p class="product-card-sm__category">Category</p>
-          <img class="product-card-sm__bookmark" src="assets/bookmark-icon.svg" alt="">
-        </div>
-        <p class="product-card-sm__name">Product Name</p>
-        <p class="product-card-sm__price">$ 0.000</p>
-      </div>
-    </article>
-    <article class="product-card-sm">
-      <div class="product-card-sm__image"><img src="assets/product-6.jpg" alt=""><img class="product-card-sm__image-hexagon" src="assets/product-6-hover.jpeg" alt=""></div>
-      <div class="product-card-sm__nav"><span class="product-card-sm__nav-line"></span></div>
-      <div class="product-card-sm__info">
-        <div class="product-card-sm__category-row">
-          <p class="product-card-sm__category">Category</p>
-          <img class="product-card-sm__bookmark" src="assets/bookmark-icon.svg" alt="">
-        </div>
-        <p class="product-card-sm__name">Product Name</p>
-        <p class="product-card-sm__price">$ 0.000</p>
-      </div>
-    </article>
-  </section>
-
-  <div class="footer-mark-wrap">
-    <img class="footer-mark is-dark-source" id="footerMark" src="assets/original-2row.svg" alt="">
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__links">
-      <p>SHIPPING TO: SWEDEN</p>
-      <p>HELP</p>
-      <p>LEGAL</p>
-      <p>FOLLOW</p>
-    </div>
-    <div class="site-footer__subscribe">
-      <p class="site-footer__subscribe-label">SUBSCRIBE</p>
-      <div class="site-footer__email">
-        <input type="email" placeholder="Email">
-        <img class="site-footer__email-submit" src="assets/email-submit-icon.svg" alt="Submit">
-      </div>
-      <p class="site-footer__subscribe-copy">Sign up to stay connected with Mera Gaar Ltd.</p>
-    </div>
-  </footer>
-
-  <script src="js/wheel-spin.js"></script>
-  <script src="js/wheel-parallax.js"></script>
-  <script src="js/menu.js"></script>
-  <script src="js/ad-carousel.js"></script>
-  <script src="js/header-scroll.js"></script>
-  <script src="js/theme-toggle.js"></script>
-  <script src="js/product-swipe.js"></script>
+  <script src="js/hero2.js"></script>
 </body>
 </html>
