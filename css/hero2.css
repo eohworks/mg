@@ -20,28 +20,6 @@
   display: block;
 }
 
-.hero2__tag {
-  position: absolute;
-  left: 146px;
-  top: 272px;
-  width: 12px;
-  height: 6.78223px;
-  border: none;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.hero2__tag img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.hero2.is-menu-open .hero2__tag {
-  display: none;
-}
-
 .hero2__badge {
   position: fixed;
   top: 18px;
@@ -186,10 +164,6 @@
 
   .hero2-footer-space {
     height: 27.16vh;
-  }
-
-  .hero2__tag {
-    display: none;
   }
 
   .hero2__badge {

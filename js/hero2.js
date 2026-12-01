@@ -2,7 +2,6 @@
   var hero = document.getElementById("hero2");
   var toggle = document.getElementById("hero2Toggle");
   var toggleIcon = document.getElementById("hero2ToggleIcon");
-  var tag = document.getElementById("hero2Tag");
   var menu = document.getElementById("hero2Menu");
 
   if (!hero || !toggle || !toggleIcon || !menu) return;
@@ -19,10 +18,4 @@
   toggle.addEventListener("click", function () {
     setOpen(menu.hidden);
   });
-
-  if (tag) {
-    tag.addEventListener("click", function () {
-      setOpen(menu.hidden);
-    });
-  }
 })();
