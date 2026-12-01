@@ -31,10 +31,6 @@
   align-items: flex-end;
 }
 
-.hero2__menu-widget.is-open {
-  bottom: 18px;
-}
-
 .hero2__wordmark-card {
   position: relative;
   flex: none;
@@ -104,9 +100,9 @@
 }
 
 .hero2__menu-spacer {
-  flex: 1 1 auto;
+  flex: none;
   width: 100%;
-  min-height: var(--space-3);
+  height: var(--space-6);
 }
 
 .hero2__menu-bottom {
