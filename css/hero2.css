@@ -29,6 +29,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.15s ease;
+}
+
+.hero2__menu-widget.is-footer-visible {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero2__wordmark-card {

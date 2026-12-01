@@ -19,4 +19,13 @@
   toggle.addEventListener("click", function () {
     setOpen(foldout.hidden);
   });
+
+  var footer = document.querySelector(".site-footer");
+
+  if (footer && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      widget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
+    });
+    observer.observe(footer);
+  }
 })();
