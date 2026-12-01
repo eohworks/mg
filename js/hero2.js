@@ -1,21 +1,22 @@
 (function () {
-  var hero = document.getElementById("hero2");
+  var widget = document.getElementById("hero2Menu");
   var toggle = document.getElementById("hero2Toggle");
   var toggleIcon = document.getElementById("hero2ToggleIcon");
-  var menu = document.getElementById("hero2Menu");
+  var foldout = document.getElementById("hero2Foldout");
 
-  if (!hero || !toggle || !toggleIcon || !menu) return;
+  if (!widget || !toggle || !toggleIcon || !foldout) return;
 
   function setOpen(isOpen) {
-    menu.hidden = !isOpen;
-    hero.classList.toggle("is-menu-open", isOpen);
+    foldout.hidden = !isOpen;
+    widget.classList.toggle("is-open", isOpen);
     toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     toggleIcon.src = isOpen
-      ? "assets/hero2/theme-toggle-open.svg"
-      : "assets/hero2/theme-toggle-closed.svg";
+      ? "assets/hero2/close-icon.svg"
+      : "assets/hero2/menu-icon.svg";
   }
 
   toggle.addEventListener("click", function () {
-    setOpen(menu.hidden);
+    setOpen(foldout.hidden);
   });
 })();

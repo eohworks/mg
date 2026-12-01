@@ -20,97 +20,103 @@
   display: block;
 }
 
-.hero2__badge {
+.hero2__menu-widget {
   position: fixed;
   top: 18px;
   right: 18px;
+  z-index: 1;
+  width: 192px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-height: calc(100vh - 36px);
+}
+
+.hero2__wordmark-card {
+  position: relative;
+  flex: none;
   width: 192px;
   height: 192px;
-  z-index: 1;
   background: var(--color-bg);
   opacity: 0.9;
-  overflow: hidden;
 }
 
 .hero2__wordmark {
   position: absolute;
-  left: 19px;
-  top: 22px;
+  left: 17px;
+  top: 24px;
   width: 158px;
   height: 144px;
   display: block;
 }
 
-.hero2__toggle {
-  position: fixed;
-  top: 195px;
-  right: 96px;
-  z-index: 3;
-  width: 30px;
-  height: 30px;
+.hero2__icon-row {
+  flex: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  margin-top: 1px;
+  box-sizing: border-box;
   border: none;
   background: none;
-  padding: 0;
-  border-radius: 50%;
-  overflow: hidden;
   cursor: pointer;
 }
 
-@media (min-width: 768px) {
-  .hero2__toggle {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-  }
-
-  .hero2__badge:hover + .hero2__toggle,
-  .hero2__toggle:focus-visible,
-  .hero2.is-menu-open .hero2__toggle {
-    opacity: 1;
-    pointer-events: auto;
-  }
+.hero2__menu-widget.is-open .hero2__icon-row {
+  background: var(--color-bg);
+  opacity: 0.85;
 }
 
-.hero2__toggle img {
-  width: 100%;
-  height: 100%;
+.hero2__icon-row img {
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
-.hero2__menu {
-  position: fixed;
-  top: 211px;
-  right: 18px;
-  bottom: 19px;
-  width: 192px;
-  z-index: 1;
-  background: var(--color-bg);
-  opacity: 0.9;
-  overflow: hidden;
+.hero2__foldout {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-6) var(--space-3) var(--space-3);
-  box-sizing: border-box;
 }
 
-.hero2__menu-spacer {
-  flex: 1 1 auto;
-}
-
-.hero2__menu[hidden] {
+.hero2__foldout[hidden] {
   display: none;
 }
 
 .hero2__menu-top {
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   width: 100%;
+  padding: var(--space-3) 0;
+  box-sizing: border-box;
+  background: var(--color-bg);
+  opacity: 0.85;
+}
+
+.hero2__menu-spacer {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: var(--space-3);
 }
 
 .hero2__menu-bottom {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
   width: 100%;
+  padding: var(--space-3) 0;
+  box-sizing: border-box;
+  background: var(--color-bg);
+  opacity: 0.85;
 }
 
 .hero2__menu-item {
@@ -121,13 +127,13 @@
   letter-spacing: 1.2px;
   text-align: center;
   color: var(--color-text);
+  width: 100%;
 }
 
 .hero2__mark {
   display: block;
-  width: 35.527px;
-  height: 58.62px;
-  margin: 0 auto 18px;
+  width: 36px;
+  height: 60px;
   flex: none;
 }
 
@@ -181,31 +187,24 @@
     height: 27.16vh;
   }
 
-  .hero2__badge {
+  .hero2__menu-widget {
+    width: 174px;
+  }
+
+  .hero2__wordmark-card {
     width: 174px;
     height: 174px;
   }
 
   .hero2__wordmark {
-    left: 17px;
-    top: 20px;
+    left: 16px;
+    top: 22px;
     width: 143px;
     height: 130px;
   }
 
-  .hero2__toggle {
-    top: 177px;
-    right: 90px;
-  }
-
-  .hero2__menu {
-    top: 193px;
-    bottom: 19px;
-    width: 174px;
-  }
-
   .hero2__mark {
-    width: 32.197px;
-    height: 53.125px;
+    width: 33px;
+    height: 54px;
   }
 }

@@ -13,30 +13,31 @@
   <section class="hero2" id="hero2">
     <div class="hero2__image"><img src="assets/hero2/hero.jpg" alt=""></div>
 
-    <div class="hero2__badge">
-      <img class="hero2__wordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
+    <div class="hero2__menu-widget" id="hero2Menu">
+      <div class="hero2__wordmark-card">
+        <img class="hero2__wordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
+      </div>
+
+      <button class="hero2__icon-row" type="button" id="hero2Toggle" aria-expanded="false" aria-controls="hero2Foldout" aria-label="Open menu">
+        <img id="hero2ToggleIcon" src="assets/hero2/menu-icon.svg" alt="">
+      </button>
+
+      <nav class="hero2__foldout" id="hero2Foldout" hidden>
+        <div class="hero2__menu-top">
+          <p class="hero2__menu-item">OBJECTS</p>
+          <p class="hero2__menu-item">FRAGRANCE</p>
+          <p class="hero2__menu-item">NEW IN</p>
+          <p class="hero2__menu-item">HOLIDAY</p>
+        </div>
+
+        <div class="hero2__menu-spacer" aria-hidden="true"></div>
+
+        <div class="hero2__menu-bottom">
+          <img class="hero2__mark" src="assets/hero2/mark.svg" alt="" aria-hidden="true">
+          <p class="hero2__menu-item">ABOUT</p>
+        </div>
+      </nav>
     </div>
-
-    <button class="hero2__toggle" type="button" id="hero2Toggle" aria-expanded="false" aria-controls="hero2Menu" aria-label="Open menu">
-      <img id="hero2ToggleIcon" src="assets/hero2/theme-toggle-closed.svg" alt="">
-    </button>
-
-    <nav class="hero2__menu" id="hero2Menu" hidden>
-      <div class="hero2__menu-top">
-        <p class="hero2__menu-item">OBJECTS</p>
-        <p class="hero2__menu-item">FRAGRANCE</p>
-        <p class="hero2__menu-item">NEW IN</p>
-        <p class="hero2__menu-item">HOLIDAY</p>
-      </div>
-
-      <div class="hero2__menu-spacer" aria-hidden="true"></div>
-
-      <img class="hero2__mark" src="assets/hero2/door.svg" alt="" aria-hidden="true">
-
-      <div class="hero2__menu-bottom">
-        <p class="hero2__menu-item">ABOUT</p>
-      </div>
-    </nav>
   </section>
 
   <section class="hero2-duo">
