@@ -93,23 +93,28 @@
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
+  flex-wrap: nowrap;
   align-items: flex-end;
   justify-content: center;
   gap: var(--space-6);
 }
 
 .site-footer__brand-mark {
-  width: 54.73px;
-  height: 86px;
+  flex: 0 1 54.73px;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: 56 / 88;
   display: block;
-  flex: none;
 }
 
 .site-footer__brand-word {
-  height: 46.59px;
+  flex: 0 1 119px;
+  min-width: 0;
   width: auto;
+  height: auto;
+  aspect-ratio: 119 / 46.59;
   display: block;
-  flex: none;
 }
 
 @media (min-width: 768px) {
@@ -142,14 +147,5 @@
     flex-basis: 100%;
     padding-top: var(--space-6);
     gap: var(--space-6);
-  }
-
-  .site-footer__brand-mark {
-    width: 53.47px;
-    height: 84.03px;
-  }
-
-  .site-footer__brand-word {
-    height: 45.52px;
   }
 }
