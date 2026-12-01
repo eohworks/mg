@@ -99,12 +99,6 @@
   opacity: 0.85;
 }
 
-.hero2__menu-spacer {
-  flex: none;
-  width: 100%;
-  height: var(--space-6);
-}
-
 .hero2__menu-bottom {
   flex: none;
   display: flex;
