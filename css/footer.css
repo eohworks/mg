@@ -127,11 +127,6 @@
     border-bottom: none;
   }
 
-  .site-footer__col {
-    padding-bottom: var(--space-3);
-    border-bottom: 1px dashed var(--color-text);
-  }
-
   .site-footer__col-title {
     cursor: pointer;
   }
