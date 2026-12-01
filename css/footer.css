@@ -9,7 +9,6 @@
   display: flex;
   gap: var(--space-3);
   padding-bottom: var(--space-6);
-  border-bottom: 1px dashed var(--color-text);
 }
 
 .site-footer__col {
@@ -25,10 +24,14 @@
   width: 100%;
   margin: 0;
   padding: var(--space-2);
+  padding-bottom: calc(var(--space-2) + 1px);
   box-sizing: border-box;
   border: none;
-  border-bottom: 1px dashed var(--color-text);
-  background: none;
+  background-color: transparent;
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
   font-family: inherit;
   font-weight: 600;
   font-size: 12px;
@@ -124,7 +127,6 @@
   .site-footer__links {
     flex-direction: column;
     padding-bottom: 0;
-    border-bottom: none;
   }
 
   .site-footer__col-title {
