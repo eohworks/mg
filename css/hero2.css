@@ -56,6 +56,21 @@
   cursor: pointer;
 }
 
+@media (min-width: 768px) {
+  .hero2__toggle {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .hero2__badge:hover + .hero2__toggle,
+  .hero2__toggle:focus-visible,
+  .hero2.is-menu-open .hero2__toggle {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 .hero2__toggle img {
   width: 100%;
   height: 100%;
