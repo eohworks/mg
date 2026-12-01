@@ -25,6 +25,9 @@ body {
   --grey-4: #ebebeb;
   --grey-5: #ffffff;
 
+  /* Brand primitive — not yet wired into any --color-* token */
+  --brand-red: #c54949;
+
   /* Theme — light (default) */
   --color-bg: var(--grey-5);
   --color-text: var(--grey-0);
