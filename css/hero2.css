@@ -161,12 +161,6 @@
   display: block;
 }
 
-.hero2-footer-space {
-  width: 100vw;
-  height: 34.33vh;
-  background: var(--color-bg);
-}
-
 @media (max-width: 767px) {
   .hero2-duo {
     flex-direction: column;
@@ -174,10 +168,6 @@
 
   .hero2-wide {
     height: 100vh;
-  }
-
-  .hero2-footer-space {
-    height: 27.16vh;
   }
 
   .hero2__menu-widget {

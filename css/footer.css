@@ -1,0 +1,135 @@
+.site-footer {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-6) 18px;
+  background: var(--color-bg);
+}
+
+.site-footer__links {
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px dashed var(--color-text);
+}
+
+.site-footer__col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.site-footer__col-title {
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  border-bottom: 1px dashed var(--color-text);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.72px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.site-footer__col-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer__col-body p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.84px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) 0;
+  padding-top: var(--space-6);
+}
+
+.site-footer__country,
+.site-footer__copyright {
+  flex: none;
+  margin: 0;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 0.72px;
+  color: var(--color-text);
+}
+
+.site-footer__country {
+  order: 1;
+}
+
+.site-footer__copyright {
+  order: 3;
+  text-align: right;
+}
+
+.site-footer__brand {
+  order: 2;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 42px;
+}
+
+.site-footer__brand-mark {
+  width: 52.12px;
+  height: 86px;
+  display: block;
+  flex: none;
+}
+
+.site-footer__brand-word {
+  height: 46.59px;
+  width: auto;
+  display: block;
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .site-footer__links {
+    flex-direction: column;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .site-footer__col {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px dashed var(--color-text);
+  }
+
+  .site-footer__copyright {
+    order: 2;
+  }
+
+  .site-footer__brand {
+    order: 3;
+    flex-basis: 100%;
+    padding-top: var(--space-6);
+    gap: 41px;
+  }
+
+  .site-footer__brand-mark {
+    width: 50.92px;
+    height: 84.03px;
+  }
+
+  .site-footer__brand-word {
+    height: 45.52px;
+  }
+}
