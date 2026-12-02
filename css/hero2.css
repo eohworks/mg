@@ -131,6 +131,10 @@
   width: 100%;
 }
 
+.hero2__menu-item:hover {
+  font-weight: 600;
+}
+
 .hero2__mark {
   display: block;
   width: 36px;
