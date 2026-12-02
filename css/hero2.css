@@ -34,6 +34,7 @@
   margin: 0;
   font-weight: 600;
   font-size: var(--font-size-0);
+  letter-spacing: 0.06em;
   color: var(--grey-5);
 }
 
