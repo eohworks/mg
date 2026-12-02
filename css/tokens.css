@@ -17,6 +17,8 @@ body {
   --space-5: 30px;
   --space-6: 36px;
 
+  --font-size-0: 0.875rem; /* 14px — base */
+
   /* Neutral greyscale, 6 steps */
   --grey-0: #000000;
   --grey-1: #a0a0a0;
