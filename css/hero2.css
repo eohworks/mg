@@ -89,6 +89,10 @@
   pointer-events: none;
 }
 
+.hero2__menu-widget.is-scrolled:not(.is-open) .hero2__icon-extra {
+  display: none;
+}
+
 .hero2__wordmark-card {
   position: relative;
   flex: none;

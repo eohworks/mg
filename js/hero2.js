@@ -46,4 +46,11 @@
     });
     observer.observe(footer);
   }
+
+  function updateScrolled() {
+    widget.classList.toggle("is-scrolled", window.scrollY > 0);
+  }
+
+  window.addEventListener("scroll", updateScrolled, { passive: true });
+  updateScrolled();
 })();
