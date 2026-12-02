@@ -33,7 +33,7 @@
   background-repeat: repeat-x;
   background-position: left bottom;
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.72px;
   text-align: center;
@@ -51,7 +51,7 @@
 
 .site-footer__col-body p {
   margin: 0;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 0.84px;
@@ -72,7 +72,7 @@
 .site-footer__copyright {
   flex: none;
   margin: 0;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 12px;
   line-height: 15px;
   letter-spacing: 0.72px;
