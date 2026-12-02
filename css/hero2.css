@@ -73,7 +73,7 @@
 
 .hero2__menu-widget.is-open .hero2__icon-row {
   background: var(--color-bg);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .hero2__icon-row img {
@@ -104,7 +104,7 @@
   padding: var(--space-3) 0;
   box-sizing: border-box;
   background: var(--color-bg);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .hero2__menu-bottom {
@@ -117,7 +117,7 @@
   padding: var(--space-3) 0;
   box-sizing: border-box;
   background: var(--color-bg);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .hero2__menu-item {
