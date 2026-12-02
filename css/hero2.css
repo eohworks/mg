@@ -245,6 +245,10 @@
 }
 
 @media (max-width: 767px) {
+  .hero2__topleft {
+    flex-direction: column;
+  }
+
   .hero2-duo {
     flex-direction: column;
   }
