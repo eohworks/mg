@@ -56,7 +56,7 @@
   line-height: 20px;
   letter-spacing: 0.84px;
   text-align: center;
-  color: var(--color-text);
+  color: var(--grey-1);
 }
 
 .site-footer__bottom {
