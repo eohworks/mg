@@ -33,7 +33,7 @@
 .hero2__topleft-item {
   margin: 0;
   font-weight: 400;
-  font-size: var(--font-size-0);
+  font-size: var(--font-size--1);
   letter-spacing: 0.06em;
   color: var(--grey-5);
 }
