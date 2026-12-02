@@ -129,6 +129,7 @@
   text-align: center;
   color: var(--color-text);
   width: 100%;
+  cursor: pointer;
 }
 
 .hero2__menu-item:hover {
