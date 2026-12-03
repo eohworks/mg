@@ -284,9 +284,8 @@
     left: var(--space-4);
     right: var(--space-4);
     z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(18, 1fr);
-    gap: var(--space-3);
+    display: flex;
+    gap: 18px;
     opacity: 0.95;
     transition: opacity 0.15s ease, background-color 0.15s ease;
   }
@@ -301,9 +300,9 @@
   }
 
   .hero2__wide-col {
-    grid-column: span 3;
-    aspect-ratio: 1;
-    min-width: 0;
+    flex: 0 0 192px;
+    width: 192px;
+    height: 192px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -311,6 +310,11 @@
     justify-content: flex-start;
     padding: var(--space-4);
     opacity: 0.85;
+  }
+
+  .hero2__wide-col:nth-child(5) {
+    flex: 1 1 auto;
+    width: auto;
   }
 
   .hero2__wide-toggle {
