@@ -285,3 +285,119 @@
     height: 54px;
   }
 }
+
+.hero2__menu-wide {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero2__menu-widget {
+    display: none;
+  }
+
+  .hero2__menu-wide {
+    position: fixed;
+    top: var(--space-4);
+    left: var(--space-4);
+    right: var(--space-4);
+    z-index: 1;
+    height: 192px;
+    display: flex;
+    gap: var(--space-3);
+    opacity: 0.95;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  .hero2__menu-wide.is-open {
+    background: var(--color-bg);
+  }
+
+  .hero2__menu-wide.is-footer-visible {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero2__wide-col {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--space-4);
+    opacity: 0.85;
+  }
+
+  .hero2__wide-toggle {
+    align-items: center;
+    border: none;
+    background: none;
+    padding: var(--space-4);
+    cursor: pointer;
+  }
+
+  .hero2__wide-toggle img {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .hero2__wide-category {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .hero2__wide-category[hidden] {
+    display: none;
+  }
+
+  .hero2__wide-heading,
+  .hero2__wide-item {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1.4px;
+    color: var(--color-text);
+    text-align: left;
+  }
+
+  .hero2__wide-about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .hero2__wide-about[hidden] {
+    display: none;
+  }
+
+  .hero2__wide-about .hero2__wide-heading {
+    text-align: center;
+    width: 100%;
+  }
+
+  .hero2__wide-mark {
+    width: 48px;
+    height: 76px;
+    display: block;
+  }
+
+  .hero2__wide-brand {
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    opacity: 0.95;
+  }
+
+  .hero2__wide-wordmark {
+    width: 158px;
+    height: 144px;
+    display: block;
+  }
+}

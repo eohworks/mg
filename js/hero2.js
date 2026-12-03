@@ -38,11 +38,39 @@
     setOpen(foldout.hidden);
   });
 
+  var wideWidget = document.getElementById("hero2MenuWide");
+  var wideToggle = document.getElementById("hero2WideToggle");
+  var wideToggleIcon = document.getElementById("hero2WideToggleIcon");
+  var wideObjects = document.getElementById("hero2WideObjects");
+  var wideFragrance = document.getElementById("hero2WideFragrance");
+  var wideAbout = document.getElementById("hero2WideAbout");
+
+  if (wideWidget && wideToggle && wideToggleIcon && wideObjects && wideFragrance && wideAbout) {
+    function setWideOpen(isOpen) {
+      wideObjects.hidden = !isOpen;
+      wideFragrance.hidden = !isOpen;
+      wideAbout.hidden = !isOpen;
+      wideWidget.classList.toggle("is-open", isOpen);
+      wideToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      wideToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      wideToggleIcon.src = isOpen
+        ? "assets/hero2/close-icon.svg"
+        : "assets/hero2/menu-icon.svg";
+    }
+
+    wideToggle.addEventListener("click", function () {
+      setWideOpen(wideObjects.hidden);
+    });
+  }
+
   var footer = document.querySelector(".site-footer");
 
   if (footer && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
       widget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
+      if (wideWidget) {
+        wideWidget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
+      }
     });
     observer.observe(footer);
   }
