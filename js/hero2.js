@@ -79,12 +79,37 @@
       wideMobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       wideMobileToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       wideMobileToggleIcon.src = isOpen
-        ? "assets/hero2/menu-icon-dark.svg"
+        ? "assets/hero2/close-icon.svg"
         : "assets/hero2/menu-icon.svg";
     }
 
     wideMobileToggle.addEventListener("click", function () {
       setWideMobileOpen(wideMobileObjects.hidden);
+    });
+  }
+
+  var wideTabletWidget = document.getElementById("hero2MenuWideTablet");
+  var wideTabletToggle = document.getElementById("hero2WideTabletToggle");
+  var wideTabletToggleIcon = document.getElementById("hero2WideTabletToggleIcon");
+  var wideTabletObjects = document.getElementById("hero2WideTabletObjects");
+  var wideTabletFragrance = document.getElementById("hero2WideTabletFragrance");
+  var wideTabletAbout = document.getElementById("hero2WideTabletAbout");
+
+  if (wideTabletWidget && wideTabletToggle && wideTabletToggleIcon && wideTabletObjects && wideTabletFragrance && wideTabletAbout) {
+    function setWideTabletOpen(isOpen) {
+      wideTabletObjects.hidden = !isOpen;
+      wideTabletFragrance.hidden = !isOpen;
+      wideTabletAbout.hidden = !isOpen;
+      wideTabletWidget.classList.toggle("is-open", isOpen);
+      wideTabletToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      wideTabletToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      wideTabletToggleIcon.src = isOpen
+        ? "assets/hero2/close-icon.svg"
+        : "assets/hero2/menu-icon.svg";
+    }
+
+    wideTabletToggle.addEventListener("click", function () {
+      setWideTabletOpen(wideTabletObjects.hidden);
     });
   }
 
@@ -98,6 +123,9 @@
       }
       if (wideMobileWidget) {
         wideMobileWidget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
+      }
+      if (wideTabletWidget) {
+        wideTabletWidget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
       }
     });
     observer.observe(footer);
