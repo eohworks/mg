@@ -486,7 +486,9 @@
   }
 
   .hero2__menu-wide-mobile.is-open {
+    bottom: 0;
     background: var(--color-bg);
+    align-content: start;
   }
 
   .hero2__menu-wide-mobile.is-footer-visible {
