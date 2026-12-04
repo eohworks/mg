@@ -423,13 +423,15 @@
 
   .hero2__menu-wide-mobile {
     position: fixed;
-    top: var(--space-3);
-    left: var(--space-3);
-    right: var(--space-3);
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
+    padding: var(--space-3);
+    box-sizing: border-box;
     opacity: 0.95;
     transition: opacity 0.15s ease, background-color 0.15s ease;
   }
@@ -472,7 +474,7 @@
   .hero2__wide-mobile-brand {
     align-items: center;
     justify-content: center;
-    padding: var(--space-3);
+    padding: 0 var(--space-3);
     background: var(--color-bg);
     opacity: 0.95;
   }
@@ -482,8 +484,8 @@
   }
 
   .hero2__wide-mobile-wordmark {
-    width: 137px;
-    height: 126px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     display: block;
   }
