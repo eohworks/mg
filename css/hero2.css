@@ -352,14 +352,8 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: var(--space-4);
+    padding: 0;
     opacity: 0.85;
-  }
-
-  .hero2__wide-col:nth-child(1) {
-    flex: 0 0 auto;
-    width: auto;
-    height: auto;
   }
 
   .hero2__wide-col:nth-child(5) {
