@@ -291,11 +291,17 @@
 .hero2__wide-heading,
 .hero2__wide-item {
   margin: 0;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 14px;
   letter-spacing: 1.4px;
   color: var(--color-text);
   text-align: left;
+  cursor: pointer;
+}
+
+.hero2__wide-heading:hover,
+.hero2__wide-item:hover {
+  font-weight: 600;
 }
 
 .hero2__wide-about-card {
