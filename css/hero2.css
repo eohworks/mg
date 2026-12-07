@@ -557,3 +557,87 @@
     overflow: hidden;
   }
 }
+
+.hero2__bag-panel,
+.hero2__bag-panel[hidden] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero2__bag-panel:not([hidden]) {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 455px;
+    max-width: calc(100vw - var(--space-4) * 2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    box-sizing: border-box;
+    background: var(--color-bg);
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero2__bag-top {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .hero2__bag-col {
+    width: 192px;
+    height: 192px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    opacity: 0.85;
+  }
+
+  .hero2__bag-wordmark-card {
+    width: 192px;
+    height: 192px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) 0;
+    background: var(--color-bg);
+    box-shadow: inset 2px 1px 4px rgba(0, 0, 0, 0.25);
+    opacity: 0.85;
+  }
+
+  .hero2__bag-empty {
+    width: 100%;
+    box-sizing: border-box;
+    padding-top: var(--space-3);
+    border-top: 1px dashed #0d0d0d;
+    opacity: 0.85;
+  }
+
+  .hero2__bag-footer {
+    flex: 1 1 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+  }
+
+  .hero2__bag-shop {
+    width: 100%;
+    margin-top: auto;
+    padding: var(--space-2) 10px;
+    border: none;
+    background: black;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1.4px;
+    text-align: center;
+    cursor: pointer;
+  }
+}

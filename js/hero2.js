@@ -67,6 +67,23 @@
     });
   }
 
+  var bagPanel = document.getElementById("hero2BagPanel");
+  var bagClose = document.getElementById("hero2BagClose");
+
+  if (wideBag && bagPanel && bagClose) {
+    function setBagOpen(isOpen) {
+      bagPanel.hidden = !isOpen;
+    }
+
+    wideBag.addEventListener("click", function () {
+      setBagOpen(bagPanel.hidden);
+    });
+
+    bagClose.addEventListener("click", function () {
+      setBagOpen(false);
+    });
+  }
+
   var wideMobileWidget = document.getElementById("hero2MenuWideMobile");
   var wideMobileToggle = document.getElementById("hero2WideMobileToggle");
   var wideMobileToggleIcon = document.getElementById("hero2WideMobileToggleIcon");
