@@ -457,6 +457,14 @@
     align-items: flex-end;
   }
 
+  .hero2__wide-bag {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
   .hero2__wide-bag[hidden] {
     display: none;
   }
