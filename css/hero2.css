@@ -711,7 +711,7 @@
   }
 
   .hero2__wide-mobile-col.hero2__wide-bag-col .hero2__wide-bag {
+    top: 0;
     right: var(--space-3);
-    bottom: var(--space-3);
   }
 }
