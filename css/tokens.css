@@ -32,7 +32,7 @@ body {
   --brand-red: #c54949;
 
   /* Theme — light (default) */
-  --color-bg: var(--grey-5);
+  --color-bg: #faf9f6;
   --color-text: var(--grey-0);
   --color-text-muted: var(--grey-1);
   --color-label: var(--grey-2);
