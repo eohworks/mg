@@ -606,7 +606,6 @@
     justify-content: center;
     padding: var(--space-3) 0;
     background: var(--color-bg);
-    box-shadow: inset 2px 1px 4px rgba(0, 0, 0, 0.25);
     opacity: 0.85;
   }
 
@@ -616,6 +615,16 @@
     padding-top: var(--space-3);
     border-top: 1px dashed #0d0d0d;
     opacity: 0.85;
+  }
+
+  .hero2__bag-panel .hero2__wide-heading,
+  .hero2__bag-panel .hero2__wide-item {
+    cursor: default;
+  }
+
+  .hero2__bag-panel .hero2__wide-heading:hover,
+  .hero2__bag-panel .hero2__wide-item:hover {
+    font-weight: 400;
   }
 
   .hero2__bag-footer {
@@ -634,6 +643,7 @@
     border: none;
     background: black;
     color: white;
+    font-family: inherit;
     font-weight: 600;
     font-size: 14px;
     letter-spacing: 1.4px;
