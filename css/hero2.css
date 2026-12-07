@@ -693,13 +693,13 @@
   }
 
   .hero2__bag-top {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
   }
 
   .hero2__bag-col,
   .hero2__bag-wordmark-card {
-    flex: 1 1 0;
-    min-width: 0;
     width: auto;
     height: auto;
     aspect-ratio: 1;
