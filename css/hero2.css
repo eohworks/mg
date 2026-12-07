@@ -705,9 +705,13 @@
     aspect-ratio: 1;
   }
 
+  .hero2__bag-wordmark-card {
+    padding: 0 var(--space-3);
+  }
+
   .hero2__bag-wordmark-card .hero2__wide-wordmark {
-    width: 70%;
-    height: 70%;
+    width: 100%;
+    height: 100%;
   }
 
   .hero2__wide-mobile-col.hero2__wide-bag-col .hero2__wide-bag {
