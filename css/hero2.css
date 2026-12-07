@@ -454,6 +454,17 @@
   .hero2__wide-col:nth-child(5) {
     flex: 1 1 auto;
     width: auto;
+    align-items: flex-end;
+  }
+
+  .hero2__wide-bag[hidden] {
+    display: none;
+  }
+
+  .hero2__wide-bag-icon {
+    width: 24px;
+    height: 24px;
+    display: block;
   }
 
   .hero2__menu-wide.is-open .hero2__wide-brand {

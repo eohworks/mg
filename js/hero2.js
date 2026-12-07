@@ -44,12 +44,16 @@
   var wideObjects = document.getElementById("hero2WideObjects");
   var wideFragrance = document.getElementById("hero2WideFragrance");
   var wideAbout = document.getElementById("hero2WideAbout");
+  var wideBag = document.getElementById("hero2WideBag");
 
   if (wideWidget && wideToggle && wideToggleIcon && wideObjects && wideFragrance && wideAbout) {
     function setWideOpen(isOpen) {
       wideObjects.hidden = !isOpen;
       wideFragrance.hidden = !isOpen;
       wideAbout.hidden = !isOpen;
+      if (wideBag) {
+        wideBag.hidden = isOpen;
+      }
       wideWidget.classList.toggle("is-open", isOpen);
       wideToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       wideToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
