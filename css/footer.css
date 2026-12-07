@@ -1,7 +1,7 @@
 .site-footer {
   width: 100%;
   box-sizing: border-box;
-  padding: var(--space-6) var(--space-3);
+  padding: var(--space-6) var(--space-3) var(--space-3);
   background: var(--color-bg);
 }
 
