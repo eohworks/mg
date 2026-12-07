@@ -364,6 +364,24 @@
   display: block;
 }
 
+.hero2__wide-bag {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.hero2__wide-bag[hidden] {
+  display: none;
+}
+
+.hero2__wide-bag-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
 .hero2__wide-brand {
   align-items: center;
   justify-content: center;
@@ -455,24 +473,6 @@
     flex: 1 1 auto;
     width: auto;
     align-items: flex-end;
-  }
-
-  .hero2__wide-bag {
-    display: block;
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-  }
-
-  .hero2__wide-bag[hidden] {
-    display: none;
-  }
-
-  .hero2__wide-bag-icon {
-    width: 24px;
-    height: 24px;
-    display: block;
   }
 
   .hero2__menu-wide.is-open .hero2__wide-brand {
@@ -571,7 +571,85 @@
   display: none;
 }
 
-@media (min-width: 1024px) {
+.hero2__bag-top {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.hero2__bag-col {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  opacity: 0.85;
+}
+
+.hero2__bag-wordmark-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) 0;
+  background: var(--color-bg);
+  box-shadow: inset 2px 1px 4px rgba(0, 0, 0, 0.25);
+  opacity: 0.85;
+}
+
+.hero2__bag-empty {
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: var(--space-3);
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+  background-position: left top;
+  opacity: 0.85;
+}
+
+.hero2__bag-panel .hero2__wide-heading,
+.hero2__bag-panel .hero2__wide-item {
+  cursor: default;
+}
+
+.hero2__bag-panel .hero2__wide-heading:hover,
+.hero2__bag-panel .hero2__wide-item:hover {
+  font-weight: 400;
+}
+
+.hero2__bag-footer {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+}
+
+.hero2__bag-shop {
+  width: 100%;
+  margin-top: auto;
+  padding: var(--space-2) 10px;
+  border: none;
+  background: black;
+  color: white;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.hero2__wide-bag-col {
+  position: relative;
+}
+
+.hero2__wide-bag-col .hero2__wide-bag {
+  position: absolute;
+}
+
+@media (min-width: 768px) {
   .hero2__bag-panel:not([hidden]) {
     position: fixed;
     top: 0;
@@ -589,77 +667,51 @@
     box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12);
   }
 
-  .hero2__bag-top {
-    display: flex;
-    gap: var(--space-4);
-  }
-
-  .hero2__bag-col {
-    width: 192px;
-    height: 192px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    opacity: 0.85;
-  }
-
+  .hero2__bag-col,
   .hero2__bag-wordmark-card {
     width: 192px;
     height: 192px;
-    box-sizing: border-box;
+  }
+
+  .hero2__wide-about-col.hero2__wide-bag-col .hero2__wide-bag {
+    top: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero2__bag-panel:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-3) 0;
-    background: var(--color-bg);
-    box-shadow: inset 2px 1px 4px rgba(0, 0, 0, 0.25);
-    opacity: 0.85;
-  }
-
-  .hero2__bag-empty {
-    width: 100%;
-    box-sizing: border-box;
-    padding-top: var(--space-3);
-    background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
-    background-size: 3px 1px;
-    background-repeat: repeat-x;
-    background-position: left top;
-    opacity: 0.85;
-  }
-
-  .hero2__bag-panel .hero2__wide-heading,
-  .hero2__bag-panel .hero2__wide-item {
-    cursor: default;
-  }
-
-  .hero2__bag-panel .hero2__wide-heading:hover,
-  .hero2__bag-panel .hero2__wide-item:hover {
-    font-weight: 400;
-  }
-
-  .hero2__bag-footer {
-    flex: 1 1 auto;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
     flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    box-sizing: border-box;
+    background: var(--color-bg);
   }
 
-  .hero2__bag-shop {
-    width: 100%;
-    margin-top: auto;
-    padding: var(--space-2) 10px;
-    border: none;
-    background: black;
-    color: white;
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 1.4px;
-    text-align: center;
-    cursor: pointer;
+  .hero2__bag-top {
+    gap: var(--space-3);
+  }
+
+  .hero2__bag-col,
+  .hero2__bag-wordmark-card {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .hero2__bag-wordmark-card .hero2__wide-wordmark {
+    width: 70%;
+    height: 70%;
+  }
+
+  .hero2__wide-mobile-col.hero2__wide-bag-col .hero2__wide-bag {
+    right: var(--space-3);
+    bottom: var(--space-3);
   }
 }

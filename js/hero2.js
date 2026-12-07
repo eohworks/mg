@@ -69,14 +69,20 @@
 
   var bagPanel = document.getElementById("hero2BagPanel");
   var bagClose = document.getElementById("hero2BagClose");
+  var wideMobileBag = document.getElementById("hero2WideMobileBag");
+  var wideTabletBag = document.getElementById("hero2WideTabletBag");
 
-  if (wideBag && bagPanel && bagClose) {
+  if (bagPanel && bagClose) {
     function setBagOpen(isOpen) {
       bagPanel.hidden = !isOpen;
     }
 
-    wideBag.addEventListener("click", function () {
-      setBagOpen(bagPanel.hidden);
+    [wideBag, wideMobileBag, wideTabletBag].forEach(function (bagToggleEl) {
+      if (bagToggleEl) {
+        bagToggleEl.addEventListener("click", function () {
+          setBagOpen(bagPanel.hidden);
+        });
+      }
     });
 
     bagClose.addEventListener("click", function () {
@@ -96,6 +102,9 @@
       wideMobileObjects.hidden = !isOpen;
       wideMobileFragrance.hidden = !isOpen;
       wideMobileAbout.hidden = !isOpen;
+      if (wideMobileBag) {
+        wideMobileBag.hidden = isOpen;
+      }
       wideMobileWidget.classList.toggle("is-open", isOpen);
       wideMobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       wideMobileToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
@@ -121,6 +130,9 @@
       wideTabletObjects.hidden = !isOpen;
       wideTabletFragrance.hidden = !isOpen;
       wideTabletAbout.hidden = !isOpen;
+      if (wideTabletBag) {
+        wideTabletBag.hidden = isOpen;
+      }
       wideTabletWidget.classList.toggle("is-open", isOpen);
       wideTabletToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       wideTabletToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
