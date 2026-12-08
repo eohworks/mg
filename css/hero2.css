@@ -408,6 +408,20 @@
   flex-direction: row;
   align-items: flex-start;
   gap: var(--space-2);
+  transition: opacity 0.15s ease;
+}
+
+.hero2__wide-bag {
+  transition: opacity 0.15s ease;
+}
+
+.hero2__menu-wide.is-icons-hidden:not(.is-open) .hero2__wide-toggle-col,
+.hero2__menu-wide.is-icons-hidden:not(.is-open) .hero2__wide-bag,
+.hero2__menu-wide-tablet.is-icons-hidden:not(.is-open) .hero2__wide-toggle-col,
+.hero2__menu-wide-tablet.is-icons-hidden:not(.is-open) .hero2__wide-bag,
+.hero2__menu-wide-mobile.is-icons-hidden:not(.is-open) .hero2__wide-toggle-col {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero2__wide-search-toggle {

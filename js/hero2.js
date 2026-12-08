@@ -287,4 +287,31 @@
 
   window.addEventListener("scroll", updateScrolled, { passive: true });
   updateScrolled();
+
+  var wideMenus = [wideWidget, wideTabletWidget, wideMobileWidget].filter(Boolean);
+
+  if (wideMenus.length) {
+    var lastIconScrollY = window.scrollY;
+    var iconScrollTicking = false;
+
+    function updateIconsVisibility() {
+      var currentY = window.scrollY;
+      var scrollingDown = currentY > lastIconScrollY;
+      var hideIcons = scrollingDown && currentY > 40;
+
+      wideMenus.forEach(function (el) {
+        el.classList.toggle("is-icons-hidden", hideIcons);
+      });
+
+      lastIconScrollY = currentY;
+      iconScrollTicking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!iconScrollTicking) {
+        window.requestAnimationFrame(updateIconsVisibility);
+        iconScrollTicking = true;
+      }
+    }, { passive: true });
+  }
 })();
