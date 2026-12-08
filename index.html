@@ -50,36 +50,37 @@
     </div>
 
     <div class="hero2__menu-wide" id="hero2MenuWide">
-      <div class="hero2__wide-col">
+      <div class="hero2__wide-col hero2__wide-toggle-col">
         <button class="hero2__wide-toggle" type="button" id="hero2WideToggle" aria-expanded="false" aria-controls="hero2WideObjects hero2WideFragrance hero2WideAbout" aria-label="Open menu">
           <img id="hero2WideToggleIcon" src="assets/hero2/menu-icon.svg" alt="">
         </button>
+        <button class="hero2__wide-search-toggle" type="button" id="hero2WideSearchToggle" aria-expanded="false" aria-controls="hero2WideSearchBar" aria-label="Search">
+          <img id="hero2WideSearchToggleIcon" src="assets/hero2/wide-search-icon.svg" alt="">
+        </button>
       </div>
 
-      <div class="hero2__wide-col">
-        <div class="hero2__wide-category" id="hero2WideObjects" hidden>
-          <p class="hero2__wide-heading">OBJECTS</p>
-          <p class="hero2__wide-item">Furniture</p>
-          <p class="hero2__wide-item">Tableware</p>
-          <p class="hero2__wide-item">Ceramics</p>
+      <div class="hero2__wide-col hero2__wide-search-col">
+        <div class="hero2__wide-search-bar" id="hero2WideSearchBar" hidden>
+          <input class="hero2__wide-search-input" type="text" id="hero2WideSearchInput" placeholder="Type here to search">
+        </div>
+        <div class="hero2__wide-search-row">
+          <div class="hero2__wide-category" id="hero2WideObjects" hidden>
+            <p class="hero2__wide-heading">OBJECTS</p>
+            <p class="hero2__wide-item">Furniture</p>
+            <p class="hero2__wide-item">Tableware</p>
+            <p class="hero2__wide-item">Ceramics</p>
+          </div>
+
+          <div class="hero2__wide-category" id="hero2WideFragrance" hidden>
+            <p class="hero2__wide-heading">FRAGRANCE</p>
+            <p class="hero2__wide-item">Candles</p>
+            <p class="hero2__wide-item">Incence</p>
+            <p class="hero2__wide-item">Perfume</p>
+          </div>
         </div>
       </div>
 
-      <div class="hero2__wide-col">
-        <div class="hero2__wide-category" id="hero2WideFragrance" hidden>
-          <p class="hero2__wide-heading">FRAGRANCE</p>
-          <p class="hero2__wide-item">Candles</p>
-          <p class="hero2__wide-item">Incence</p>
-          <p class="hero2__wide-item">Perfume</p>
-        </div>
-      </div>
-
-      <div class="hero2__wide-col hero2__wide-about-col">
-        <div class="hero2__wide-about-card" id="hero2WideAbout" hidden>
-          <img class="hero2__wide-about-bg" src="assets/hero2/about-photo.jpg" alt="">
-          <p class="hero2__wide-about-label">ABOUT</p>
-        </div>
-      </div>
+      <div class="hero2__wide-col" aria-hidden="true"></div>
 
       <div class="hero2__wide-col">
         <button class="hero2__wide-bag" type="button" id="hero2WideBag" aria-label="Open bag" aria-controls="hero2BagPanel">
@@ -88,65 +89,84 @@
       </div>
 
       <div class="hero2__wide-col hero2__wide-brand">
-        <img class="hero2__wide-wordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
+        <img class="hero2__wide-wordmark" id="hero2WideWordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
+        <div class="hero2__wide-about-card" id="hero2WideAbout" hidden>
+          <img class="hero2__wide-about-bg" src="assets/hero2/about-photo.jpg" alt="">
+          <p class="hero2__wide-about-label">ABOUT</p>
+        </div>
       </div>
     </div>
 
     <div class="hero2__menu-wide-tablet" id="hero2MenuWideTablet">
-      <div class="hero2__wide-col">
+      <div class="hero2__wide-col hero2__wide-toggle-col">
         <button class="hero2__wide-toggle" type="button" id="hero2WideTabletToggle" aria-expanded="false" aria-controls="hero2WideTabletObjects hero2WideTabletFragrance hero2WideTabletAbout" aria-label="Open menu">
           <img id="hero2WideTabletToggleIcon" src="assets/hero2/menu-icon.svg" alt="">
         </button>
+        <button class="hero2__wide-search-toggle" type="button" id="hero2WideTabletSearchToggle" aria-expanded="false" aria-controls="hero2WideTabletSearchBar" aria-label="Search">
+          <img id="hero2WideTabletSearchToggleIcon" src="assets/hero2/wide-search-icon.svg" alt="">
+        </button>
       </div>
 
-      <div class="hero2__wide-col">
-        <div class="hero2__wide-category" id="hero2WideTabletObjects" hidden>
-          <p class="hero2__wide-heading">OBJECTS</p>
-          <p class="hero2__wide-item">Furniture</p>
-          <p class="hero2__wide-item">Tableware</p>
-          <p class="hero2__wide-item">Ceramics</p>
+      <div class="hero2__wide-col hero2__wide-search-col">
+        <div class="hero2__wide-search-bar" id="hero2WideTabletSearchBar" hidden>
+          <input class="hero2__wide-search-input" type="text" id="hero2WideTabletSearchInput" placeholder="Type here to search">
+        </div>
+        <div class="hero2__wide-search-row">
+          <div class="hero2__wide-category" id="hero2WideTabletObjects" hidden>
+            <p class="hero2__wide-heading">OBJECTS</p>
+            <p class="hero2__wide-item">Furniture</p>
+            <p class="hero2__wide-item">Tableware</p>
+            <p class="hero2__wide-item">Ceramics</p>
+          </div>
+
+          <div class="hero2__wide-category" id="hero2WideTabletFragrance" hidden>
+            <p class="hero2__wide-heading">FRAGRANCE</p>
+            <p class="hero2__wide-item">Candles</p>
+            <p class="hero2__wide-item">Incence</p>
+            <p class="hero2__wide-item">Perfume</p>
+          </div>
         </div>
       </div>
 
-      <div class="hero2__wide-col hero2__wide-about-col hero2__wide-bag-col">
-        <div class="hero2__wide-about-card" id="hero2WideTabletAbout" hidden>
-          <img class="hero2__wide-about-bg" src="assets/hero2/about-photo.jpg" alt="">
-          <p class="hero2__wide-about-label">ABOUT</p>
-        </div>
+      <div class="hero2__wide-col hero2__wide-tablet-bag-col" id="hero2WideTabletBagCol">
         <button class="hero2__wide-bag" type="button" id="hero2WideTabletBag" aria-label="Open bag" aria-controls="hero2BagPanel">
           <img class="hero2__wide-bag-icon" src="assets/hero2/wide-bag-icon.svg" alt="">
         </button>
       </div>
 
       <div class="hero2__wide-col hero2__wide-brand">
-        <img class="hero2__wide-wordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
-      </div>
-
-      <div class="hero2__wide-col" aria-hidden="true"></div>
-
-      <div class="hero2__wide-col">
-        <div class="hero2__wide-category" id="hero2WideTabletFragrance" hidden>
-          <p class="hero2__wide-heading">FRAGRANCE</p>
-          <p class="hero2__wide-item">Candles</p>
-          <p class="hero2__wide-item">Incence</p>
-          <p class="hero2__wide-item">Perfume</p>
+        <img class="hero2__wide-wordmark" id="hero2WideTabletWordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
+        <div class="hero2__wide-about-card" id="hero2WideTabletAbout" hidden>
+          <img class="hero2__wide-about-bg" src="assets/hero2/about-photo.jpg" alt="">
+          <p class="hero2__wide-about-label">ABOUT</p>
         </div>
       </div>
-
-      <div class="hero2__wide-col" aria-hidden="true"></div>
-
-      <div class="hero2__wide-col" aria-hidden="true"></div>
     </div>
 
     <div class="hero2__menu-wide-mobile" id="hero2MenuWideMobile">
-      <div class="hero2__wide-mobile-col">
-        <button class="hero2__wide-mobile-toggle" type="button" id="hero2WideMobileToggle" aria-expanded="false" aria-controls="hero2WideMobileObjects hero2WideMobileFragrance hero2WideMobileAbout" aria-label="Open menu">
-          <img id="hero2WideMobileToggleIcon" src="assets/hero2/menu-icon.svg" alt="">
-        </button>
+      <div class="hero2__wide-mobile-col hero2__wide-toggle-col">
+        <div class="hero2__wide-mobile-toggle-row">
+          <button class="hero2__wide-mobile-toggle" type="button" id="hero2WideMobileToggle" aria-expanded="false" aria-controls="hero2WideMobileObjects hero2WideMobileFragrance hero2WideMobileAbout" aria-label="Open menu">
+            <img id="hero2WideMobileToggleIcon" src="assets/hero2/menu-icon.svg" alt="">
+          </button>
+          <button class="hero2__wide-search-toggle" type="button" id="hero2WideMobileSearchToggle" aria-expanded="false" aria-controls="hero2WideMobileSearchBar" aria-label="Search">
+            <img id="hero2WideMobileSearchToggleIcon" src="assets/hero2/wide-search-icon.svg" alt="">
+          </button>
+          <button class="hero2__wide-bag" type="button" id="hero2WideMobileBag" aria-label="Open bag" aria-controls="hero2BagPanel">
+            <img class="hero2__wide-bag-icon" src="assets/hero2/wide-bag-icon.svg" alt="">
+          </button>
+        </div>
+        <div class="hero2__wide-search-bar" id="hero2WideMobileSearchBar" hidden>
+          <input class="hero2__wide-search-input" type="text" id="hero2WideMobileSearchInput" placeholder="Type here to search">
+        </div>
       </div>
 
       <div class="hero2__wide-mobile-col hero2__wide-mobile-brand">
-        <img class="hero2__wide-mobile-wordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
+        <img class="hero2__wide-mobile-wordmark" id="hero2WideMobileWordmark" src="assets/hero2/wordmark.svg" alt="MERA GAAR">
+        <div class="hero2__wide-about-card" id="hero2WideMobileAbout" hidden>
+          <img class="hero2__wide-about-bg" src="assets/hero2/about-photo.jpg" alt="">
+          <p class="hero2__wide-about-label">ABOUT</p>
+        </div>
       </div>
 
       <div class="hero2__wide-mobile-col">
@@ -158,25 +178,18 @@
         </div>
       </div>
 
-      <div class="hero2__wide-mobile-col hero2__wide-bag-col">
+      <div class="hero2__wide-mobile-col">
         <div class="hero2__wide-category" id="hero2WideMobileFragrance" hidden>
           <p class="hero2__wide-heading">FRAGRANCE</p>
           <p class="hero2__wide-item">Candles</p>
           <p class="hero2__wide-item">Incence</p>
           <p class="hero2__wide-item">Perfume</p>
         </div>
-        <button class="hero2__wide-bag" type="button" id="hero2WideMobileBag" aria-label="Open bag" aria-controls="hero2BagPanel">
-          <img class="hero2__wide-bag-icon" src="assets/hero2/wide-bag-icon.svg" alt="">
-        </button>
       </div>
 
-      <div class="hero2__wide-mobile-col hero2__wide-mobile-about-col">
-        <div class="hero2__wide-about-card" id="hero2WideMobileAbout" hidden>
-          <img class="hero2__wide-about-bg" src="assets/hero2/about-photo.jpg" alt="">
-          <p class="hero2__wide-about-label">ABOUT</p>
-        </div>
-      </div>
-
+      <div class="hero2__wide-mobile-col" aria-hidden="true"></div>
+      <div class="hero2__wide-mobile-col" aria-hidden="true"></div>
+      <div class="hero2__wide-mobile-col" aria-hidden="true"></div>
       <div class="hero2__wide-mobile-col" aria-hidden="true"></div>
     </div>
 

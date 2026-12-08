@@ -395,9 +395,93 @@
   display: block;
 }
 
+.hero2__wide-wordmark[hidden] {
+  display: none;
+}
+
 .hero2__wide-about-col {
   padding: 0;
   overflow: hidden;
+}
+
+.hero2__wide-toggle-col {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.hero2__wide-search-toggle {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.hero2__wide-search-toggle[hidden] {
+  display: none;
+}
+
+.hero2__wide-search-toggle img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.hero2__wide-search-col {
+  flex: 1 1 auto;
+  width: auto;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+.hero2__wide-search-bar {
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: calc(var(--space-2) + 1px);
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+.hero2__wide-search-bar[hidden] {
+  display: none;
+}
+
+.hero2__wide-search-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  color: var(--color-text);
+}
+
+.hero2__wide-search-input:focus {
+  outline: none;
+}
+
+.hero2__wide-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.hero2__wide-search-row {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.hero2__wide-search-row .hero2__wide-category {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: var(--space-1);
 }
 
 @media (min-width: 768px) {
@@ -413,9 +497,7 @@
     left: 0;
     right: 0;
     z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 192px 192px 192px;
-    grid-auto-rows: 192px;
+    display: flex;
     gap: var(--space-4);
     padding: var(--space-4);
     box-sizing: border-box;
@@ -431,14 +513,16 @@
     pointer-events: none;
   }
 
-  .hero2__menu-wide-tablet .hero2__wide-col:nth-child(1),
-  .hero2__menu-wide-tablet .hero2__wide-col:nth-child(5) {
-    flex: none;
-    width: auto;
+  .hero2__wide-tablet-bag-col {
+    align-items: flex-end;
+  }
+
+  .hero2__wide-tablet-bag-col[hidden] {
+    display: none;
   }
 
   .hero2__menu-wide-tablet.is-open .hero2__wide-brand {
-    background: var(--brand-red);
+    padding: 0;
   }
 }
 
@@ -465,14 +549,14 @@
     pointer-events: none;
   }
 
-  .hero2__wide-col:nth-child(5) {
+  .hero2__wide-col:nth-child(4) {
     flex: 1 1 auto;
     width: auto;
     align-items: flex-end;
   }
 
   .hero2__menu-wide.is-open .hero2__wide-brand {
-    background: var(--brand-red);
+    padding: 0;
   }
 }
 
@@ -518,7 +602,36 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: var(--space-3) 0 0 var(--space-3);
+    padding: var(--space-3) 0 0 0;
+  }
+
+  .hero2__wide-mobile-col.hero2__wide-toggle-col {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding-top: 0;
+  }
+
+  .hero2__wide-mobile-toggle-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .hero2__wide-mobile-toggle-row .hero2__wide-bag {
+    margin-left: auto;
+  }
+
+  .hero2__menu-wide-mobile.is-search .hero2__wide-toggle-col {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+    justify-content: space-between;
+  }
+
+  .hero2__menu-wide-mobile.is-search .hero2__wide-mobile-brand {
+    display: none;
   }
 
   .hero2__wide-mobile-toggle {
@@ -543,7 +656,7 @@
   }
 
   .hero2__menu-wide-mobile.is-open .hero2__wide-mobile-brand {
-    background: var(--brand-red);
+    padding: 0;
   }
 
   .hero2__wide-mobile-wordmark {
@@ -551,6 +664,10 @@
     height: 100%;
     object-fit: contain;
     display: block;
+  }
+
+  .hero2__wide-mobile-wordmark[hidden] {
+    display: none;
   }
 
   .hero2__wide-mobile-about-col {
@@ -695,7 +812,9 @@
   }
 
   .hero2__bag-wordmark-card {
+    max-width: 192px;
     padding: 0 var(--space-3);
+    margin: 0 auto;
   }
 
   .hero2__bag-wordmark-card .hero2__wide-wordmark {
@@ -703,8 +822,4 @@
     height: 100%;
   }
 
-  .hero2__wide-mobile-col.hero2__wide-bag-col .hero2__wide-bag {
-    top: 0;
-    right: var(--space-3);
-  }
 }
