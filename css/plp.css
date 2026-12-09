@@ -1,0 +1,238 @@
+.plp__hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.plp__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  display: block;
+}
+
+.plp__hero-label {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--font-size-0);
+  line-height: 15px;
+  letter-spacing: 0.84px;
+  color: var(--grey-5);
+  white-space: nowrap;
+}
+
+.plp__grid {
+  display: grid;
+}
+
+/* Mobile: mood cards stack one per row; default cards flow 2-up. */
+.plp__grid--primary {
+  grid-template-columns: 1fr;
+}
+
+.plp__grid--primary .product--mood {
+  aspect-ratio: 402 / 575;
+}
+
+.plp__grid--secondary {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Tablet: first 2 mood cards sit side by side, the 3rd spans the full row. */
+  .plp__grid--primary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plp__grid--primary .product--mood {
+    aspect-ratio: 384 / 575;
+  }
+
+  .plp__grid-item--span-full {
+    grid-column: 1 / -1;
+  }
+
+  .plp__grid-item--span-full.product--mood {
+    aspect-ratio: 768 / 925;
+  }
+
+  /* Tablet: all 6 default cards flow 3-up, two full rows. */
+  .plp__grid--secondary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: all 3 mood cards and all 6 default cards sit in a single row each. */
+  .plp__grid--primary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plp__grid--primary .product--mood {
+    aspect-ratio: 426.667 / 575;
+  }
+
+  .plp__grid-item--span-full {
+    grid-column: auto;
+  }
+
+  .plp__grid--secondary {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* PLP nav bar always carries a translucent surface, unlike the HOME hero overlay */
+body.plp-page .hero2__menu-wide,
+body.plp-page .hero2__menu-wide-tablet {
+  background: var(--color-bg);
+  opacity: 0.95;
+}
+
+body.plp-page .hero2__menu-wide.is-open,
+body.plp-page .hero2__menu-wide-tablet.is-open {
+  opacity: 1;
+}
+
+/* PLP's nav uses the compact "collapsed" 72px bar, not the 240px reserved-height
+   variant used on HOME (which stays transparent and never needs a background). */
+body.plp-page .hero2__menu-wide:not(.is-open) .hero2__wide-col,
+body.plp-page .hero2__menu-wide-tablet:not(.is-open) .hero2__wide-col {
+  height: 24px;
+}
+
+/* Figma's collapsed bar centers the logo in the middle of the bar, not in a
+   trailing column like the open/HOME layouts do — center it over the bar. */
+body.plp-page .hero2__menu-wide:not(.is-open) .hero2__wide-brand,
+body.plp-page .hero2__menu-wide-tablet:not(.is-open) .hero2__wide-brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  width: auto;
+  height: auto;
+}
+
+body.plp-page .hero2__menu-wide:not(.is-open) .hero2__wide-wordmark,
+body.plp-page .hero2__menu-wide-tablet:not(.is-open) .hero2__wide-wordmark {
+  width: auto;
+  height: 24px;
+}
+
+/* The collapsed icons are white for use over a photo; PLP's collapsed bar always
+   has an opaque surface instead, so they need to render dark. Already-dark icons
+   swapped in by hero2.js on open stay untouched. */
+body.plp-page .hero2__menu-wide:not(.is-open) #hero2WideToggleIcon,
+body.plp-page .hero2__menu-wide:not(.is-open) #hero2WideSearchToggleIcon,
+body.plp-page .hero2__menu-wide:not(.is-open) .hero2__wide-bag-icon,
+body.plp-page .hero2__menu-wide-tablet:not(.is-open) #hero2WideTabletToggleIcon,
+body.plp-page .hero2__menu-wide-tablet:not(.is-open) #hero2WideTabletSearchToggleIcon,
+body.plp-page .hero2__menu-wide-tablet:not(.is-open) .hero2__wide-bag-icon {
+  filter: invert(1);
+}
+
+/* On PLP the whole collapsed bar (surface + logo) hides on scroll-down, not just
+   the icon columns like HOME's transparent-over-photo treatment. */
+body.plp-page .hero2__menu-wide.is-icons-hidden:not(.is-open),
+body.plp-page .hero2__menu-wide-tablet.is-icons-hidden:not(.is-open) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* PLP reuses its tablet/desktop collapsed nav bar at the mobile breakpoint too,
+   instead of HOME's full-screen hamburger menu. */
+@media (max-width: 767px) {
+  body.plp-page .hero2__menu-wide-tablet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    box-sizing: border-box;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet.is-open {
+    background: var(--color-bg);
+  }
+
+  body.plp-page .hero2__menu-wide-tablet.is-footer-visible {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body.plp-page .hero2__wide-tablet-bag-col {
+    align-items: flex-end;
+  }
+
+  body.plp-page .hero2__wide-tablet-bag-col[hidden] {
+    display: none;
+  }
+
+  /* The 192px fixed column width only fits a tablet-wide bar; at mobile widths
+     the collapsed (closed) columns shrink to their icon content instead, with
+     the bag pinned to the right edge. */
+  body.plp-page .hero2__menu-wide-tablet:not(.is-open) .hero2__wide-col {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet:not(.is-open) .hero2__wide-tablet-bag-col {
+    margin-left: auto;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet.is-open .hero2__wide-brand {
+    padding: 0;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet:not(.is-open) .hero2__wide-search-toggle {
+    display: none;
+  }
+
+  /* Open state: match HOME's 2-col square-grid mobile menu layout instead of
+     the tablet's fixed-width side-by-side columns, which overflow at this width. */
+  body.plp-page .hero2__menu-wide-tablet.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    bottom: 0;
+    align-content: start;
+    overflow-y: auto;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet.is-open .hero2__wide-col {
+    flex: none;
+    width: auto;
+    height: auto;
+  }
+
+  /* Reorder to match HOME's grid: toggle icons + ABOUT card share row 1,
+     the category lists span row 2 below. */
+  body.plp-page .hero2__menu-wide-tablet.is-open .hero2__wide-toggle-col {
+    order: 1;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet.is-open .hero2__wide-brand {
+    order: 2;
+    aspect-ratio: 1;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet.is-open .hero2__wide-search-col {
+    order: 3;
+    grid-column: span 2;
+  }
+
+  body.plp-page .hero2__menu-wide-tablet.is-open .hero2__wide-search-row {
+    flex-direction: row;
+    gap: var(--space-3);
+  }
+}

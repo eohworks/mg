@@ -7,36 +7,36 @@
   var bagIcon = document.getElementById("hero2BagIcon");
   var foldout = document.getElementById("hero2Foldout");
 
-  if (!widget || !toggle || !toggleIcon || !foldout) return;
+  if (widget && toggle && toggleIcon && foldout) {
+    var setOpen = function (isOpen) {
+      foldout.hidden = !isOpen;
+      widget.classList.toggle("is-open", isOpen);
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      toggleIcon.src = isOpen
+        ? "assets/hero2/close-icon.svg"
+        : "assets/hero2/menu-icon.svg";
+      if (searchIcon) {
+        searchIcon.src = isOpen
+          ? "assets/hero2/search-icon-dark.svg"
+          : "assets/hero2/search-icon.svg";
+      }
+      if (bookmarkIcon) {
+        bookmarkIcon.src = isOpen
+          ? "assets/hero2/bookmark-icon-dark.svg"
+          : "assets/hero2/bookmark-icon.svg";
+      }
+      if (bagIcon) {
+        bagIcon.src = isOpen
+          ? "assets/hero2/bag-icon-dark.svg"
+          : "assets/hero2/bag-icon.svg";
+      }
+    };
 
-  function setOpen(isOpen) {
-    foldout.hidden = !isOpen;
-    widget.classList.toggle("is-open", isOpen);
-    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    toggleIcon.src = isOpen
-      ? "assets/hero2/close-icon.svg"
-      : "assets/hero2/menu-icon.svg";
-    if (searchIcon) {
-      searchIcon.src = isOpen
-        ? "assets/hero2/search-icon-dark.svg"
-        : "assets/hero2/search-icon.svg";
-    }
-    if (bookmarkIcon) {
-      bookmarkIcon.src = isOpen
-        ? "assets/hero2/bookmark-icon-dark.svg"
-        : "assets/hero2/bookmark-icon.svg";
-    }
-    if (bagIcon) {
-      bagIcon.src = isOpen
-        ? "assets/hero2/bag-icon-dark.svg"
-        : "assets/hero2/bag-icon.svg";
-    }
+    toggle.addEventListener("click", function () {
+      setOpen(foldout.hidden);
+    });
   }
-
-  toggle.addEventListener("click", function () {
-    setOpen(foldout.hidden);
-  });
 
   var wideWidget = document.getElementById("hero2MenuWide");
   var wideToggle = document.getElementById("hero2WideToggle");
@@ -210,12 +210,15 @@
   var wideTabletSearchToggleIcon = document.getElementById("hero2WideTabletSearchToggleIcon");
   var wideTabletSearchBar = document.getElementById("hero2WideTabletSearchBar");
   var wideTabletSearchInput = document.getElementById("hero2WideTabletSearchInput");
+  var wideTabletObjectsHeading = wideTabletObjects ? wideTabletObjects.querySelector(".hero2__wide-heading") : null;
+  var wideTabletFragranceHeading = wideTabletFragrance ? wideTabletFragrance.querySelector(".hero2__wide-heading") : null;
 
   if (wideTabletWidget && wideTabletToggle && wideTabletToggleIcon && wideTabletObjects && wideTabletFragrance && wideTabletAbout) {
     var wideTabletSearchActive = false;
 
     function setWideTabletOpen(isOpen, isSearch) {
       wideTabletSearchActive = isOpen && !!isSearch;
+      var isMobileSearch = wideTabletSearchActive && window.matchMedia("(max-width: 767px)").matches;
 
       wideTabletObjects.hidden = !isOpen;
       wideTabletFragrance.hidden = !isOpen;
@@ -228,6 +231,12 @@
       }
       if (wideTabletSearchBar) {
         wideTabletSearchBar.hidden = !wideTabletSearchActive;
+      }
+      if (wideTabletObjectsHeading) {
+        wideTabletObjectsHeading.textContent = isMobileSearch ? "SUGGESTIONS" : "OBJECTS";
+      }
+      if (wideTabletFragranceHeading) {
+        wideTabletFragranceHeading.textContent = isMobileSearch ? "" : "FRAGRANCE";
       }
       if (wideTabletSearchToggle) {
         wideTabletSearchToggle.hidden = wideTabletSearchActive;
@@ -267,7 +276,9 @@
 
   if (footer && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
-      widget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
+      if (widget) {
+        widget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
+      }
       if (wideWidget) {
         wideWidget.classList.toggle("is-footer-visible", entries[0].isIntersecting);
       }
@@ -282,7 +293,9 @@
   }
 
   function updateScrolled() {
-    widget.classList.toggle("is-scrolled", window.scrollY > 0);
+    if (widget) {
+      widget.classList.toggle("is-scrolled", window.scrollY > 0);
+    }
   }
 
   window.addEventListener("scroll", updateScrolled, { passive: true });
