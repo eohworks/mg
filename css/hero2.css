@@ -652,6 +652,14 @@
     padding-top: 0;
   }
 
+  /* Closed: collapse to just the icon row. Without this, the empty/hidden
+     grid cells below it still reserve their full aspect-ratio height, and
+     being position:fixed with no background, that invisible area sits over
+     the hero image and swallows clicks meant for it. */
+  .hero2__menu-wide-mobile:not(.is-open) .hero2__wide-mobile-col:not(.hero2__wide-toggle-col):not(.hero2__wide-mobile-brand) {
+    display: none;
+  }
+
   .hero2__wide-mobile-toggle-row {
     display: flex;
     align-items: flex-start;
