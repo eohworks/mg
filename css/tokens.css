@@ -29,7 +29,7 @@ body {
   --grey-5: #ffffff;
 
   /* Brand primitive — not yet wired into any --color-* token */
-  --brand-red: #c54949;
+  --brand-red: #e91e1a;
 
   /* Theme — light (default) */
   --color-bg: #faf9f6;
