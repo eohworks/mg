@@ -1,11 +1,11 @@
 (function () {
-  var widget = document.getElementById("hero2Menu");
-  var toggle = document.getElementById("hero2Toggle");
-  var toggleIcon = document.getElementById("hero2ToggleIcon");
-  var searchIcon = document.getElementById("hero2SearchIcon");
-  var bookmarkIcon = document.getElementById("hero2BookmarkIcon");
-  var bagIcon = document.getElementById("hero2BagIcon");
-  var foldout = document.getElementById("hero2Foldout");
+  var widget = document.getElementById("siteMenu");
+  var toggle = document.getElementById("siteToggle");
+  var toggleIcon = document.getElementById("siteToggleIcon");
+  var searchIcon = document.getElementById("siteSearchIcon");
+  var bookmarkIcon = document.getElementById("siteBookmarkIcon");
+  var bagIcon = document.getElementById("siteBagIcon");
+  var foldout = document.getElementById("siteFoldout");
 
   if (widget && toggle && toggleIcon && foldout) {
     var setOpen = function (isOpen) {
@@ -14,22 +14,22 @@
       toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       toggleIcon.src = isOpen
-        ? "assets/hero2/close-icon.svg"
-        : "assets/hero2/menu-icon.svg";
+        ? "assets/site/close-icon.svg"
+        : "assets/site/menu-icon.svg";
       if (searchIcon) {
         searchIcon.src = isOpen
-          ? "assets/hero2/search-icon-dark.svg"
-          : "assets/hero2/search-icon.svg";
+          ? "assets/site/search-icon-dark.svg"
+          : "assets/site/search-icon.svg";
       }
       if (bookmarkIcon) {
         bookmarkIcon.src = isOpen
-          ? "assets/hero2/bookmark-icon-dark.svg"
-          : "assets/hero2/bookmark-icon.svg";
+          ? "assets/site/bookmark-icon-dark.svg"
+          : "assets/site/bookmark-icon.svg";
       }
       if (bagIcon) {
         bagIcon.src = isOpen
-          ? "assets/hero2/bag-icon-dark.svg"
-          : "assets/hero2/bag-icon.svg";
+          ? "assets/site/bag-icon-dark.svg"
+          : "assets/site/bag-icon.svg";
       }
     };
 
@@ -38,18 +38,18 @@
     });
   }
 
-  var wideWidget = document.getElementById("hero2MenuWide");
-  var wideToggle = document.getElementById("hero2WideToggle");
-  var wideToggleIcon = document.getElementById("hero2WideToggleIcon");
-  var wideObjects = document.getElementById("hero2WideObjects");
-  var wideFragrance = document.getElementById("hero2WideFragrance");
-  var wideAbout = document.getElementById("hero2WideAbout");
-  var wideWordmark = document.getElementById("hero2WideWordmark");
-  var wideBag = document.getElementById("hero2WideBag");
-  var wideSearchToggle = document.getElementById("hero2WideSearchToggle");
-  var wideSearchToggleIcon = document.getElementById("hero2WideSearchToggleIcon");
-  var wideSearchBar = document.getElementById("hero2WideSearchBar");
-  var wideSearchInput = document.getElementById("hero2WideSearchInput");
+  var wideWidget = document.getElementById("siteNavbar");
+  var wideToggle = document.getElementById("siteWideToggle");
+  var wideToggleIcon = document.getElementById("siteWideToggleIcon");
+  var wideObjects = document.getElementById("siteWideObjects");
+  var wideFragrance = document.getElementById("siteWideFragrance");
+  var wideAbout = document.getElementById("siteWideAbout");
+  var wideWordmark = document.getElementById("siteWideWordmark");
+  var wideBag = document.getElementById("siteWideBag");
+  var wideSearchToggle = document.getElementById("siteWideSearchToggle");
+  var wideSearchToggleIcon = document.getElementById("siteWideSearchToggleIcon");
+  var wideSearchBar = document.getElementById("siteWideSearchBar");
+  var wideSearchInput = document.getElementById("siteWideSearchInput");
 
   if (wideWidget && wideToggle && wideToggleIcon && wideObjects && wideFragrance && wideAbout) {
     var wideSearchActive = false;
@@ -79,12 +79,12 @@
       wideToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       wideToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       wideToggleIcon.src = isOpen
-        ? "assets/hero2/close-icon.svg"
-        : "assets/hero2/menu-icon.svg";
+        ? "assets/site/close-icon.svg"
+        : "assets/site/menu-icon.svg";
       if (wideSearchToggleIcon) {
         wideSearchToggleIcon.src = isOpen
-          ? "assets/hero2/wide-search-icon-dark.svg"
-          : "assets/hero2/wide-search-icon.svg";
+          ? "assets/site/wide-search-icon-dark.svg"
+          : "assets/site/wide-search-icon.svg";
       }
 
       if (wideSearchActive && wideSearchInput) {
@@ -103,10 +103,10 @@
     }
   }
 
-  var bagPanel = document.getElementById("hero2BagPanel");
-  var bagClose = document.getElementById("hero2BagClose");
-  var wideMobileBag = document.getElementById("hero2WideMobileBag");
-  var wideTabletBag = document.getElementById("hero2WideTabletBag");
+  var bagPanel = document.getElementById("siteBagPanel");
+  var bagClose = document.getElementById("siteBagClose");
+  var wideMobileBag = document.getElementById("siteWideMobileBag");
+  var wideTabletBag = document.getElementById("siteWideTabletBag");
 
   if (bagPanel && bagClose) {
     function setBagOpen(isOpen) {
@@ -126,19 +126,19 @@
     });
   }
 
-  var wideMobileWidget = document.getElementById("hero2MenuWideMobile");
-  var wideMobileToggle = document.getElementById("hero2WideMobileToggle");
-  var wideMobileToggleIcon = document.getElementById("hero2WideMobileToggleIcon");
-  var wideMobileObjects = document.getElementById("hero2WideMobileObjects");
-  var wideMobileFragrance = document.getElementById("hero2WideMobileFragrance");
-  var wideMobileAbout = document.getElementById("hero2WideMobileAbout");
-  var wideMobileWordmark = document.getElementById("hero2WideMobileWordmark");
-  var wideMobileSearchToggle = document.getElementById("hero2WideMobileSearchToggle");
-  var wideMobileSearchToggleIcon = document.getElementById("hero2WideMobileSearchToggleIcon");
-  var wideMobileSearchBar = document.getElementById("hero2WideMobileSearchBar");
-  var wideMobileSearchInput = document.getElementById("hero2WideMobileSearchInput");
-  var wideMobileObjectsHeading = wideMobileObjects ? wideMobileObjects.querySelector(".hero2__wide-heading") : null;
-  var wideMobileFragranceHeading = wideMobileFragrance ? wideMobileFragrance.querySelector(".hero2__wide-heading") : null;
+  var wideMobileWidget = document.getElementById("siteNavbarMobile");
+  var wideMobileToggle = document.getElementById("siteWideMobileToggle");
+  var wideMobileToggleIcon = document.getElementById("siteWideMobileToggleIcon");
+  var wideMobileObjects = document.getElementById("siteWideMobileObjects");
+  var wideMobileFragrance = document.getElementById("siteWideMobileFragrance");
+  var wideMobileAbout = document.getElementById("siteWideMobileAbout");
+  var wideMobileWordmark = document.getElementById("siteWideMobileWordmark");
+  var wideMobileSearchToggle = document.getElementById("siteWideMobileSearchToggle");
+  var wideMobileSearchToggleIcon = document.getElementById("siteWideMobileSearchToggleIcon");
+  var wideMobileSearchBar = document.getElementById("siteWideMobileSearchBar");
+  var wideMobileSearchInput = document.getElementById("siteWideMobileSearchInput");
+  var wideMobileObjectsHeading = wideMobileObjects ? wideMobileObjects.querySelector(".site__wide-heading") : null;
+  var wideMobileFragranceHeading = wideMobileFragrance ? wideMobileFragrance.querySelector(".site__wide-heading") : null;
 
   if (wideMobileWidget && wideMobileToggle && wideMobileToggleIcon && wideMobileObjects && wideMobileFragrance && wideMobileAbout) {
     var wideMobileSearchActive = false;
@@ -174,12 +174,12 @@
       wideMobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       wideMobileToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       wideMobileToggleIcon.src = isOpen
-        ? "assets/hero2/close-icon.svg"
-        : "assets/hero2/menu-icon.svg";
+        ? "assets/site/close-icon.svg"
+        : "assets/site/menu-icon.svg";
       if (wideMobileSearchToggleIcon) {
         wideMobileSearchToggleIcon.src = isOpen
-          ? "assets/hero2/wide-search-icon-dark.svg"
-          : "assets/hero2/wide-search-icon.svg";
+          ? "assets/site/wide-search-icon-dark.svg"
+          : "assets/site/wide-search-icon.svg";
       }
 
       if (wideMobileSearchActive && wideMobileSearchInput) {
@@ -198,20 +198,20 @@
     }
   }
 
-  var wideTabletWidget = document.getElementById("hero2MenuWideTablet");
-  var wideTabletToggle = document.getElementById("hero2WideTabletToggle");
-  var wideTabletToggleIcon = document.getElementById("hero2WideTabletToggleIcon");
-  var wideTabletObjects = document.getElementById("hero2WideTabletObjects");
-  var wideTabletFragrance = document.getElementById("hero2WideTabletFragrance");
-  var wideTabletAbout = document.getElementById("hero2WideTabletAbout");
-  var wideTabletWordmark = document.getElementById("hero2WideTabletWordmark");
-  var wideTabletBagCol = document.getElementById("hero2WideTabletBagCol");
-  var wideTabletSearchToggle = document.getElementById("hero2WideTabletSearchToggle");
-  var wideTabletSearchToggleIcon = document.getElementById("hero2WideTabletSearchToggleIcon");
-  var wideTabletSearchBar = document.getElementById("hero2WideTabletSearchBar");
-  var wideTabletSearchInput = document.getElementById("hero2WideTabletSearchInput");
-  var wideTabletObjectsHeading = wideTabletObjects ? wideTabletObjects.querySelector(".hero2__wide-heading") : null;
-  var wideTabletFragranceHeading = wideTabletFragrance ? wideTabletFragrance.querySelector(".hero2__wide-heading") : null;
+  var wideTabletWidget = document.getElementById("siteNavbarTablet");
+  var wideTabletToggle = document.getElementById("siteWideTabletToggle");
+  var wideTabletToggleIcon = document.getElementById("siteWideTabletToggleIcon");
+  var wideTabletObjects = document.getElementById("siteWideTabletObjects");
+  var wideTabletFragrance = document.getElementById("siteWideTabletFragrance");
+  var wideTabletAbout = document.getElementById("siteWideTabletAbout");
+  var wideTabletWordmark = document.getElementById("siteWideTabletWordmark");
+  var wideTabletBagCol = document.getElementById("siteWideTabletBagCol");
+  var wideTabletSearchToggle = document.getElementById("siteWideTabletSearchToggle");
+  var wideTabletSearchToggleIcon = document.getElementById("siteWideTabletSearchToggleIcon");
+  var wideTabletSearchBar = document.getElementById("siteWideTabletSearchBar");
+  var wideTabletSearchInput = document.getElementById("siteWideTabletSearchInput");
+  var wideTabletObjectsHeading = wideTabletObjects ? wideTabletObjects.querySelector(".site__wide-heading") : null;
+  var wideTabletFragranceHeading = wideTabletFragrance ? wideTabletFragrance.querySelector(".site__wide-heading") : null;
 
   if (wideTabletWidget && wideTabletToggle && wideTabletToggleIcon && wideTabletObjects && wideTabletFragrance && wideTabletAbout) {
     var wideTabletSearchActive = false;
@@ -248,12 +248,12 @@
       wideTabletToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       wideTabletToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       wideTabletToggleIcon.src = isOpen
-        ? "assets/hero2/close-icon.svg"
-        : "assets/hero2/menu-icon.svg";
+        ? "assets/site/close-icon.svg"
+        : "assets/site/menu-icon.svg";
       if (wideTabletSearchToggleIcon) {
         wideTabletSearchToggleIcon.src = isOpen
-          ? "assets/hero2/wide-search-icon-dark.svg"
-          : "assets/hero2/wide-search-icon.svg";
+          ? "assets/site/wide-search-icon-dark.svg"
+          : "assets/site/wide-search-icon.svg";
       }
 
       if (wideTabletSearchActive && wideTabletSearchInput) {

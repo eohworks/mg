@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components — MERA GAAR</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="https://use.typekit.net/pdy4ucr.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <style>
+    /* Gallery-only layout — not part of the production component styles. */
+    body {
+      padding: 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-title {
+      font-size: 28px;
+      margin: 0 0 8px;
+    }
+
+    .gallery-intro {
+      color: var(--color-text-muted);
+      margin: 0 0 48px;
+      max-width: 60ch;
+    }
+
+    .demo {
+      margin: 0 0 64px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--grey-3);
+    }
+
+    .demo__title {
+      font-size: 18px;
+      margin: 0 0 4px;
+    }
+
+    .demo__desc {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin: 0 0 20px;
+    }
+
+    .demo__row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .demo__item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo__label {
+      margin: 0;
+      font: 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+      color: var(--color-text-muted);
+      background: var(--grey-4);
+      padding: 4px 8px;
+      border-radius: 3px;
+      display: inline-block;
+      white-space: pre;
+    }
+
+    .swatch {
+      width: 88px;
+      height: 64px;
+      border-radius: 4px;
+      border: 1px solid var(--grey-3);
+    }
+
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .space-bar {
+      height: 18px;
+      background: var(--brand-red);
+    }
+
+    .icon-demo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--grey-3);
+      border-radius: 4px;
+      background: var(--color-bg);
+    }
+
+    .product-demo-card {
+      width: 220px;
+    }
+
+    .mood-demo-card {
+      width: 220px;
+      aspect-ratio: 426.667 / 575;
+    }
+
+    .bag-demo {
+      width: 320px;
+      border: 1px solid var(--grey-3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* The real .site__bag-panel is position:fixed in production (it's a
+       viewport-edge drawer); contain it here so the gallery can preview it
+       inline instead of it covering the whole page. */
+    .bag-demo.site__bag-panel {
+      position: static !important;
+      inset: auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      box-shadow: none !important;
+    }
+
+    .navbar-demo {
+      position: relative;
+      border: 1px solid var(--grey-3);
+      overflow: auto;
+    }
+
+    /* The three navbar variants are position:fixed in production (top-of-
+       viewport bars) — contain them here so the gallery can preview whichever
+       one real media queries make visible at the current width, instead of
+       it covering the page. Nothing else is overridden: columns, grid,
+       nth-child(4) sizing, all come from the real breakpoint CSS. */
+    .navbar-demo .site__navbar,
+    .navbar-demo .site__navbar-tablet,
+    .navbar-demo .site__navbar-mobile {
+      position: static !important;
+      inset: auto !important;
+    }
+
+    .footer-preview {
+      border: 1px solid var(--grey-3);
+      overflow: hidden;
+    }
+
+    .footer-preview .site-footer {
+      padding-top: var(--space-6) !important;
+    }
+
+    .grid-demo {
+      border: 1px solid var(--grey-3);
+      padding-top: var(--space-3);
+      padding-bottom: var(--space-3);
+    }
+
+    .grid-demo__col {
+      background: var(--brand-red);
+      color: var(--grey-5);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      border-radius: 2px;
+    }
+
+    .bp-label {
+      display: none;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .bp-label--sm {
+      display: inline;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .bp-label--sm { display: none; }
+      .bp-label--md { display: inline; }
+    }
+
+    @media (min-width: 1024px) {
+      .bp-label--sm { display: none; }
+      .bp-label--lg { display: inline; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="gallery-title">Component library</h1>
+  <p class="gallery-intro">Every reusable UI piece in the MERA GAAR site, rendered with its real production CSS, labeled with the class name(s) that drive it.</p>
+
+  <section class="demo">
+    <h2 class="demo__title">Design tokens</h2>
+    <p class="demo__desc">From tokens.json — see css/tokens.css</p>
+    <div class="demo__row">
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--color-bg)"></div>
+        <p class="demo__label">--color-bg</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--color-text)"></div>
+        <p class="demo__label">--color-text</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--color-text-muted)"></div>
+        <p class="demo__label">--color-text-muted</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--color-label)"></div>
+        <p class="demo__label">--color-label</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--color-dot-inactive)"></div>
+        <p class="demo__label">--color-dot-inactive</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--color-placeholder)"></div>
+        <p class="demo__label">--color-placeholder</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--brand-red)"></div>
+        <p class="demo__label">--brand-red</p>
+      </div>
+    </div>
+    <div class="demo__row">
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--grey-0)"></div>
+        <p class="demo__label">--grey-0</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--grey-1)"></div>
+        <p class="demo__label">--grey-1</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--grey-2)"></div>
+        <p class="demo__label">--grey-2</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--grey-3)"></div>
+        <p class="demo__label">--grey-3</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--grey-4)"></div>
+        <p class="demo__label">--grey-4</p>
+      </div>
+      <div class="demo__item">
+        <div class="swatch" style="background:var(--grey-5)"></div>
+        <p class="demo__label">--grey-5</p>
+      </div>
+    </div>
+    <div class="demo__item" style="max-width:400px">
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-0-333)"></div>
+        <p class="demo__label">--space-0-333 (2px)</p>
+      </div>
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-0-667)"></div>
+        <p class="demo__label">--space-0-667 (4px)</p>
+      </div>
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-1)"></div>
+        <p class="demo__label">--space-1 (6px)</p>
+      </div>
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-2)"></div>
+        <p class="demo__label">--space-2 (12px)</p>
+      </div>
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-3)"></div>
+        <p class="demo__label">--space-3 (18px)</p>
+      </div>
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-4)"></div>
+        <p class="demo__label">--space-4 (24px)</p>
+      </div>
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-5)"></div>
+        <p class="demo__label">--space-5 (30px)</p>
+      </div>
+      <div class="space-row">
+        <div class="space-bar" style="width:var(--space-6)"></div>
+        <p class="demo__label">--space-6 (36px)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Grid</h2>
+    <p class="demo__desc">css/components.css — .grid utility. Resize the window to see the breakpoint change live.</p>
+    <p class="demo__label">--breakpoint-sm-max: 767px
+--breakpoint-md-min: 768px
+--breakpoint-md-max: 1023px
+--breakpoint-lg-min: 1024px
+(room left for a future --breakpoint-xl-min)</p>
+    <div class="demo__row" style="margin-top:20px">
+      <div class="demo__item">
+        <p class="demo__label">sm
+--grid-sm-max-width: var(--breakpoint-sm-max)
+--grid-sm-columns: 6
+--grid-sm-margin: var(--space-3)
+--grid-sm-gutter: var(--space-3)</p>
+      </div>
+      <div class="demo__item">
+        <p class="demo__label">md
+--grid-md-min-width: var(--breakpoint-md-min)
+--grid-md-max-width: var(--breakpoint-md-max)
+--grid-md-columns: 12
+--grid-md-margin: var(--space-4)
+--grid-md-gutter: var(--space-4)</p>
+      </div>
+      <div class="demo__item">
+        <p class="demo__label">lg
+--grid-lg-min-width: var(--breakpoint-lg-min)
+--grid-lg-columns: 18
+--grid-lg-margin: var(--space-4)
+--grid-lg-gutter: var(--space-4)</p>
+      </div>
+    </div>
+    <p>Current breakpoint:
+      <span class="bp-label bp-label--sm">sm — 6 columns</span>
+      <span class="bp-label bp-label--md">md — 12 columns</span>
+      <span class="bp-label bp-label--lg">lg — 18 columns</span>
+    </p>
+    <div class="grid grid-demo">
+      <div class="grid__col grid-demo__col">1</div>
+      <div class="grid__col grid-demo__col">2</div>
+      <div class="grid__col grid-demo__col">3</div>
+      <div class="grid__col grid-demo__col">4</div>
+      <div class="grid__col grid-demo__col">5</div>
+      <div class="grid__col grid-demo__col">6</div>
+      <div class="grid__col grid-demo__col">7</div>
+      <div class="grid__col grid-demo__col">8</div>
+      <div class="grid__col grid-demo__col">9</div>
+      <div class="grid__col grid-demo__col">10</div>
+      <div class="grid__col grid-demo__col">11</div>
+      <div class="grid__col grid-demo__col">12</div>
+      <div class="grid__col grid-demo__col">13</div>
+      <div class="grid__col grid-demo__col">14</div>
+      <div class="grid__col grid-demo__col">15</div>
+      <div class="grid__col grid-demo__col">16</div>
+      <div class="grid__col grid-demo__col">17</div>
+      <div class="grid__col grid-demo__col">18</div>
+    </div>
+    <p class="demo__label" style="margin-top:12px">.grid
+.grid__col (set --grid-col-span to span multiple columns)</p>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Product card</h2>
+    <p class="demo__desc">css/components.css</p>
+    <div class="demo__row">
+      <div class="demo__item">
+        <article class="product product-demo-card">
+          <div class="product__media">
+            <img class="product__image" src="assets/product/card-default.jpg" alt="">
+            <img class="product__image product__image--hover" src="assets/product/card-hover.jpg" alt="" aria-hidden="true">
+          </div>
+          <div class="product__body">
+            <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
+            <p class="product__price">&euro;0.00</p>
+          </div>
+        </article>
+        <p class="demo__label">.product
+.product__media
+.product__image / .product__image--hover
+.product__body
+.product__title / .product__price</p>
+      </div>
+      <div class="demo__item">
+        <article class="product product--mood mood-demo-card">
+          <img class="product__bg" src="assets/product/mood-blueish.jpg" alt="">
+          <div class="product__body">
+            <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
+            <p class="product__price">&euro;0.00</p>
+          </div>
+        </article>
+        <p class="demo__label">.product--mood
+.product__bg</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Shared utilities</h2>
+    <p class="demo__desc">css/components.css — cross-cutting patterns reused by nav and footer</p>
+    <div class="demo__row">
+      <div class="demo__item">
+        <div class="dotted-line" style="width:220px; height:14px;"></div>
+        <p class="demo__label">.dotted-line
+.dotted-line--top</p>
+      </div>
+      <div class="demo__item">
+        <p class="site__wide-item" style="margin:0"><a href="#">Furniture</a></p>
+        <p class="demo__label">.site__wide-item a
+.site__wide-heading a</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Nav icon buttons</h2>
+    <p class="demo__desc">css/site.css — shared across desktop/tablet/mobile nav variants</p>
+    <div class="demo__row">
+      <div class="demo__item">
+        <button class="site__wide-toggle icon-demo" type="button">
+          <img src="assets/site/menu-icon.svg" alt="">
+        </button>
+        <p class="demo__label">.site__wide-toggle</p>
+      </div>
+      <div class="demo__item">
+        <button class="site__wide-search-toggle icon-demo" type="button">
+          <img src="assets/site/wide-search-icon.svg" alt="">
+        </button>
+        <p class="demo__label">.site__wide-search-toggle</p>
+      </div>
+      <div class="demo__item">
+        <button class="site__wide-bag icon-demo" type="button">
+          <img class="site__wide-bag-icon" src="assets/site/wide-bag-icon.svg" alt="">
+        </button>
+        <p class="demo__label">.site__wide-bag
+.site__wide-bag-icon</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Nav menu</h2>
+    <p class="demo__desc">css/site.css — .site__navbar / .site__navbar-tablet / .site__navbar-mobile. Resize the window to see the real breakpoint switch which variant renders.</p>
+    <p>Current breakpoint:
+      <span class="bp-label bp-label--sm">sm — mobile nav</span>
+      <span class="bp-label bp-label--md">md — tablet nav</span>
+      <span class="bp-label bp-label--lg">lg — desktop nav</span>
+    </p>
+    <div class="navbar-demo">
+      <div class="site__navbar is-open">
+        <div class="site__wide-col site__wide-toggle-col">
+          <button class="site__wide-toggle" type="button">
+            <img src="assets/site/close-icon.svg" alt="">
+          </button>
+          <button class="site__wide-search-toggle" type="button">
+            <img src="assets/site/wide-search-icon.svg" alt="">
+          </button>
+        </div>
+
+        <div class="site__wide-col site__wide-search-col">
+          <div class="site__wide-search-bar" hidden>
+            <input class="site__wide-search-input" type="text" placeholder="Type here to search">
+          </div>
+          <div class="site__wide-search-row">
+            <div class="site__wide-category">
+              <p class="site__wide-heading"><a href="#">OBJECTS</a></p>
+              <p class="site__wide-item"><a href="#">Furniture</a></p>
+              <p class="site__wide-item"><a href="#">Tableware</a></p>
+              <p class="site__wide-item"><a href="#">Ceramics</a></p>
+            </div>
+
+            <div class="site__wide-category">
+              <p class="site__wide-heading"><a href="#">FRAGRANCE</a></p>
+              <p class="site__wide-item"><a href="#">Candles</a></p>
+              <p class="site__wide-item"><a href="#">Incence</a></p>
+              <p class="site__wide-item"><a href="#">Perfume</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="site__wide-col" aria-hidden="true"></div>
+
+        <div class="site__wide-col">
+          <button class="site__wide-bag" type="button" hidden>
+            <img class="site__wide-bag-icon" src="assets/site/wide-bag-icon.svg" alt="">
+          </button>
+        </div>
+
+        <div class="site__wide-col site__wide-brand">
+          <img class="site__wide-wordmark" src="assets/site/wordmark.svg" alt="MERA GAAR" hidden>
+          <div class="site__wide-about-card">
+            <img class="site__wide-about-bg" src="assets/site/about-photo.jpg" alt="">
+            <p class="site__wide-about-label">ABOUT</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="site__navbar-tablet is-open">
+        <div class="site__wide-col site__wide-toggle-col">
+          <button class="site__wide-toggle" type="button">
+            <img src="assets/site/close-icon.svg" alt="">
+          </button>
+          <button class="site__wide-search-toggle" type="button">
+            <img src="assets/site/wide-search-icon.svg" alt="">
+          </button>
+        </div>
+
+        <div class="site__wide-col site__wide-search-col">
+          <div class="site__wide-search-bar" hidden>
+            <input class="site__wide-search-input" type="text" placeholder="Type here to search">
+          </div>
+          <div class="site__wide-search-row">
+            <div class="site__wide-category">
+              <p class="site__wide-heading"><a href="#">OBJECTS</a></p>
+              <p class="site__wide-item"><a href="#">Furniture</a></p>
+              <p class="site__wide-item"><a href="#">Tableware</a></p>
+              <p class="site__wide-item"><a href="#">Ceramics</a></p>
+            </div>
+
+            <div class="site__wide-category">
+              <p class="site__wide-heading"><a href="#">FRAGRANCE</a></p>
+              <p class="site__wide-item"><a href="#">Candles</a></p>
+              <p class="site__wide-item"><a href="#">Incence</a></p>
+              <p class="site__wide-item"><a href="#">Perfume</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="site__wide-col site__wide-tablet-bag-col" hidden>
+          <button class="site__wide-bag" type="button">
+            <img class="site__wide-bag-icon" src="assets/site/wide-bag-icon.svg" alt="">
+          </button>
+        </div>
+
+        <div class="site__wide-col site__wide-brand">
+          <img class="site__wide-wordmark" src="assets/site/wordmark.svg" alt="MERA GAAR" hidden>
+          <div class="site__wide-about-card">
+            <img class="site__wide-about-bg" src="assets/site/about-photo.jpg" alt="">
+            <p class="site__wide-about-label">ABOUT</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="site__navbar-mobile is-open">
+        <div class="site__wide-mobile-col site__wide-toggle-col">
+          <div class="site__wide-mobile-toggle-row">
+            <button class="site__wide-mobile-toggle" type="button">
+              <img src="assets/site/close-icon.svg" alt="">
+            </button>
+            <button class="site__wide-search-toggle" type="button">
+              <img src="assets/site/wide-search-icon.svg" alt="">
+            </button>
+            <button class="site__wide-bag" type="button" hidden>
+              <img class="site__wide-bag-icon" src="assets/site/wide-bag-icon.svg" alt="">
+            </button>
+          </div>
+          <div class="site__wide-search-bar" hidden>
+            <input class="site__wide-search-input" type="text" placeholder="Type here to search">
+          </div>
+        </div>
+
+        <div class="site__wide-mobile-col site__wide-mobile-brand">
+          <img class="site__wide-mobile-wordmark" src="assets/site/wordmark.svg" alt="MERA GAAR" hidden>
+          <div class="site__wide-about-card">
+            <img class="site__wide-about-bg" src="assets/site/about-photo.jpg" alt="">
+            <p class="site__wide-about-label">ABOUT</p>
+          </div>
+        </div>
+
+        <div class="site__wide-mobile-col">
+          <div class="site__wide-category">
+            <p class="site__wide-heading">OBJECTS</p>
+            <p class="site__wide-item"><a href="#">Furniture</a></p>
+            <p class="site__wide-item"><a href="#">Tableware</a></p>
+            <p class="site__wide-item"><a href="#">Ceramics</a></p>
+          </div>
+        </div>
+
+        <div class="site__wide-mobile-col">
+          <div class="site__wide-category">
+            <p class="site__wide-heading">FRAGRANCE</p>
+            <p class="site__wide-item"><a href="#">Candles</a></p>
+            <p class="site__wide-item"><a href="#">Incence</a></p>
+            <p class="site__wide-item"><a href="#">Perfume</a></p>
+          </div>
+        </div>
+
+        <div class="site__wide-mobile-col" aria-hidden="true"></div>
+        <div class="site__wide-mobile-col" aria-hidden="true"></div>
+        <div class="site__wide-mobile-col" aria-hidden="true"></div>
+        <div class="site__wide-mobile-col" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="demo__label">.site__navbar (lg) / .site__navbar-tablet (md) / .site__navbar-mobile (sm)
+.site__wide-col / .site__wide-mobile-col / .site__wide-toggle-col / .site__wide-search-col / .site__wide-brand / .site__wide-mobile-brand
+.site__wide-search-bar / .site__wide-search-input
+.site__wide-category / .site__wide-heading / .site__wide-item
+.site__wide-bag / .site__wide-bag-icon / .site__wide-tablet-bag-col
+.site__wide-wordmark / .site__wide-mobile-wordmark / .site__wide-about-card / .site__wide-about-bg / .site__wide-about-label</p>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Footer</h2>
+    <p class="demo__desc">css/footer.css — .site-footer. Resize the window to see it switch from a mobile accordion to a tablet 3-col grid to the desktop 18-col grid.</p>
+    <p>Current breakpoint:
+      <span class="bp-label bp-label--sm">sm — accordion</span>
+      <span class="bp-label bp-label--md">md — 3-col grid</span>
+      <span class="bp-label bp-label--lg">lg — 18-col grid</span>
+    </p>
+    <div class="footer-preview">
+      <footer class="site-footer">
+        <div class="site-footer__links">
+          <div class="site-footer__col">
+            <button class="site-footer__col-title" type="button" aria-expanded="false">SERVICES</button>
+            <div class="site-footer__col-body" hidden>
+              <p>Contact us</p>
+              <p>FAQ</p>
+              <p>Find a store</p>
+              <p>Gifting</p>
+            </div>
+          </div>
+
+          <div class="site-footer__col">
+            <button class="site-footer__col-title" type="button" aria-expanded="false">ORDERS</button>
+            <div class="site-footer__col-body" hidden>
+              <p>Payment</p>
+              <p>Shipping</p>
+              <p>Collect in store</p>
+              <p>Track orders</p>
+              <p>Returns and exchanges</p>
+            </div>
+          </div>
+
+          <div class="site-footer__col site-footer__col--legal">
+            <button class="site-footer__col-title" type="button" aria-expanded="false">LEGAL</button>
+            <div class="site-footer__col-body" hidden>
+              <p>Terms of sale</p>
+              <p>Privacy policy</p>
+              <p>Terms of Use</p>
+              <p>Manage cookies</p>
+              <p>Accessibility</p>
+            </div>
+          </div>
+
+          <div class="site-footer__col site-footer__col--follow">
+            <button class="site-footer__col-title" type="button" aria-expanded="false">FOLLOW</button>
+            <div class="site-footer__col-body" hidden>
+              <p>Instagram</p>
+              <p>Facebook</p>
+              <p>X</p>
+              <p>Pinterest</p>
+            </div>
+          </div>
+
+          <form class="site-footer__newsletter" novalidate>
+            <p class="site-footer__col-title">NEWSLETTER</p>
+            <div class="site-footer__newsletter-row">
+              <input class="site-footer__newsletter-input" type="email" placeholder="Enter your email" aria-label="Email address">
+            </div>
+            <button class="site-footer__newsletter-button" type="submit">REGISTER</button>
+          </form>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p class="site-footer__country">COUNTRY<br>Sweden<br>(SEK)</p>
+
+          <div class="site-footer__brand" aria-hidden="true">
+            <img class="site-footer__brand-logo" src="assets/footer/lockup.svg" alt="">
+          </div>
+
+          <p class="site-footer__copyright">&copy;2027<br>MERA<br>GAAR</p>
+        </div>
+      </footer>
+    </div>
+    <p class="demo__label">.site-footer / .site-footer__links / .site-footer__bottom
+.site-footer__col / .site-footer__col--legal / .site-footer__col--follow
+.site-footer__col-title / .site-footer__col-body
+.site-footer__newsletter / .site-footer__newsletter-row / .site-footer__newsletter-input / .site-footer__newsletter-button
+.site-footer__country / .site-footer__brand / .site-footer__brand-logo / .site-footer__copyright</p>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Bag panel</h2>
+    <p class="demo__desc">css/site.css</p>
+    <div class="demo__item">
+      <div class="site__bag-panel bag-demo" style="display:block;">
+        <div class="site__bag-top">
+          <div class="site__bag-col">
+            <button class="site__wide-toggle" type="button">
+              <img src="assets/site/close-icon.svg" alt="">
+            </button>
+            <p class="site__wide-heading">BAG</p>
+          </div>
+        </div>
+        <div class="site__bag-empty">
+          <p class="site__wide-item">There are no items in your bag</p>
+        </div>
+        <div class="site__bag-footer">
+          <button type="button" class="site__bag-shop">SHOP</button>
+        </div>
+      </div>
+      <p class="demo__label">.site__bag-panel
+.site__bag-top / .site__bag-col
+.site__bag-empty
+.site__bag-footer / .site__bag-shop</p>
+    </div>
+  </section>
+</body>
+</html>

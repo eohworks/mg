@@ -1,0 +1,156 @@
+/* Base reset — applies site-wide, not tied to any one page or component. */
+body {
+  margin: 0;
+  padding-top: var(--header-height, 0px);
+  font-family: "adobe-jenson-pro", serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dotted-line utility — the hairline rule used under nav headings, search
+   bars, and form fields. Default position is bottom; add --top to flip it. */
+.dotted-line,
+.site__wide-search-bar,
+.site__bag-empty,
+.site-footer__col-title,
+.site-footer__newsletter-row {
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+}
+
+.dotted-line,
+.site__wide-search-bar,
+.site-footer__col-title,
+.site-footer__newsletter-row {
+  background-position: left bottom;
+}
+
+.dotted-line--top,
+.site__bag-empty {
+  background-position: left top;
+}
+
+/* Layout grid — sm 6 / md 12 / lg 18 columns, from tokens.json.
+   Breakpoints match the nav's own (site.css): <768 / 768–1023 / 1024+. */
+.grid {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: repeat(var(--grid-sm-columns), 1fr);
+  gap: var(--grid-sm-gutter);
+  padding-left: var(--grid-sm-margin);
+  padding-right: var(--grid-sm-margin);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(var(--grid-md-columns), 1fr);
+    gap: var(--grid-md-gutter);
+    padding-left: var(--grid-md-margin);
+    padding-right: var(--grid-md-margin);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(var(--grid-lg-columns), 1fr);
+    gap: var(--grid-lg-gutter);
+    padding-left: var(--grid-lg-margin);
+    padding-right: var(--grid-lg-margin);
+  }
+}
+
+.grid__col {
+  grid-column: span var(--grid-col-span, 1);
+}
+
+/* Nav link reset — lets an <a> stand in for heading/item text without
+   inheriting default link styling. */
+.site__wide-heading a,
+.site__wide-item a {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+
+/* Product card component — used on the PLP grid. */
+.product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-bg);
+}
+
+.product__media {
+  position: relative;
+  aspect-ratio: 1 / 1.15;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--grey-5);
+  transition: border-color 0.3s ease;
+}
+
+.product:hover .product__media {
+  border-color: var(--grey-0);
+}
+
+.product__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.product__image--hover {
+  opacity: 0;
+  transform: scale(1.07);
+  transform-origin: bottom;
+}
+
+.product:hover .product__image--hover {
+  opacity: 1;
+}
+
+.product__body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: var(--space-4);
+}
+
+.product__title,
+.product__price {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--font-size-0);
+  line-height: 15px;
+  color: var(--grey-0);
+}
+
+.product--mood {
+  position: relative;
+  aspect-ratio: 426.667 / 575;
+  justify-content: flex-end;
+}
+
+.product--mood .product__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product--mood .product__body {
+  position: relative;
+  z-index: 1;
+}
+
+.product--mood .product__title,
+.product--mood .product__price {
+  color: var(--grey-5);
+}
