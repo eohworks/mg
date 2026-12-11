@@ -1,8 +1,20 @@
+/* Typeface switch. --font-base is the single source for body text.
+   Default: Adobe Jenson Pro. Set data-typeface="roman" on <html> to switch every
+   component that reads --font-base to P22 (currently P22 Underground, the P22
+   family in Typekit kit pdy4ucr). */
+:root {
+  --font-base: "adobe-jenson-pro", serif;
+}
+
+:root[data-typeface="roman"] {
+  --font-base: "p22-underground", serif;
+}
+
 /* Base reset — applies site-wide, not tied to any one page or component. */
 body {
   margin: 0;
   padding-top: var(--header-height, 0px);
-  font-family: "adobe-jenson-pro", serif;
+  font-family: var(--font-base);
   background: var(--color-bg);
   color: var(--color-text);
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -13,8 +25,7 @@ body {
 .dotted-line,
 .site__wide-search-bar,
 .site__bag-empty,
-.site-footer__col-title,
-.site-footer__newsletter-row {
+.site-footer__col-title {
   background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
   background-size: 3px 1px;
   background-repeat: repeat-x;
@@ -22,8 +33,7 @@ body {
 
 .dotted-line,
 .site__wide-search-bar,
-.site-footer__col-title,
-.site-footer__newsletter-row {
+.site-footer__col-title {
   background-position: left bottom;
 }
 

@@ -12,3 +12,25 @@
     });
   });
 })();
+
+(function () {
+  var options = document.querySelectorAll("[data-typeface-option]");
+  if (!options.length) return;
+
+  function apply(name) {
+    if (name === "roman") {
+      document.documentElement.setAttribute("data-typeface", "roman");
+    } else {
+      document.documentElement.removeAttribute("data-typeface");
+    }
+    options.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-typeface-option") === name ? "true" : "false");
+    });
+  }
+
+  options.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      apply(btn.getAttribute("data-typeface-option"));
+    });
+  });
+})();

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/signup.css">
 </head>
 <body>
   <section class="site" id="site">
@@ -249,6 +250,8 @@
           <p>FAQ</p>
           <p>Find a store</p>
           <p>Gifting</p>
+          <p><button class="site-footer__typeface" type="button" data-typeface-option="jenson" aria-pressed="true">Jenson</button></p>
+          <p><button class="site-footer__typeface" type="button" data-typeface-option="roman" aria-pressed="false">P22</button></p>
         </div>
       </div>
 
@@ -284,13 +287,20 @@
         </div>
       </div>
 
-      <form class="site-footer__newsletter" novalidate>
-        <p class="site-footer__col-title">NEWSLETTER</p>
-        <div class="site-footer__newsletter-row">
-          <input class="site-footer__newsletter-input" type="email" placeholder="Enter your email" aria-label="Email address">
-        </div>
-        <button class="site-footer__newsletter-button" type="submit">REGISTER</button>
-      </form>
+      <div class="site-footer__newsletter">
+        <form class="signup" novalidate>
+          <div class="signup__head dotted-line">
+            <p class="signup__title">SUBSCRIBE</p>
+          </div>
+          <p class="signup__text">Subscribe for all information on our products and projects.</p>
+          <div class="signup__field dotted-line">
+            <input class="signup__input" type="email" placeholder="Your email" aria-label="Email address">
+            <button class="signup__submit" type="submit" aria-label="Subscribe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L16.5 12L9 18V6Z"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <div class="site-footer__bottom">

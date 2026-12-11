@@ -1,0 +1,154 @@
+/* Product details component — PDP info panel (Figma: .product-details).
+   Fixed 258px wide with 18px inner padding, stacked: title block, add-to-bag
+   button, then collapsible accordions. */
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 258px;
+  max-width: 100%;
+  padding: var(--space-3);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+}
+
+/* Title block: name + price row, then weight line. */
+.product-details__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.product-details__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.product-details__name,
+.product-details__price,
+.product-details__weight {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--font-size-0);
+  line-height: 15px;
+  letter-spacing: 1.4px;
+}
+
+.product-details__name {
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.product-details__price {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.product-details__weight {
+  color: var(--color-text-muted);
+}
+
+/* Add to bag — the inverse of the page colour, full width of the panel. */
+.product-details__add {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--grey-0);
+  color: var(--grey-5);
+  font-family: inherit;
+  font-weight: 400;
+  font-size: var(--font-size-0);
+  line-height: 15px;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.product-details__add:focus-visible {
+  outline: 1px solid var(--grey-0);
+  outline-offset: 2px;
+}
+
+/* Accordions — dashed top rule, collapsed by default. */
+.product-details__accordions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.product-details__accordion {
+  width: 100%;
+}
+
+.product-details__trigger {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--grey-0);
+  font-family: inherit;
+  font-weight: 400;
+  font-size: var(--font-size--1);
+  line-height: 15px;
+  letter-spacing: 1.2124px;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.product-details__trigger {
+  justify-content: space-between;
+}
+
+.product-details__trigger:focus-visible {
+  outline: 1px solid var(--grey-0);
+  outline-offset: 2px;
+}
+
+/* Carbon caret--down (solid triangle). Points down when closed; rotates to
+   point up when the accordion is open. */
+.product-details__chevron {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.product-details__chevron svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.product-details__trigger[aria-expanded="true"] .product-details__chevron {
+  transform: rotate(180deg);
+}
+
+.product-details__panel {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 0 var(--space-2);
+  font-size: var(--font-size-0);
+  line-height: 15px;
+  letter-spacing: 1.4px;
+}
+
+.product-details__panel[hidden] {
+  display: none;
+}

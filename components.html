@@ -9,7 +9,11 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/plp.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/signup.css">
+  <link rel="stylesheet" href="css/product-details.css">
+  <link rel="stylesheet" href="css/carousel.css">
   <style>
     /* Gallery-only layout — not part of the production component styles. */
     body {
@@ -144,6 +148,45 @@
     .navbar-demo .site__navbar-mobile {
       position: static !important;
       inset: auto !important;
+    }
+
+    .navbar-states {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin: var(--space-3) 0;
+    }
+
+    .navbar-states__btn {
+      font: inherit;
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--grey-3);
+      background: transparent;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    .navbar-states__label {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      min-width: 40px;
+    }
+
+    .navbar-states__btn[aria-pressed="true"] {
+      background: var(--color-text);
+      color: var(--color-bg);
+    }
+
+    /* Gallery only: on PLP below 768px the real page shows the tablet bar in
+       place of the mobile variant (css/plp.css), so mirror that in the demo. */
+    @media (max-width: 767px) {
+      body.plp-page .navbar-demo > .site__navbar-mobile {
+        display: none !important;
+      }
+      body.plp-page .navbar-demo > .site__navbar-tablet {
+        display: flex !important;
+      }
     }
 
     .footer-preview {
@@ -439,6 +482,18 @@
       <span class="bp-label bp-label--md">md — tablet nav</span>
       <span class="bp-label bp-label--lg">lg — desktop nav</span>
     </p>
+    <div class="navbar-states" role="group" aria-label="Navbar page">
+      <span class="navbar-states__label">Page</span>
+      <button class="navbar-states__btn" type="button" data-page="home" aria-pressed="true">Home</button>
+      <button class="navbar-states__btn" type="button" data-page="plp" aria-pressed="false">PLP</button>
+    </div>
+    <div class="navbar-states" role="group" aria-label="Navbar state">
+      <span class="navbar-states__label">State</span>
+      <button class="navbar-states__btn" type="button" data-state="closed" aria-pressed="false">Closed</button>
+      <button class="navbar-states__btn" type="button" data-state="open" aria-pressed="true">Open</button>
+      <button class="navbar-states__btn" type="button" data-state="search" aria-pressed="false">Open + search</button>
+      <button class="navbar-states__btn" type="button" data-state="scrolled" aria-pressed="false">Closed, scrolled down (icons hidden)</button>
+    </div>
     <div class="navbar-demo">
       <div class="site__navbar is-open">
         <div class="site__wide-col site__wide-toggle-col">
@@ -593,6 +648,67 @@
   </section>
 
   <section class="demo">
+    <h2 class="demo__title">Carousel dots</h2>
+    <p class="demo__desc">css/carousel.css — js/carousel.js</p>
+    <div class="demo__row">
+      <div class="demo__item">
+        <div class="carousel__dots" role="group" aria-label="Two slides">
+          <button class="carousel__dot is-active" type="button" aria-label="Slide 1" aria-current="true"></button>
+          <button class="carousel__dot" type="button" aria-label="Slide 2" aria-current="false"></button>
+        </div>
+        <p class="demo__label">.carousel__dots
+.carousel__dot / .carousel__dot.is-active</p>
+      </div>
+      <div class="demo__item">
+        <div class="carousel__dots" role="group" aria-label="Four slides">
+          <button class="carousel__dot is-active" type="button" aria-label="Slide 1" aria-current="true"></button>
+          <button class="carousel__dot" type="button" aria-label="Slide 2" aria-current="false"></button>
+          <button class="carousel__dot" type="button" aria-label="Slide 3" aria-current="false"></button>
+          <button class="carousel__dot" type="button" aria-label="Slide 4" aria-current="false"></button>
+        </div>
+        <p class="demo__label">four slides</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Product details</h2>
+    <p class="demo__desc">css/product-details.css — js/product-details.js</p>
+    <div class="demo__row">
+      <div class="demo__item">
+        <section class="product-details">
+          <div class="product-details__title">
+            <div class="product-details__heading">
+              <p class="product-details__name">CANDLE<br>Fumeé de Jasmin</p>
+              <p class="product-details__price">$0.00</p>
+            </div>
+            <p class="product-details__weight">190 g.</p>
+          </div>
+          <button class="product-details__add" type="button">ADD TO BAG</button>
+          <div class="product-details__accordions">
+            <div class="product-details__accordion">
+              <button class="product-details__trigger dotted-line dotted-line--top" type="button" aria-expanded="false">Details<span class="product-details__chevron" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="24,12 16,22 8,12"/></svg></span></button>
+              <div class="product-details__panel" hidden>
+                High pump in black leather. Almond toe and low-cut front scoop. Satin insole and dark khaki leather 100 mm stacked heel.
+              </div>
+            </div>
+            <div class="product-details__accordion">
+              <button class="product-details__trigger dotted-line dotted-line--top" type="button" aria-expanded="false">Delivery &amp; returns<span class="product-details__chevron" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="24,12 16,22 8,12"/></svg></span></button>
+              <div class="product-details__panel" hidden>
+                High pump in black leather. Almond toe and low-cut front scoop. Satin insole and dark khaki leather 100 mm stacked heel.
+              </div>
+            </div>
+          </div>
+        </section>
+        <p class="demo__label">.product-details
+.product-details__title / __heading / __name / __price / __weight
+.product-details__add
+.product-details__accordions / __accordion / __trigger / __panel</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
     <h2 class="demo__title">Footer</h2>
     <p class="demo__desc">css/footer.css — .site-footer. Resize the window to see it switch from a mobile accordion to a tablet 3-col grid to the desktop 18-col grid.</p>
     <p>Current breakpoint:
@@ -645,13 +761,20 @@
             </div>
           </div>
 
-          <form class="site-footer__newsletter" novalidate>
-            <p class="site-footer__col-title">NEWSLETTER</p>
-            <div class="site-footer__newsletter-row">
-              <input class="site-footer__newsletter-input" type="email" placeholder="Enter your email" aria-label="Email address">
-            </div>
-            <button class="site-footer__newsletter-button" type="submit">REGISTER</button>
-          </form>
+          <div class="site-footer__newsletter">
+            <form class="signup" novalidate>
+              <div class="signup__head dotted-line">
+                <p class="signup__title">SUBSCRIBE</p>
+              </div>
+              <p class="signup__text">Subscribe for all information on our products and projects.</p>
+              <div class="signup__field dotted-line">
+                <input class="signup__input" type="email" placeholder="Your email" aria-label="Email address">
+                <button class="signup__submit" type="submit" aria-label="Subscribe">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L16.5 12L9 18V6Z"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
 
         <div class="site-footer__bottom">
@@ -668,7 +791,7 @@
     <p class="demo__label">.site-footer / .site-footer__links / .site-footer__bottom
 .site-footer__col / .site-footer__col--legal / .site-footer__col--follow
 .site-footer__col-title / .site-footer__col-body
-.site-footer__newsletter / .site-footer__newsletter-row / .site-footer__newsletter-input / .site-footer__newsletter-button
+.site-footer__newsletter / .signup (css/signup.css)
 .site-footer__country / .site-footer__brand / .site-footer__brand-logo / .site-footer__copyright</p>
   </section>
 
@@ -698,5 +821,84 @@
 .site__bag-footer / .site__bag-shop</p>
     </div>
   </section>
+
+  <script>
+    /* Gallery-only state switcher. The real js/site.js drives these states by
+       setting the same classes and `hidden` attributes on the same elements;
+       this mirrors that for the static demo variants. */
+    (function () {
+      var STATES = {
+        closed:   { open: false, search: false, iconsHidden: false },
+        open:     { open: true,  search: false, iconsHidden: false },
+        search:   { open: true,  search: true,  iconsHidden: false },
+        scrolled: { open: false, search: false, iconsHidden: true }
+      };
+      var variants = Array.prototype.slice.call(document.querySelectorAll('.navbar-demo > div'));
+      var stateButtons = Array.prototype.slice.call(document.querySelectorAll('[data-state]'));
+      var pageButtons = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+
+      function setHidden(v, selector, hidden) {
+        v.querySelectorAll(selector).forEach(function (el) { el.hidden = hidden; });
+      }
+
+      function apply(name) {
+        var s = STATES[name];
+        if (!s) return;
+
+        variants.forEach(function (v) {
+          v.classList.toggle('is-open', s.open);
+          v.classList.toggle('is-search', s.search);
+          v.classList.toggle('is-icons-hidden', s.iconsHidden);
+
+          setHidden(v, '.site__wide-category', !s.open);
+          setHidden(v, '.site__wide-about-card', !s.open || s.search);
+          setHidden(v, '.site__wide-wordmark, .site__wide-mobile-wordmark', s.open);
+          setHidden(v, '.site__wide-bag, .site__wide-tablet-bag-col', s.open);
+          setHidden(v, '.site__wide-search-bar', !s.search);
+          setHidden(v, '.site__wide-search-toggle', s.search);
+
+          var toggleImg = v.querySelector('.site__wide-toggle img, .site__wide-mobile-toggle img');
+          if (toggleImg) {
+            toggleImg.src = s.open ? 'assets/site/close-icon.svg' : 'assets/site/menu-icon.svg';
+          }
+          var searchImg = v.querySelector('.site__wide-search-toggle img');
+          if (searchImg) {
+            searchImg.src = s.open ? 'assets/site/wide-search-icon-dark.svg' : 'assets/site/wide-search-icon.svg';
+          }
+        });
+
+        stateButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-state') === name ? 'true' : 'false');
+        });
+      }
+
+      /* PLP's collapsed bar is styled by css/plp.css, whose rules are all scoped
+         to body.plp-page. Toggling that class is what switches the closed bar
+         to the PLP treatment (72px bar, centred logo, dark icons, surface). */
+      function applyPage(name) {
+        document.body.classList.toggle('plp-page', name === 'plp');
+        /* PLP uses the lockup logo; HOME uses the plain wordmark. */
+        var logoSrc = name === 'plp' ? 'assets/lockup.svg' : 'assets/site/wordmark.svg';
+        document.querySelectorAll('.navbar-demo .site__wide-wordmark, .navbar-demo .site__wide-mobile-wordmark').forEach(function (img) {
+          img.src = logoSrc;
+        });
+        pageButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-page') === name ? 'true' : 'false');
+        });
+      }
+
+      stateButtons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.getAttribute('data-state')); });
+      });
+      pageButtons.forEach(function (b) {
+        b.addEventListener('click', function () { applyPage(b.getAttribute('data-page')); });
+      });
+
+      applyPage('home');
+      apply('open');
+    })();
+  </script>
+  <script src="js/product-details.js"></script>
+  <script src="js/carousel.js"></script>
 </body>
 </html>
