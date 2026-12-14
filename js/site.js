@@ -127,6 +127,8 @@
         });
       }
       bagPanel.hidden = !isOpen;
+      // The navbars are hidden for as long as the bag is open (css/bag.css).
+      document.body.classList.toggle("is-bag-open", isOpen);
     }
 
     [wideBag, wideMobileBag, wideTabletBag].forEach(function (bagToggleEl) {
