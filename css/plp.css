@@ -15,14 +15,13 @@
 
 .plp__hero-label {
   position: absolute;
-  left: 50%;
+  left: var(--space-4);
   bottom: var(--space-4);
-  transform: translateX(-50%);
   margin: 0;
-  font-weight: 600;
-  font-size: var(--font-size-0);
-  line-height: 15px;
-  letter-spacing: 0.84px;
+  font-weight: 400;
+  font-size: var(--font-size-6);
+  line-height: 1;
+  letter-spacing: 0.03em;
   color: var(--grey-5);
   white-space: nowrap;
 }
@@ -87,11 +86,11 @@
   }
 }
 
-/* PLP nav bar always carries a translucent surface, unlike the HOME hero overlay */
+/* PLP and PDP nav bar sits on a solid surface, unlike the HOME hero overlay */
 body:is(.plp-page, .pdp-page) .site__navbar,
 body:is(.plp-page, .pdp-page) .site__navbar-tablet {
   background: var(--color-bg);
-  opacity: 0.95;
+  opacity: 1;
 }
 
 body:is(.plp-page, .pdp-page) .site__navbar.is-open,
@@ -189,6 +188,15 @@ body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-icons-hidden:not(.is-open)
 
   body:is(.plp-page, .pdp-page) .site__wide-tablet-bag-col[hidden] {
     display: none;
+  }
+
+  /* Bag sits top right on mobile. Its column comes after the logo in the DOM,
+     so it is pulled out of flow and pinned to the bar's top right corner
+     (same 24px inset as the menu icon). */
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-tablet-bag-col {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
   }
 
   /* The 192px fixed column width only fits a tablet-wide bar; at mobile widths

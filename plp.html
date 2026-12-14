@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/plp.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/signup.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <link rel="stylesheet" href="css/button.css">
 </head>
 <body class="plp-page">
   <div class="site__navbar" id="siteNavbar">
@@ -111,7 +113,7 @@
   <main class="plp">
     <div class="plp__hero">
       <img src="assets/plp/hero.png" alt="">
-      <p class="plp__hero-label">CATEGORY</p>
+      <p class="plp__hero-label">Candles</p>
     </div>
 
     <div class="plp__grid plp__grid--primary">
@@ -120,7 +122,7 @@
           <img class="product__bg" src="assets/product/mood-blueish.jpg" alt="">
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -130,7 +132,7 @@
           <img class="product__bg" src="assets/product/mood-brownish.jpg" alt="">
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -140,7 +142,7 @@
           <img class="product__bg" src="assets/product/mood-redish.jpg" alt="">
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -155,7 +157,7 @@
         </div>
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -168,7 +170,7 @@
         </div>
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -181,7 +183,7 @@
         </div>
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -194,7 +196,7 @@
         </div>
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -207,7 +209,7 @@
         </div>
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -220,7 +222,7 @@
         </div>
         <div class="product__body">
           <p class="product__title">CANDLE Fume&eacute; de Jasmin</p>
-          <p class="product__price">&euro;0.00</p>
+          <p class="product__price">$80.00</p>
         </div>
         </a>
       </article>
@@ -230,12 +232,8 @@
   <footer class="site-footer">
     <div class="site-footer__links">
       <div class="site-footer__col">
-        <button class="site-footer__col-title" type="button" aria-expanded="false" aria-controls="footer-services">SERVICES</button>
-        <div class="site-footer__col-body" id="footer-services" hidden>
-          <p>Contact us</p>
-          <p>FAQ</p>
-          <p>Find a store</p>
-          <p>Gifting</p>
+        <button class="site-footer__col-title" type="button" aria-expanded="false" aria-controls="footer-typeface">TYPEFACE</button>
+        <div class="site-footer__col-body" id="footer-typeface" hidden>
           <p><button class="site-footer__typeface" type="button" data-typeface-option="jenson" aria-pressed="true">Jenson</button></p>
           <p><button class="site-footer__typeface" type="button" data-typeface-option="roman" aria-pressed="false">P22</button></p>
         </div>
@@ -300,7 +298,82 @@
     </div>
   </footer>
 
+  <div class="site__bag-panel" id="siteBagPanel" hidden>
+    <section class="bag bag--upsell" aria-label="You may also like">
+      <p class="bag__upsell-title">You may also like</p>
+      <ul class="bag__upsell-list">
+        <li class="bag__upsell-item">
+          <div class="bag__upsell-image"><img src="assets/pdp/candle-light.jpg" alt=""></div>
+          <div class="bag__upsell-details">
+            <p class="bag__upsell-name">CANDLE<br>Fumeé de Jasmin</p>
+            <div class="bag__upsell-row">
+              <p class="bag__upsell-price">$80.00</p>
+              <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Fumeé de Jasmin to bag" data-bag-add data-product-id="candle-fumee-de-jasmin" data-product-name="CANDLE" data-product-variant="Fumeé de Jasmin" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-light.jpg">+</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="bag" aria-label="Bag">
+      <header class="bag__header">
+        <p class="bag__title">BAG</p>
+        <button class="bag__close" type="button" id="siteBagClose" aria-label="Close bag" aria-controls="siteBagPanel">
+          <img src="assets/bag/close-icon.svg" alt="">
+        </button>
+      </header>
+      <p class="bag__empty">There are no items in your bag</p>
+      <ul class="bag__list" id="siteBagList" hidden></ul>
+      <p class="bag__delivery" hidden>Estimated delivery 01/01/2027</p>
+      <div class="bag__upsell-strip" aria-label="You may also like">
+        <p class="bag__upsell-title">You may also like</p>
+        <div class="bag__upsell-track">
+          <article class="bag__upsell-card">
+            <div class="bag__upsell-image"><img src="assets/pdp/candle-light.jpg" alt=""></div>
+            <div class="bag__upsell-details">
+              <p class="bag__upsell-name">CANDLE<br>Fumeé de Jasmin</p>
+              <div class="bag__upsell-row">
+                <p class="bag__upsell-price">$80.00</p>
+                <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Fumeé de Jasmin to bag" data-bag-add data-product-id="candle-fumee-de-jasmin" data-product-name="CANDLE" data-product-variant="Fumeé de Jasmin" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-light.jpg">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="bag__upsell-card">
+            <div class="bag__upsell-image"><img src="assets/pdp/candle-dark.jpg" alt=""></div>
+            <div class="bag__upsell-details">
+              <p class="bag__upsell-name">CANDLE<br>Placeholder</p>
+              <div class="bag__upsell-row">
+                <p class="bag__upsell-price">$80.00</p>
+                <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Placeholder to bag" data-bag-add data-product-id="candle-placeholder-2" data-product-name="CANDLE" data-product-variant="Placeholder" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-dark.jpg">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="bag__upsell-card">
+            <div class="bag__upsell-image"><img src="assets/bag/product-candle.jpg" alt=""></div>
+            <div class="bag__upsell-details">
+              <p class="bag__upsell-name">CANDLE<br>Placeholder</p>
+              <div class="bag__upsell-row">
+                <p class="bag__upsell-price">$80.00</p>
+                <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Placeholder to bag" data-bag-add data-product-id="candle-placeholder-3" data-product-name="CANDLE" data-product-variant="Placeholder" data-product-weight="190 g." data-product-price="80" data-product-image="assets/bag/product-candle.jpg">+</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="bag__summary" id="siteBagSummary" hidden>
+        <div class="bag__row"><span>SHIPPING</span><span>Complimentary</span></div>
+        <div class="bag__row bag__total"><span>TOTAL</span><span id="siteBagTotal">$80.00</span></div>
+        <p class="bag__vat">VAT included.</p>
+      </div>
+      <div class="bag__footer">
+        <button class="button bag__shop" type="button">Shop</button>
+        <button class="button bag__checkout" type="button" hidden>Checkout</button>
+        <button class="button button--secondary bag__apple-pay" type="button" aria-label="Pay with Apple Pay" hidden><img src="assets/bag/apple-pay.png" alt=""></button>
+      </div>
+    </section>
+  </div>
+
   <script src="js/site.js"></script>
+  <script src="js/bag.js"></script>
   <script src="js/footer.js"></script>
 </body>
 </html>

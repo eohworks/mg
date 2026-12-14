@@ -36,7 +36,7 @@
   font-weight: 400;
   font-size: var(--font-size-0);
   line-height: 15px;
-  letter-spacing: 1.4px;
+  letter-spacing: 0.03em;
 }
 
 .product-details__name {
@@ -51,32 +51,6 @@
 
 .product-details__weight {
   color: var(--color-text-muted);
-}
-
-/* Add to bag — the inverse of the page colour, full width of the panel. */
-.product-details__add {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 100%;
-  margin: 0;
-  padding: var(--space-2) 10px;
-  border: 0;
-  border-radius: 0;
-  background: var(--grey-0);
-  color: var(--grey-5);
-  font-family: inherit;
-  font-weight: 400;
-  font-size: var(--font-size-0);
-  line-height: 15px;
-  letter-spacing: 1.4px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.product-details__add:focus-visible {
-  outline: 1px solid var(--grey-0);
-  outline-offset: 2px;
 }
 
 /* Accordions — dashed top rule, collapsed by default. */
@@ -104,7 +78,7 @@
   font-weight: 400;
   font-size: var(--font-size--1);
   line-height: 15px;
-  letter-spacing: 1.2124px;
+  letter-spacing: 0.03em;
   text-align: left;
   text-transform: uppercase;
   cursor: pointer;
@@ -146,7 +120,7 @@
   padding: 0 0 var(--space-2);
   font-size: var(--font-size-0);
   line-height: 15px;
-  letter-spacing: 1.4px;
+  letter-spacing: 0.03em;
 }
 
 .product-details__panel[hidden] {

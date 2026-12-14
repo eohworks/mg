@@ -13,6 +13,44 @@
   min-height: 0;
 }
 
+/* Subtle shade across the bottom of the hero photo so the quote reads on light
+   areas. Sits above the image and below the quote (z-index 1). */
+.site__image {
+  position: relative;
+}
+
+.site__image::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* Quote over the hero photo, bottom left, same position as the home labels. */
+.site__hero-quote {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--font-size-6);
+  letter-spacing: 0.03em;
+  color: var(--grey-5);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .site__hero-quote {
+    bottom: var(--space-4);
+    left: var(--space-4);
+  }
+}
+
 .site__image a {
   display: block;
   width: 100%;
@@ -34,7 +72,7 @@
   margin: 0;
   font-weight: 400;
   font-size: var(--font-size--1);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   color: var(--grey-5);
 }
 
@@ -51,8 +89,8 @@
 .site__bottomleft-item {
   margin: 0;
   font-weight: 400;
-  font-size: var(--font-size-0);
-  letter-spacing: 0.06em;
+  font-size: var(--font-size-4);
+  letter-spacing: 0.03em;
   color: var(--grey-5);
 }
 
@@ -92,7 +130,7 @@
   width: 192px;
   height: 192px;
   background: var(--brand-red);
-  opacity: 0.95;
+  opacity: 1;
 }
 
 .site__wordmark {
@@ -103,6 +141,7 @@
   height: 144px;
   display: block;
 }
+
 
 .site__icon-row {
   flex: none;
@@ -158,7 +197,7 @@
   padding: var(--space-3) 0;
   box-sizing: border-box;
   background: var(--brand-red);
-  opacity: 0.95;
+  opacity: 1;
 }
 
 .site__menu-bottom {
@@ -171,7 +210,7 @@
   padding: var(--space-3) 0;
   box-sizing: border-box;
   background: var(--brand-red);
-  opacity: 0.95;
+  opacity: 1;
 }
 
 .site__menu-item {
@@ -394,12 +433,40 @@
   display: block;
 }
 
+/* Quantity shown to the right of the bag icon once the bag has items. */
+.site__wide-bag {
+  position: relative;
+}
+
+.site__wide-bag-count {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  margin-left: var(--space-0-667);
+  font-family: var(--font-base);
+  font-size: var(--font-size--1);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--grey-5);
+}
+
+.site__wide-bag-count[hidden] {
+  display: none;
+}
+
+body:is(.plp-page, .pdp-page) .site__wide-bag-count {
+  color: var(--grey-0);
+}
+
 .site__wide-brand {
   align-items: center;
   justify-content: center;
   padding: var(--space-3) 0;
   background: var(--color-bg);
 }
+
 
 .site__wide-brand a {
   display: block;
@@ -457,6 +524,14 @@
   width: 18px;
   height: 18px;
   display: block;
+}
+
+/* Collapsed navbars show only the combined menu/search icon, so the separate
+   search toggle is hidden until the menu is open. */
+.site__navbar:not(.is-open) .site__wide-search-toggle,
+.site__navbar-tablet:not(.is-open) .site__wide-search-toggle,
+.site__navbar-mobile:not(.is-open) .site__wide-search-toggle {
+  display: none;
 }
 
 .site__wide-search-col {
@@ -774,72 +849,14 @@
   }
 }
 
-.site__bag-panel,
-.site__bag-panel[hidden] {
-  display: none;
-}
 
-.site__bag-top {
-  display: flex;
-  gap: var(--space-4);
-}
 
-.site__bag-col {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-}
 
-.site__bag-wordmark-card {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3) 0;
-  background: var(--color-bg);
-}
 
-.site__bag-empty {
-  width: 100%;
-  box-sizing: border-box;
-  padding-top: var(--space-3);
-}
 
-.site__bag-panel .site__wide-heading,
-.site__bag-panel .site__wide-item {
-  cursor: default;
-}
 
-.site__bag-panel .site__wide-heading:hover,
-.site__bag-panel .site__wide-item:hover {
-  font-weight: 400;
-}
 
-.site__bag-footer {
-  flex: 1 1 auto;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-direction: column;
-}
 
-.site__bag-shop {
-  width: 100%;
-  margin-top: auto;
-  padding: var(--space-2) 10px;
-  border: none;
-  background: black;
-  color: white;
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 1.4px;
-  text-align: center;
-  cursor: pointer;
-}
 
 .site__wide-bag-col {
   position: relative;
@@ -850,28 +867,7 @@
 }
 
 @media (min-width: 768px) {
-  .site__bag-panel:not([hidden]) {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    width: 455px;
-    max-width: calc(100vw - var(--space-4) * 2);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    padding: var(--space-4);
-    box-sizing: border-box;
-    background: var(--color-bg);
-    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12);
-  }
 
-  .site__bag-col,
-  .site__bag-wordmark-card {
-    width: 192px;
-    height: 192px;
-  }
 
   .site__wide-about-col.site__wide-bag-col .site__wide-bag {
     top: 0;
@@ -879,43 +875,55 @@
   }
 }
 
+/* Bag drawer shell (index.html #siteBagPanel). The .bag component
+   (css/bag.css) fills it. Hidden until js/site.js removes the hidden attribute. */
+.site__bag-panel[hidden] {
+  display: none;
+}
+
+.site__bag-panel > .bag {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* md and lg: the panel holds two flex columns, the upsell (3 parts) and the
+   .bag (6 parts), split by the grid gutter. The panel spans 75% of the viewport
+   on md and 50% on lg. The panel itself has no background so the upsell stays
+   see-through; the .bag supplies its own background. On sm it covers the full
+   viewport. */
+@media (min-width: 768px) {
+  .site__bag-panel:not([hidden]) {
+    --bag-gap: var(--grid-md-gutter);
+    display: flex;
+    gap: 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 75%;
+    box-sizing: border-box;
+    background: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site__bag-panel:not([hidden]) {
+    --bag-gap: var(--grid-lg-gutter);
+    gap: 0;
+    width: 50%;
+  }
+}
+
 @media (max-width: 767px) {
   .site__bag-panel:not([hidden]) {
+    display: block;
     position: fixed;
     inset: 0;
     z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-3);
-    box-sizing: border-box;
     background: var(--color-bg);
   }
-
-  .site__bag-top {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-3);
-  }
-
-  .site__bag-col,
-  .site__bag-wordmark-card {
-    width: auto;
-    height: auto;
-    aspect-ratio: 1;
-  }
-
-  .site__bag-wordmark-card {
-    max-width: 192px;
-    padding: 0 var(--space-3);
-    margin: 0 auto;
-  }
-
-  .site__bag-wordmark-card .site__wide-wordmark {
-    width: 100%;
-    height: 100%;
-  }
-
 }
 
 /* All breakpoints: navbar icons sit 4px (--space-0-667) below the top of their box. */

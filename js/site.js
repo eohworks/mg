@@ -1,4 +1,7 @@
 (function () {
+  /* Close functions for every navbar state; opening the bag runs them all. */
+  var closeNavbars = [];
+
   var widget = document.getElementById("siteMenu");
   var toggle = document.getElementById("siteToggle");
   var toggleIcon = document.getElementById("siteToggleIcon");
@@ -36,6 +39,10 @@
     toggle.addEventListener("click", function () {
       setOpen(foldout.hidden);
     });
+
+    closeNavbars.push(function () {
+      setOpen(false);
+    });
   }
 
   var wideWidget = document.getElementById("siteNavbar");
@@ -53,6 +60,10 @@
 
   if (wideWidget && wideToggle && wideToggleIcon && wideObjects && wideFragrance && wideAbout) {
     var wideSearchActive = false;
+
+    closeNavbars.push(function () {
+      setWideOpen(false);
+    });
 
     function setWideOpen(isOpen, isSearch) {
       wideSearchActive = isOpen && !!isSearch;
@@ -110,6 +121,11 @@
 
   if (bagPanel && bagClose) {
     function setBagOpen(isOpen) {
+      if (isOpen) {
+        closeNavbars.forEach(function (closeNavbar) {
+          closeNavbar();
+        });
+      }
       bagPanel.hidden = !isOpen;
     }
 
@@ -142,6 +158,10 @@
 
   if (wideMobileWidget && wideMobileToggle && wideMobileToggleIcon && wideMobileObjects && wideMobileFragrance && wideMobileAbout) {
     var wideMobileSearchActive = false;
+
+    closeNavbars.push(function () {
+      setWideMobileOpen(false);
+    });
 
     function setWideMobileOpen(isOpen, isSearch) {
       wideMobileSearchActive = isOpen && !!isSearch;
@@ -215,6 +235,10 @@
 
   if (wideTabletWidget && wideTabletToggle && wideTabletToggleIcon && wideTabletObjects && wideTabletFragrance && wideTabletAbout) {
     var wideTabletSearchActive = false;
+
+    closeNavbars.push(function () {
+      setWideTabletOpen(false);
+    });
 
     function setWideTabletOpen(isOpen, isSearch) {
       wideTabletSearchActive = isOpen && !!isSearch;

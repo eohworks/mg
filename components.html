@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/signup.css">
   <link rel="stylesheet" href="css/product-details.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <link rel="stylesheet" href="css/button.css">
   <link rel="stylesheet" href="css/carousel.css">
   <style>
     /* Gallery-only layout — not part of the production component styles. */
@@ -114,23 +116,6 @@
       aspect-ratio: 426.667 / 575;
     }
 
-    .bag-demo {
-      width: 320px;
-      border: 1px solid var(--grey-3);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* The real .site__bag-panel is position:fixed in production (it's a
-       viewport-edge drawer); contain it here so the gallery can preview it
-       inline instead of it covering the whole page. */
-    .bag-demo.site__bag-panel {
-      position: static !important;
-      inset: auto !important;
-      width: 100% !important;
-      max-width: none !important;
-      box-shadow: none !important;
-    }
 
     .navbar-demo {
       position: relative;
@@ -331,6 +316,58 @@
       <div class="space-row">
         <div class="space-bar" style="width:var(--space-6)"></div>
         <p class="demo__label">--space-6 (36px)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Typescale</h2>
+    <p class="demo__desc">css/tokens.css (font sizes) and css/components.css (--font-base). Sizes are the tokens; line heights are the values used in the components.</p>
+    <div class="demo__row" style="flex-direction:column;align-items:flex-start;gap:var(--space-4)">
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:var(--font-size-0);line-height:15px;margin:0">The quick brown fox jumps over the lazy dog. MERA GAAR</p>
+        <p class="demo__label">--font-size-0 (14px, base) · line-height 15px</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:var(--font-size--1);line-height:15px;margin:0">The quick brown fox jumps over the lazy dog. MERA GAAR</p>
+        <p class="demo__label">--font-size--1 (12.12px) · line-height 15px</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:var(--font-size-0);line-height:20px;margin:0">Body copy line height 20px, used in the footer and product text.</p>
+        <p class="demo__label">--font-size-0 (14px) · line-height 20px</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:var(--font-size-0);line-height:24px;margin:0">Line height 24px, matches the close icon.</p>
+        <p class="demo__label">--font-size-0 (14px) · line-height 24px</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-family:var(--font-base);font-size:var(--font-size-0);margin:0">Typeface: --font-base (Jenson by default; P22 with data-typeface="roman")</p>
+        <p class="demo__label">--font-base</p>
+      </div>
+    </div>
+
+    <h3 class="demo__subtitle" style="margin-top:var(--space-6)">Unused levels</h3>
+    <p class="demo__desc">Other steps of the same scale, scale(n) = 14px × r<sup>n</sup>, r = 2/√3 (archive/css/type.css). Not tokens and not used by the current site.</p>
+    <div class="demo__row" style="flex-direction:column;align-items:flex-start;gap:var(--space-4)">
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:0.65625rem;line-height:15px;margin:0">Level n = −2</p>
+        <p class="demo__label">n = −2 · 10.5px · unused</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:1.01036rem;line-height:15px;margin:0">Level n = 1</p>
+        <p class="demo__label">n = 1 · 16.17px · unused</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:1.16667rem;line-height:15px;margin:0">Level n = 2</p>
+        <p class="demo__label">n = 2 · 18.67px · unused</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:1.3469rem;line-height:15px;margin:0">Level n = 3</p>
+        <p class="demo__label">n = 3 · 21.55px · unused (used only in archive/css/home.css)</p>
+      </div>
+      <div class="demo__item" style="width:100%">
+        <p style="font-size:1.55556rem;line-height:15px;margin:0">Level n = 4</p>
+        <p class="demo__label">n = 4 · 24.89px · unused</p>
       </div>
     </div>
   </section>
@@ -673,18 +710,18 @@
 
   <section class="demo">
     <h2 class="demo__title">Product details</h2>
-    <p class="demo__desc">css/product-details.css — js/product-details.js</p>
+    <p class="demo__desc">css/product-details.css — js/product-details.js. Shown closed; open a trigger to see its panel.</p>
     <div class="demo__row">
       <div class="demo__item">
         <section class="product-details">
           <div class="product-details__title">
             <div class="product-details__heading">
               <p class="product-details__name">CANDLE<br>Fumeé de Jasmin</p>
-              <p class="product-details__price">$0.00</p>
+              <p class="product-details__price">$80.00</p>
             </div>
             <p class="product-details__weight">190 g.</p>
           </div>
-          <button class="product-details__add" type="button">ADD TO BAG</button>
+          <button class="button product-details__add" type="button">ADD TO BAG</button>
           <div class="product-details__accordions">
             <div class="product-details__accordion">
               <button class="product-details__trigger dotted-line dotted-line--top" type="button" aria-expanded="false">Details<span class="product-details__chevron" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="24,12 16,22 8,12"/></svg></span></button>
@@ -703,7 +740,107 @@
         <p class="demo__label">.product-details
 .product-details__title / __heading / __name / __price / __weight
 .product-details__add
-.product-details__accordions / __accordion / __trigger / __panel</p>
+.product-details__accordions / __accordion / __trigger / __chevron / __panel
+Used on pdp.html. Trigger carries .dotted-line--top; the chevron rotates when aria-expanded="true". Panels use the hidden attribute.
+js/product-details.js toggles aria-expanded and hidden.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Button</h2>
+    <p class="demo__desc">css/button.css — Figma .button. Primary is black and filled; secondary (.button--secondary) is outlined. Height capped at --space-6 (36px).</p>
+    <div class="demo__row">
+      <div class="demo__item" style="width:320px">
+        <button class="button" type="button">Shop</button>
+        <p class="demo__label">.button (primary)</p>
+      </div>
+      <div class="demo__item" style="width:320px">
+        <button class="button button--secondary" type="button">Shop</button>
+        <p class="demo__label">.button .button--secondary</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2 class="demo__title">Bag</h2>
+    <p class="demo__desc">css/bag.css — Figma .bag (Default = empty, active = filled). Element names follow BEM: .bag__header, .bag__item, .bag__summary, .bag__footer.</p>
+    <div class="demo__row">
+      <div class="demo__item">
+        <section class="bag" aria-label="Bag, empty">
+          <header class="bag__header">
+            <p class="bag__title">BAG</p>
+            <button class="bag__close" type="button" aria-label="Close bag"><img src="assets/bag/close-icon.svg" alt=""></button>
+          </header>
+          <p class="bag__empty">There are no items in your bag</p>
+          <div class="bag__footer">
+            <button class="button" type="button">Shop</button>
+          </div>
+        </section>
+        <p class="demo__label">empty</p>
+      </div>
+      <div class="demo__item">
+        <section class="bag" aria-label="Bag, with items">
+          <header class="bag__header">
+            <p class="bag__title">BAG</p>
+            <button class="bag__close" type="button" aria-label="Close bag"><img src="assets/bag/close-icon.svg" alt=""></button>
+          </header>
+          <ul class="bag__list">
+            <li class="bag__item">
+              <div class="bag__image"><img src="assets/bag/product-candle.jpg" alt="CANDLE Fumeé de Jasmin"></div>
+              <div class="bag__details">
+                <div class="bag__info">
+                  <div class="bag__heading-row">
+                    <p class="bag__name">CANDLE<br>Fumeé de Jasmin</p>
+                    <p class="bag__price">$80.00</p>
+                  </div>
+                  <p class="bag__meta">190 g.</p>
+                </div>
+                <div class="bag__qty-row">
+                  <div class="bag__qty">
+                    <span class="bag__qty-label">QTY</span>
+                    <button class="bag__qty-button" type="button" aria-label="Decrease quantity">&ndash;</button>
+                    <span class="bag__qty-value">1</span>
+                    <button class="bag__qty-button" type="button" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button class="bag__remove" type="button">Remove</button>
+                </div>
+              </div>
+            </li>
+            <li class="bag__item">
+              <div class="bag__image"><img src="assets/bag/product-candle.jpg" alt="CANDLE Fumeé de Jasmin"></div>
+              <div class="bag__details">
+                <div class="bag__info">
+                  <div class="bag__heading-row">
+                    <p class="bag__name">CANDLE<br>Fumeé de Jasmin</p>
+                    <p class="bag__price">$80.00</p>
+                  </div>
+                  <p class="bag__meta">190 g.</p>
+                </div>
+                <div class="bag__qty-row">
+                  <div class="bag__qty">
+                    <span class="bag__qty-label">QTY</span>
+                    <button class="bag__qty-button" type="button" aria-label="Decrease quantity">&ndash;</button>
+                    <span class="bag__qty-value">1</span>
+                    <button class="bag__qty-button" type="button" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button class="bag__remove" type="button">Remove</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <p class="bag__delivery">Estimated delivery 01/01/2027</p>
+          <div class="bag__summary">
+            <div class="bag__row"><span>SHIPPING</span><span>Complimentary</span></div>
+            <div class="bag__row bag__total"><span>TOTAL</span><span>$140.00</span></div>
+            <p class="bag__vat">VAT included.</p>
+          </div>
+          <div class="bag__footer">
+            <button class="button" type="button">Checkout</button>
+            <button class="button button--secondary bag__apple-pay" type="button" aria-label="Pay with Apple Pay"><img src="assets/bag/apple-pay.png" alt=""></button>
+          </div>
+        </section>
+        <p class="demo__label">with items</p>
       </div>
     </div>
   </section>
@@ -795,32 +932,6 @@
 .site-footer__country / .site-footer__brand / .site-footer__brand-logo / .site-footer__copyright</p>
   </section>
 
-  <section class="demo">
-    <h2 class="demo__title">Bag panel</h2>
-    <p class="demo__desc">css/site.css</p>
-    <div class="demo__item">
-      <div class="site__bag-panel bag-demo" style="display:block;">
-        <div class="site__bag-top">
-          <div class="site__bag-col">
-            <button class="site__wide-toggle" type="button">
-              <img src="assets/site/close-icon.svg" alt="">
-            </button>
-            <p class="site__wide-heading">BAG</p>
-          </div>
-        </div>
-        <div class="site__bag-empty">
-          <p class="site__wide-item">There are no items in your bag</p>
-        </div>
-        <div class="site__bag-footer">
-          <button type="button" class="site__bag-shop">SHOP</button>
-        </div>
-      </div>
-      <p class="demo__label">.site__bag-panel
-.site__bag-top / .site__bag-col
-.site__bag-empty
-.site__bag-footer / .site__bag-shop</p>
-    </div>
-  </section>
 
   <script>
     /* Gallery-only state switcher. The real js/site.js drives these states by

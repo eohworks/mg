@@ -11,10 +11,12 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/signup.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <link rel="stylesheet" href="css/button.css">
 </head>
 <body>
   <section class="site" id="site">
-    <div class="site__image"><a href="plp.html"><img src="assets/site/hero.jpg" alt=""></a></div>
+    <div class="site__image"><a href="plp.html"><img src="assets/site/hero.jpg" alt=""></a><p class="site__hero-quote">A home is never merely a place</p></div>
 
     <nav class="site__topleft">
       <p class="site__topleft-item">OBJECTS</p>
@@ -196,26 +198,77 @@
     </div>
 
     <div class="site__bag-panel" id="siteBagPanel" hidden>
-      <div class="site__bag-top">
-        <div class="site__bag-col">
-          <button class="site__wide-toggle" type="button" id="siteBagClose" aria-label="Close bag" aria-controls="siteBagPanel">
-            <img src="assets/site/close-icon.svg" alt="">
+      <section class="bag bag--upsell" aria-label="You may also like">
+      <p class="bag__upsell-title">You may also like</p>
+      <ul class="bag__upsell-list">
+        <li class="bag__upsell-item">
+          <div class="bag__upsell-image"><img src="assets/pdp/candle-light.jpg" alt=""></div>
+          <div class="bag__upsell-details">
+            <p class="bag__upsell-name">CANDLE<br>Fumeé de Jasmin</p>
+            <div class="bag__upsell-row">
+              <p class="bag__upsell-price">$80.00</p>
+              <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Fumeé de Jasmin to bag" data-bag-add data-product-id="candle-fumee-de-jasmin" data-product-name="CANDLE" data-product-variant="Fumeé de Jasmin" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-light.jpg">+</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="bag" aria-label="Bag">
+        <header class="bag__header">
+          <p class="bag__title">BAG</p>
+          <button class="bag__close" type="button" id="siteBagClose" aria-label="Close bag" aria-controls="siteBagPanel">
+            <img src="assets/bag/close-icon.svg" alt="">
           </button>
-          <p class="site__wide-heading">BAG</p>
+        </header>
+        <p class="bag__empty">There are no items in your bag</p>
+        <ul class="bag__list" id="siteBagList" hidden></ul>
+        <p class="bag__delivery" hidden>Estimated delivery 01/01/2027</p>
+        <div class="bag__upsell-strip" aria-label="You may also like">
+          <p class="bag__upsell-title">You may also like</p>
+          <div class="bag__upsell-track">
+            <article class="bag__upsell-card">
+              <div class="bag__upsell-image"><img src="assets/pdp/candle-light.jpg" alt=""></div>
+              <div class="bag__upsell-details">
+                <p class="bag__upsell-name">CANDLE<br>Fumeé de Jasmin</p>
+                <div class="bag__upsell-row">
+                  <p class="bag__upsell-price">$80.00</p>
+                  <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Fumeé de Jasmin to bag" data-bag-add data-product-id="candle-fumee-de-jasmin" data-product-name="CANDLE" data-product-variant="Fumeé de Jasmin" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-light.jpg">+</button>
+                </div>
+              </div>
+            </article>
+            <article class="bag__upsell-card">
+              <div class="bag__upsell-image"><img src="assets/pdp/candle-dark.jpg" alt=""></div>
+              <div class="bag__upsell-details">
+                <p class="bag__upsell-name">CANDLE<br>Placeholder</p>
+                <div class="bag__upsell-row">
+                  <p class="bag__upsell-price">$80.00</p>
+                  <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Placeholder to bag" data-bag-add data-product-id="candle-placeholder-2" data-product-name="CANDLE" data-product-variant="Placeholder" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-dark.jpg">+</button>
+                </div>
+              </div>
+            </article>
+            <article class="bag__upsell-card">
+              <div class="bag__upsell-image"><img src="assets/bag/product-candle.jpg" alt=""></div>
+              <div class="bag__upsell-details">
+                <p class="bag__upsell-name">CANDLE<br>Placeholder</p>
+                <div class="bag__upsell-row">
+                  <p class="bag__upsell-price">$80.00</p>
+                  <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Placeholder to bag" data-bag-add data-product-id="candle-placeholder-3" data-product-name="CANDLE" data-product-variant="Placeholder" data-product-weight="190 g." data-product-price="80" data-product-image="assets/bag/product-candle.jpg">+</button>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-
-        <div class="site__bag-wordmark-card">
-          <img class="site__wide-wordmark" src="assets/site/wordmark.svg" alt="MERA GAAR">
+        <div class="bag__summary" id="siteBagSummary" hidden>
+          <div class="bag__row"><span>SHIPPING</span><span>Complimentary</span></div>
+          <div class="bag__row bag__total"><span>TOTAL</span><span id="siteBagTotal">$80.00</span></div>
+          <p class="bag__vat">VAT included.</p>
         </div>
-      </div>
-
-      <div class="site__bag-empty">
-        <p class="site__wide-item">There are no items in your bag</p>
-      </div>
-
-      <div class="site__bag-footer">
-        <button type="button" class="site__bag-shop">SHOP</button>
-      </div>
+        <div class="bag__footer">
+          <button class="button bag__shop" type="button">Shop</button>
+          <button class="button bag__checkout" type="button" hidden>Checkout</button>
+          <button class="button button--secondary bag__apple-pay" type="button" aria-label="Pay with Apple Pay" hidden><img src="assets/bag/apple-pay.png" alt=""></button>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -223,13 +276,13 @@
     <div class="site-duo__image">
       <a href="plp.html"><img src="assets/site/model.png" alt=""></a>
       <nav class="site__bottomleft">
-        <p class="site__bottomleft-item">OBJECTS</p>
+        <p class="site__bottomleft-item">Objects</p>
       </nav>
     </div>
     <div class="site-duo__image">
       <a href="plp.html"><img src="assets/site/saree.png" alt=""></a>
       <nav class="site__bottomleft">
-        <p class="site__bottomleft-item">FRAGRANCE</p>
+        <p class="site__bottomleft-item">Fragrance</p>
       </nav>
     </div>
   </section>
@@ -237,19 +290,15 @@
   <section class="site-wide">
     <a href="plp.html"><img src="assets/site/bloom.png" alt=""></a>
     <nav class="site__bottomleft">
-      <p class="site__bottomleft-item">EXPLORE</p>
+      <p class="site__bottomleft-item">Explore</p>
     </nav>
   </section>
 
   <footer class="site-footer">
     <div class="site-footer__links">
       <div class="site-footer__col">
-        <button class="site-footer__col-title" type="button" aria-expanded="false" aria-controls="footer-services">SERVICES</button>
-        <div class="site-footer__col-body" id="footer-services" hidden>
-          <p>Contact us</p>
-          <p>FAQ</p>
-          <p>Find a store</p>
-          <p>Gifting</p>
+        <button class="site-footer__col-title" type="button" aria-expanded="false" aria-controls="footer-typeface">TYPEFACE</button>
+        <div class="site-footer__col-body" id="footer-typeface" hidden>
           <p><button class="site-footer__typeface" type="button" data-typeface-option="jenson" aria-pressed="true">Jenson</button></p>
           <p><button class="site-footer__typeface" type="button" data-typeface-option="roman" aria-pressed="false">P22</button></p>
         </div>
@@ -315,6 +364,7 @@
   </footer>
 
   <script src="js/site.js"></script>
+  <script src="js/bag.js"></script>
   <script src="js/footer.js"></script>
 </body>
 </html>

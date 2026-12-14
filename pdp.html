@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/plp.css">
   <link rel="stylesheet" href="css/pdp.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <link rel="stylesheet" href="css/button.css">
 </head>
 <body class="pdp-page">
   <div class="site__navbar" id="siteNavbar">
@@ -141,11 +143,11 @@
         <div class="product-details__title">
           <div class="product-details__heading">
             <p class="product-details__name">CANDLE<br>Fumeé de Jasmin</p>
-            <p class="product-details__price">$0.00</p>
+            <p class="product-details__price">$80.00</p>
           </div>
           <p class="product-details__weight">190 g.</p>
         </div>
-        <button class="product-details__add" type="button">ADD TO BAG</button>
+        <button class="button product-details__add" type="button" data-bag-add data-product-id="candle-fumee-de-jasmin" data-product-name="CANDLE" data-product-variant="Fumeé de Jasmin" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-light.jpg">ADD TO BAG</button>
         <div class="product-details__accordions">
           <div class="product-details__accordion">
             <button class="product-details__trigger dotted-line dotted-line--top" type="button" aria-expanded="false">Details<span class="product-details__chevron" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="24,12 16,22 8,12"/></svg></span></button>
@@ -164,7 +166,82 @@
     </div>
   </main>
 
+  <div class="site__bag-panel" id="siteBagPanel" hidden>
+    <section class="bag bag--upsell" aria-label="You may also like">
+      <p class="bag__upsell-title">You may also like</p>
+      <ul class="bag__upsell-list">
+        <li class="bag__upsell-item">
+          <div class="bag__upsell-image"><img src="assets/pdp/candle-light.jpg" alt=""></div>
+          <div class="bag__upsell-details">
+            <p class="bag__upsell-name">CANDLE<br>Fumeé de Jasmin</p>
+            <div class="bag__upsell-row">
+              <p class="bag__upsell-price">$80.00</p>
+              <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Fumeé de Jasmin to bag" data-bag-add data-product-id="candle-fumee-de-jasmin" data-product-name="CANDLE" data-product-variant="Fumeé de Jasmin" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-light.jpg">+</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="bag" aria-label="Bag">
+      <header class="bag__header">
+        <p class="bag__title">BAG</p>
+        <button class="bag__close" type="button" id="siteBagClose" aria-label="Close bag" aria-controls="siteBagPanel">
+          <img src="assets/bag/close-icon.svg" alt="">
+        </button>
+      </header>
+      <p class="bag__empty">There are no items in your bag</p>
+      <ul class="bag__list" id="siteBagList" hidden></ul>
+      <p class="bag__delivery" hidden>Estimated delivery 01/01/2027</p>
+      <div class="bag__upsell-strip" aria-label="You may also like">
+        <p class="bag__upsell-title">You may also like</p>
+        <div class="bag__upsell-track">
+          <article class="bag__upsell-card">
+            <div class="bag__upsell-image"><img src="assets/pdp/candle-light.jpg" alt=""></div>
+            <div class="bag__upsell-details">
+              <p class="bag__upsell-name">CANDLE<br>Fumeé de Jasmin</p>
+              <div class="bag__upsell-row">
+                <p class="bag__upsell-price">$80.00</p>
+                <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Fumeé de Jasmin to bag" data-bag-add data-product-id="candle-fumee-de-jasmin" data-product-name="CANDLE" data-product-variant="Fumeé de Jasmin" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-light.jpg">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="bag__upsell-card">
+            <div class="bag__upsell-image"><img src="assets/pdp/candle-dark.jpg" alt=""></div>
+            <div class="bag__upsell-details">
+              <p class="bag__upsell-name">CANDLE<br>Placeholder</p>
+              <div class="bag__upsell-row">
+                <p class="bag__upsell-price">$80.00</p>
+                <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Placeholder to bag" data-bag-add data-product-id="candle-placeholder-2" data-product-name="CANDLE" data-product-variant="Placeholder" data-product-weight="190 g." data-product-price="80" data-product-image="assets/pdp/candle-dark.jpg">+</button>
+              </div>
+            </div>
+          </article>
+          <article class="bag__upsell-card">
+            <div class="bag__upsell-image"><img src="assets/bag/product-candle.jpg" alt=""></div>
+            <div class="bag__upsell-details">
+              <p class="bag__upsell-name">CANDLE<br>Placeholder</p>
+              <div class="bag__upsell-row">
+                <p class="bag__upsell-price">$80.00</p>
+                <button class="button button--secondary bag__upsell-add" type="button" aria-label="Add CANDLE Placeholder to bag" data-bag-add data-product-id="candle-placeholder-3" data-product-name="CANDLE" data-product-variant="Placeholder" data-product-weight="190 g." data-product-price="80" data-product-image="assets/bag/product-candle.jpg">+</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="bag__summary" id="siteBagSummary" hidden>
+        <div class="bag__row"><span>SHIPPING</span><span>Complimentary</span></div>
+        <div class="bag__row bag__total"><span>TOTAL</span><span id="siteBagTotal">$80.00</span></div>
+        <p class="bag__vat">VAT included.</p>
+      </div>
+      <div class="bag__footer">
+        <button class="button bag__shop" type="button">Shop</button>
+        <button class="button bag__checkout" type="button" hidden>Checkout</button>
+        <button class="button button--secondary bag__apple-pay" type="button" aria-label="Pay with Apple Pay" hidden><img src="assets/bag/apple-pay.png" alt=""></button>
+      </div>
+    </section>
+  </div>
+
   <script src="js/site.js"></script>
+  <script src="js/bag.js"></script>
   <script src="js/product-details.js"></script>
   <script src="js/carousel.js"></script>
 </body>

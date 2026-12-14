@@ -1,0 +1,476 @@
+/* Bag component — slide-out bag panel (Figma: .bag, 455 × 833).
+   Stacked: a header row (close icon + BAG heading, logo card), then either
+   the empty state (message + SHOP) or the filled state (item list, delivery,
+   totals, CHECKOUT and Apple Pay). Dividers use the shared .dotted-line
+   utility (css/components.css). */
+
+/* Structural absence uses the hidden attribute; this stops the display rules
+   below from overriding it. */
+.bag [hidden] {
+  display: none !important;
+}
+
+.bag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 455px;
+  max-width: 100%;
+  height: 833px;
+  padding: var(--space-4);
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: var(--font-size-0);
+  letter-spacing: 0.03em;
+}
+
+/* Header: "BAG" title on the left, close icon top right. */
+.bag__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+
+.bag__close {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.bag__close img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bag__title {
+  margin: 0;
+  font-size: var(--font-size-0);
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+
+/* Shared text */
+.bag__name,
+.bag__price,
+.bag__meta,
+.bag__remove,
+.bag__delivery,
+.bag__row,
+.bag__vat,
+.bag__empty {
+  margin: 0;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+/* Empty state */
+.bag__empty {
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: var(--space-3);
+  background-position: left top;
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+}
+
+/* Footer holds the buttons and sits at the bottom of the panel. */
+.bag__footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* Empty state: the message takes the free space, so SHOP sits at the bottom. */
+.bag__empty {
+  margin-bottom: auto;
+}
+
+/* Filled state: list of items, separated by dotted lines. */
+.bag__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag__item {
+  display: flex;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  padding-top: var(--space-3);
+  background-position: left top;
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+}
+
+.bag__image {
+  flex: 0 0 108px;
+  width: 108px;
+  height: 106px;
+  margin: 0;
+}
+
+.bag__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bag__details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.bag__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bag__heading-row,
+.bag__qty-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bag__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 20px;
+}
+
+.bag__meta {
+  color: var(--color-text-muted);
+}
+
+.bag__price {
+  flex: 0 0 auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bag__qty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-0);
+  letter-spacing: 0.03em;
+}
+
+.bag__qty-button {
+  margin: 0;
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bag__qty-label {
+  font-size: 12.124px;
+}
+
+.bag__remove {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Delivery estimate and totals */
+.bag__delivery {
+  padding-top: var(--space-3);
+  color: var(--color-text-muted);
+  background-position: left top;
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+}
+
+.bag__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  background-position: left top;
+  background-image: linear-gradient(to right, var(--color-text) 1px, transparent 1px);
+  background-size: 3px 1px;
+  background-repeat: repeat-x;
+}
+
+.bag__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.bag__total {
+  font-weight: 600;
+}
+
+.bag__vat {
+  color: var(--color-text-muted);
+  text-transform: none;
+}
+
+/* Apple Pay button: outlined, with the badge centred in it. The badge PNG
+   has an opaque white background, so the button is white to match it. */
+/* Apple Pay uses .button--secondary. The badge PNG has an opaque white
+   background, so the button is white to match it. */
+.bag .bag__apple-pay {
+  background: #fff;
+}
+
+.bag__apple-pay img {
+  display: block;
+  width: 106px;
+  height: auto;
+}
+
+/* Narrow screens: full-screen drawer. The header becomes two square cells. */
+@media (max-width: 767px) {
+  .bag {
+    width: 100%;
+    height: 100%;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+}
+
+/* Upsell column (Figma: .bag, Property 1=upsell). Sits to the left of the bag
+   inside the drawer shell (.site__bag-panel). On md and lg the shell is a flex
+   row and the two columns split it 3 : 6 (see the md/lg rules at the end of
+   this file). Hidden on sm. */
+.site__bag-panel > .bag--upsell {
+  position: relative;
+  height: 100%;
+  padding: var(--space-4) var(--space-3) var(--space-4) var(--space-2);
+  gap: var(--space-4);
+  opacity: 0.95;
+}
+
+/* Slide-in: each time the drawer opens, the upsell waits 1s, then slides from
+   under the bag, right to left. It starts fully hidden behind the bag (the
+   bag's left edge is one gutter to the right of the upsell). Opacity stays at
+   0.95 throughout. The animation restarts because the shell goes from
+   display: none to displayed. Held at the start state during the delay. */
+@keyframes bag-upsell-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.site__bag-panel:not([hidden]) > .bag--upsell {
+  animation: bag-upsell-slide-in 400ms ease-out 1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site__bag-panel:not([hidden]) > .bag--upsell {
+    animation: none;
+  }
+}
+
+/* The bag takes 6 parts of the shell's flex row on md and lg. It stays above
+   the upsell while the upsell is transformed, so the upsell slides out from
+   under it. */
+.site__bag-panel > .bag:not(.bag--upsell) {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Basis widths are set explicitly: flex-grow ratios would include each
+   column's horizontal padding in the split. The panel has no flex gap; the
+   gutter (--bag-gap, site.css) is instead part of the upsell's box, as right
+   padding, so the upsell background fills it up to the bag's edge. */
+@media (min-width: 768px) {
+  /* The title's line box is the close icon's height, so the two centre on the
+     same line. */
+  .site__bag-panel > .bag--upsell .bag__upsell-title {
+    line-height: 24px;
+  }
+
+  .site__bag-panel > .bag--upsell {
+    flex: 0 0 calc((100% - var(--bag-gap)) / 3 + var(--bag-gap));
+    padding-right: 0;
+  }
+
+  .site__bag-panel > .bag:not(.bag--upsell) {
+    flex: 0 0 calc((100% - var(--bag-gap)) * 2 / 3);
+  }
+}
+
+.bag__upsell-title {
+  margin: 0;
+  font-size: var(--font-size-0);
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.bag__upsell-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag__upsell-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.bag__upsell-image {
+  flex: 0 0 70px;
+  width: 70px;
+  height: 76px;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* The candle photos have a lot of empty space around the product, so the
+   image is scaled up from just below centre to fill the square. */
+.bag__upsell-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  transform: scale(1.3);
+  transform-origin: 50% 60%;
+  transition: transform 0.3s ease;
+}
+
+/* Dark candle photo: a few percent larger on hover. */
+.bag__upsell-card:hover .bag__upsell-image img[src$="candle-dark.jpg"] {
+  transform: scale(1.34);
+}
+
+.bag__upsell-details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.bag__upsell-name {
+  margin: 0;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.bag__upsell-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.bag__upsell-price {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  line-height: 15px;
+}
+
+/* The + is a small outlined .button--secondary, not the full-width bar. */
+.bag .bag__upsell-add {
+  width: 24px;
+  height: 26px;
+  max-height: none;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+}
+
+/* Mobile upsell carousel: inside the bag, between the item list and the
+   totals. Only shown on sm; md and lg use the upsell column instead. */
+.bag__upsell-strip {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bag__upsell-strip {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0 calc(-1 * var(--space-4));
+  }
+
+  .bag__upsell-strip .bag__upsell-title {
+    padding: 0 var(--space-4);
+  }
+
+  .bag__upsell-track {
+    display: flex;
+    gap: var(--space-3);
+    padding: 0 var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--space-4);
+    scrollbar-width: none;
+  }
+
+  .bag__upsell-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bag__upsell-card {
+    flex: 0 0 66%;
+    min-width: 0;
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    scroll-snap-align: start;
+  }
+}
+
+/* sm: no upsell column; the drawer is full screen. */
+@media (max-width: 767px) {
+  .site__bag-panel > .bag--upsell {
+    display: none;
+  }
+}

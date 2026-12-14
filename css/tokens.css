@@ -10,8 +10,13 @@
   --space-5: 30px;
   --space-6: 36px;
 
+  --font-size--6: 0.3783rem; /* ~6.05px — base × 1.15⁻⁶ */
   --font-size--1: 0.7578rem; /* ~12.12px — base × r⁻¹ */
   --font-size-0: 0.875rem; /* 14px — base */
+  --font-size-2: 1.1572rem; /* ~18.52px — base × 1.15² */
+  --font-size-4: 1.5304rem; /* ~24.49px — base × 1.15⁴ */
+  --font-size-6: 2.0239rem; /* ~32.38px — base × 1.15⁶ */
+  --font-size-8: 2.6766rem; /* ~42.83px — base × 1.15⁸ */
 
   /* Neutral greyscale, 6 steps */
   --grey-0: #000000;
