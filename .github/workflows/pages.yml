@@ -35,6 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           cd pages
+          shopt -s nullglob  # with no branch folders yet, */ must match nothing
           if [ "$BRANCH" = "main" ]; then
             # Replace the root, but keep the folders of other branches.
             EXCL=()
