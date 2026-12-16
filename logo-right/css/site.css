@@ -1,0 +1,937 @@
+.site {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.site__image {
+  flex: 1 0 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Subtle shade across the bottom of the hero photo so the quote reads on light
+   areas. Sits above the image and below the quote (z-index 1). */
+.site__image {
+  position: relative;
+}
+
+.site__image::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* Quote over the hero photo, bottom left, same position as the home labels. */
+.site__hero-quote {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--font-size-6);
+  letter-spacing: 0.03em;
+  color: var(--grey-5);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .site__hero-quote {
+    bottom: var(--space-4);
+    left: var(--space-4);
+  }
+}
+
+.site__image a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.site__topleft {
+  display: none;
+}
+
+.site__topleft-item {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--font-size--1);
+  letter-spacing: 0.03em;
+  color: var(--grey-5);
+}
+
+.site__bottomleft {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-4);
+}
+
+.site__bottomleft-item {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--font-size-4);
+  letter-spacing: 0.03em;
+  color: var(--grey-5);
+}
+
+@media (min-width: 768px) {
+  .site__bottomleft {
+    bottom: var(--space-4);
+    left: var(--space-4);
+  }
+}
+
+.site__menu-widget {
+  position: fixed;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1;
+  width: 192px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.15s ease;
+}
+
+.site__menu-widget.is-footer-visible {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site__menu-widget.is-scrolled:not(.is-open) .site__icon-extra {
+  display: none;
+}
+
+.site__wordmark-card {
+  position: relative;
+  flex: none;
+  width: 192px;
+  height: 192px;
+  background: var(--brand-red);
+  opacity: 1;
+}
+
+.site__wordmark {
+  position: absolute;
+  left: 17px;
+  top: 24px;
+  width: 158px;
+  height: 144px;
+  display: block;
+}
+
+
+.site__icon-row {
+  flex: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: 12px;
+  margin-top: 1px;
+  box-sizing: border-box;
+}
+
+.site__menu-widget.is-open .site__icon-row {
+  background: var(--brand-red);
+  opacity: 0.95;
+}
+
+.site__icon-btn {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.site__icon-row img,
+.site__icon-btn img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.site__foldout {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.site__foldout[hidden] {
+  display: none;
+}
+
+.site__menu-top {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) 0;
+  box-sizing: border-box;
+  background: var(--brand-red);
+  opacity: 1;
+}
+
+.site__menu-bottom {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) 0;
+  box-sizing: border-box;
+  background: var(--brand-red);
+  opacity: 1;
+}
+
+.site__menu-item {
+  margin: 0;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 1.2px;
+  text-align: center;
+  color: var(--color-text);
+  width: 100%;
+  cursor: pointer;
+}
+
+.site__menu-item:hover {
+  font-weight: 600;
+}
+
+.site__mark {
+  display: block;
+  width: 36px;
+  height: 60px;
+  flex: none;
+}
+
+.site-duo {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+.site-duo__image {
+  position: relative;
+  flex: 1 0 0;
+  height: 100%;
+  min-width: 0;
+}
+
+.site-duo__image a,
+.site-wide a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site-duo__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.site-wide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.site-wide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .site__menu-widget {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+}
+
+@media (max-width: 767px) {
+
+  .site-duo {
+    flex-direction: column;
+  }
+
+  .site-duo__image {
+    flex: none;
+    width: 100%;
+    height: 50vh;
+  }
+
+  .site-wide {
+    height: 100vh;
+  }
+
+  .site__menu-widget {
+    width: 174px;
+  }
+
+  .site__wordmark-card {
+    width: 174px;
+    height: 174px;
+  }
+
+  .site__wordmark {
+    left: 16px;
+    top: 22px;
+    width: 143px;
+    height: 130px;
+  }
+
+  .site__mark {
+    width: 33px;
+    height: 54px;
+  }
+}
+
+.site__navbar {
+  display: none;
+}
+
+.site__navbar-tablet {
+  display: none;
+}
+
+.site__wide-category {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.site__wide-category[hidden] {
+  display: none;
+}
+
+.site__wide-heading,
+.site__wide-item {
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.site__wide-heading:hover,
+.site__wide-item:hover {
+  font-weight: 600;
+}
+
+.site__wide-about-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-2);
+}
+
+.site__wide-about-card[hidden] {
+  display: none;
+}
+
+.site__wide-about-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.site__wide-about-label {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  color: white;
+}
+
+.site__wide-col {
+  flex: 0 0 192px;
+  width: 192px;
+  height: 192px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.site__wide-toggle {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.site__wide-toggle img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.site__wide-bag {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.site__wide-bag[hidden] {
+  display: none;
+}
+
+.site__wide-bag-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Quantity shown to the right of the bag icon once the bag has items. */
+.site__wide-bag {
+  position: relative;
+}
+
+.site__wide-bag-count {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  margin-left: var(--space-0-667);
+  font-family: var(--font-base);
+  font-size: var(--font-size--1);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--grey-5);
+}
+
+.site__wide-bag-count[hidden] {
+  display: none;
+}
+
+body:is(.plp-page, .pdp-page) .site__wide-bag-count {
+  color: var(--grey-0);
+}
+
+.site__wide-brand {
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) 0;
+  background: var(--color-bg);
+}
+
+
+.site__wide-brand a {
+  display: block;
+}
+
+.site__wide-wordmark {
+  width: 158px;
+  height: 144px;
+  object-fit: contain;
+  display: block;
+}
+
+.site__wide-wordmark[hidden] {
+  display: none;
+}
+
+.site__wide-about-col {
+  padding: 0;
+  overflow: hidden;
+}
+
+.site__wide-toggle-col {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-2);
+  transition: opacity 0.15s ease;
+}
+
+.site__wide-bag {
+  transition: opacity 0.15s ease;
+}
+
+.site__navbar.is-icons-hidden:not(.is-open) .site__wide-toggle-col,
+.site__navbar.is-icons-hidden:not(.is-open) .site__wide-bag,
+.site__navbar-tablet.is-icons-hidden:not(.is-open) .site__wide-toggle-col,
+.site__navbar-tablet.is-icons-hidden:not(.is-open) .site__wide-bag,
+.site__navbar-mobile.is-icons-hidden:not(.is-open) .site__wide-toggle-col {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site__wide-search-toggle {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.site__wide-search-toggle[hidden] {
+  display: none;
+}
+
+.site__wide-search-toggle img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Collapsed navbars show only the combined menu/search icon, so the separate
+   search toggle is hidden until the menu is open. */
+.site__navbar:not(.is-open) .site__wide-search-toggle,
+.site__navbar-tablet:not(.is-open) .site__wide-search-toggle,
+.site__navbar-mobile:not(.is-open) .site__wide-search-toggle {
+  display: none;
+}
+
+.site__wide-search-col {
+  flex: 1 1 auto;
+  width: auto;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+.site__wide-search-bar {
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: calc(var(--space-2) + 1px);
+}
+
+.site__wide-search-bar[hidden] {
+  display: none;
+}
+
+.site__wide-search-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  color: var(--color-text);
+}
+
+.site__wide-search-input:focus {
+  outline: none;
+}
+
+.site__wide-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.site__wide-search-row {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.site__wide-search-row .site__wide-category {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: var(--space-1);
+}
+
+@media (min-width: 768px) {
+  .site__menu-widget {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Columns sit on the md grid (12 columns, css/tokens.css --grid-md-*). */
+  .site__navbar-tablet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-md-columns), minmax(0, 1fr));
+    column-gap: var(--grid-md-gutter);
+    padding: var(--grid-md-margin);
+    box-sizing: border-box;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  .site__navbar-tablet.is-open {
+    background: var(--color-bg);
+  }
+
+  .site__navbar-tablet.is-footer-visible {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .site__wide-tablet-bag-col {
+    align-items: flex-end;
+  }
+
+  .site__wide-tablet-bag-col[hidden] {
+    display: none;
+  }
+
+  .site__navbar-tablet > .site__wide-col {
+    width: auto;
+  }
+
+  /* md grid spans: toggle 2 | search 4 | bag 2 | brand 4 = 12 columns. */
+  .site__navbar-tablet > .site__wide-col:nth-child(1) { grid-column: 1 / span 2; }
+  .site__navbar-tablet > .site__wide-col:nth-child(2) { grid-column: 3 / span 4; }
+  /* Bag sits one gutter to the left of the 192px brand square: the column runs
+     from col 7 to the bar's right edge, then the right margin pulls the bag
+     back by brand width + gutter. */
+  .site__navbar-tablet > .site__wide-col:nth-child(3) {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    justify-self: end;
+    margin-right: calc(192px + var(--grid-md-gutter));
+  }
+
+  /* Brand (logo + about card) is a fixed 192x192 square pinned to the top-right
+     of the bar, inside the bar's grid margin. */
+  .site__navbar-tablet > .site__wide-col:nth-child(4) {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    width: 192px;
+    height: 192px;
+    justify-self: end;
+    align-self: start;
+    padding: 0;
+  }
+
+  .site__navbar-tablet.is-open .site__wide-brand {
+    padding: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Columns sit on the lg grid (18 columns, css/tokens.css --grid-lg-*). */
+  .site__navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-lg-columns), minmax(0, 1fr));
+    column-gap: var(--grid-lg-gutter);
+    padding: var(--grid-lg-margin);
+    box-sizing: border-box;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  .site__navbar.is-open {
+    background: var(--color-bg);
+  }
+
+  .site__navbar.is-footer-visible {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .site__navbar > .site__wide-col {
+    width: auto;
+  }
+
+  /* lg grid spans: toggle 3 | search 6 | spacer 2 | bag 3 | brand 4 = 18 columns. */
+  .site__navbar > .site__wide-col:nth-child(1) { grid-column: 1 / span 3; }
+  .site__navbar > .site__wide-col:nth-child(2) { grid-column: 4 / span 6; }
+  .site__navbar > .site__wide-col:nth-child(3) { grid-column: 10 / span 2; }
+  /* Bag sits one gutter to the left of the 192px brand square: the column runs
+     from col 12 to the bar's right edge, then the right margin pulls the bag
+     back by brand width + gutter. */
+  .site__navbar > .site__wide-col:nth-child(4) {
+    grid-column: 12 / -1;
+    grid-row: 1;
+    justify-self: end;
+    margin-right: calc(192px + var(--grid-lg-gutter));
+    align-items: flex-end;
+  }
+
+  /* Brand (logo + about card) is a fixed 192x192 square pinned to the top-right
+     of the bar, inside the bar's grid margin. */
+  .site__navbar > .site__wide-col:nth-child(5) {
+    grid-column: 15 / span 4;
+    grid-row: 1;
+    width: 192px;
+    height: 192px;
+    justify-self: end;
+    align-self: start;
+    padding: 0;
+  }
+
+  .site__navbar.is-open .site__wide-brand {
+    padding: 0;
+  }
+}
+
+.site__navbar-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .site__menu-widget {
+    display: none;
+  }
+
+  .site__navbar-mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3);
+    box-sizing: border-box;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  .site__navbar-mobile.is-open {
+    bottom: 0;
+    background: var(--color-bg);
+    align-content: start;
+  }
+
+  .site__navbar-mobile.is-footer-visible {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .site__wide-mobile-col {
+    aspect-ratio: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: var(--space-3) 0 0 0;
+  }
+
+  .site__wide-mobile-col.site__wide-toggle-col {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding-top: 0;
+  }
+
+  /* Closed: collapse to just the icon row. Without this, the empty/hidden
+     grid cells below it still reserve their full aspect-ratio height, and
+     being position:fixed with no background, that invisible area sits over
+     the hero image and swallows clicks meant for it. */
+  .site__navbar-mobile:not(.is-open) .site__wide-mobile-col:not(.site__wide-toggle-col):not(.site__wide-mobile-brand) {
+    display: none;
+  }
+
+  .site__wide-mobile-toggle-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  /* Closed sm bar: bag sits in the row, left-aligned after the search icon. */
+  .site__navbar-mobile:not(.is-open) .site__wide-mobile-toggle-row .site__wide-bag {
+    margin-left: 0;
+  }
+
+  .site__wide-mobile-toggle-row .site__wide-bag {
+    margin-left: auto;
+  }
+
+  .site__navbar-mobile.is-search .site__wide-toggle-col {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+    justify-content: space-between;
+  }
+
+  .site__navbar-mobile.is-search .site__wide-mobile-brand {
+    display: none;
+  }
+
+  .site__wide-mobile-toggle {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .site__wide-mobile-toggle img {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .site__wide-mobile-brand {
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-3);
+    background: var(--color-bg);
+  }
+
+  .site__navbar-mobile.is-open .site__wide-mobile-brand {
+    padding: 0;
+  }
+
+  .site__wide-mobile-wordmark {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .site__wide-mobile-wordmark[hidden] {
+    display: none;
+  }
+
+  .site__wide-mobile-about-col {
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+.site__wide-bag-col {
+  position: relative;
+}
+
+.site__wide-bag-col .site__wide-bag {
+  position: absolute;
+}
+
+@media (min-width: 768px) {
+
+
+  .site__wide-about-col.site__wide-bag-col .site__wide-bag {
+    top: 0;
+    right: 0;
+  }
+}
+
+/* Bag drawer shell (index.html #siteBagPanel). The .bag component
+   (css/bag.css) fills it. Hidden until js/site.js removes the hidden attribute. */
+.site__bag-panel[hidden] {
+  display: none;
+}
+
+.site__bag-panel > .bag {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* md and lg: the panel holds two flex columns, the upsell (3 parts) and the
+   .bag (6 parts), split by the grid gutter. The panel spans 75% of the viewport
+   on md and 50% on lg. The panel itself has no background so the upsell stays
+   see-through; the .bag supplies its own background. On sm it covers the full
+   viewport. */
+@media (min-width: 768px) {
+  .site__bag-panel:not([hidden]) {
+    --bag-gap: var(--grid-md-gutter);
+    display: flex;
+    gap: 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 75%;
+    box-sizing: border-box;
+    background: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site__bag-panel:not([hidden]) {
+    --bag-gap: var(--grid-lg-gutter);
+    gap: 0;
+    width: 50%;
+  }
+}
+
+@media (max-width: 767px) {
+  .site__bag-panel:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: var(--color-bg);
+  }
+}
+
+/* All breakpoints: navbar icons sit 4px (--space-0-667) below the top of their box. */
+.site__icon-btn,
+.site__icon-extra,
+.site__wide-toggle,
+.site__wide-search-toggle,
+.site__wide-bag,
+.site__wide-mobile-toggle {
+  padding-top: var(--space-0-667);
+}

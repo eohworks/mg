@@ -1,0 +1,207 @@
+/* PDP page — product detail layouts from Figma: PDP lg (1280), PDP md (889), PDP sm (402).
+   One markup, three layouts:
+   - sm (<768):     photo carousel (light, dark) full width, dots below, details stacked under it.
+   - md (768–1023): left column scrolls — dark photo fills the viewport height, light photo below.
+                    Details panel is sticky and vertically centred in the right column.
+   - lg (≥1024):    two photos side by side filling the viewport height, details on the seam. */
+
+.pdp {
+  position: relative;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.pdp__media {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdp__photo {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+}
+
+.pdp__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* sm: carousel — photos are full-width slides that snap. */
+.pdp__media {
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.pdp__media::-webkit-scrollbar {
+  display: none;
+}
+
+.pdp__photo {
+  flex: 0 0 100%;
+  height: 528px;
+  scroll-snap-align: start;
+}
+
+/* Gallery wrapper: on sm it is the positioning context for the dots. */
+.pdp__gallery {
+  position: relative;
+}
+
+/* Dots — the shared .carousel__dots component (css/carousel.css), overlaid on
+   the bottom of the sm carousel, 18px up from the image's bottom edge. */
+.pdp__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+}
+
+.pdp__info {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Panel fills the page width on sm. */
+.pdp__info .product-details {
+  width: 100%;
+}
+
+/* ---------- md: 768–1023 ---------- */
+@media (min-width: 768px) {
+  /* Left half of the browser: photos. Right half: a 6-column sub-grid of the
+     12-column page grid, with the details on columns 7–11 (5 of the 6). */
+  .pdp {
+    display: grid;
+    grid-template-columns: 50% minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* Gallery wrapper drops out of the box tree so its children keep the grid layout. */
+  .pdp__gallery {
+    display: contents;
+  }
+
+  /* Left column: stacked photos that scroll with the page. */
+  .pdp__media {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  /* Every md photo keeps the 1 : 1.15 proportion (width : height) of the
+     product card, so height follows the column width. Dark photo on top. */
+  .pdp__photo {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+  }
+
+  .pdp__photo--dark {
+    order: -1;
+  }
+
+  .pdp__dots {
+    display: none;
+  }
+
+  /* Right column: details panel sticks and centres vertically. */
+  .pdp__info {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  /* Page grid: 12 columns, 24px margin and gutter (md tokens). Column 8 starts
+     at 100vw × 7/12 + 10px, which is 100vw / 12 + 10px past the 50% edge.
+     Columns 8–11 are 4 columns plus 3 gutters wide:
+     4 × (100vw − 312px) / 12 + 3 × 24px. */
+  .pdp__info .product-details {
+    flex: none;
+    width: calc((100vw - 312px) * 4 / 12 + 72px);
+    margin-left: calc(100vw / 12 + 10px);
+  }
+}
+
+/* ---------- lg: 1024+ ---------- */
+@media (min-width: 1024px) {
+  /* Photos and details share one grid cell, so the details can stick over them. */
+  .pdp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Two photos per row, each row one viewport tall. */
+  .pdp__media {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 100vh;
+    height: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .pdp__photo {
+    flex: none;
+    height: 100vh;
+  }
+
+  /* Grid follows DOM order: row 1 light | dark, row 2 redish | black. */
+  .pdp__photo--dark,
+  .pdp__photo--light,
+  .pdp__photo--redish,
+  .pdp__photo--black {
+    order: 0;
+  }
+
+  .pdp__dots {
+    display: none;
+  }
+
+  /* Details sticky to the bottom of the viewport, 24px up from its edge (lg
+     margin). It stays in view while the photo rows scroll past. Accordions
+     that open grow upward. */
+  .pdp__info {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 var(--grid-lg-margin);
+  }
+
+  /* Page grid: 18 columns, 24px margin and gutter (lg tokens). Column width is
+     (100vw − 456px) / 18. Column 8 starts at 24px + 7 × (column + 24px).
+     Columns 8–11 are 4 columns plus 3 gutters wide. */
+  .pdp__info .product-details {
+    width: calc((100vw - 456px) * 4 / 18 + 72px);
+    margin-left: calc(24px + 7 * ((100vw - 456px) / 18 + 24px));
+  }
+}
