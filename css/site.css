@@ -170,8 +170,8 @@
 
 .site__icon-row img,
 .site__icon-btn img {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -410,8 +410,8 @@
 }
 
 .site__wide-toggle img {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -428,8 +428,8 @@
 }
 
 .site__wide-bag-icon {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -521,8 +521,8 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
 }
 
 .site__wide-search-toggle img {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -816,8 +816,8 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
   }
 
   .site__wide-mobile-toggle img {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
     display: block;
   }
 

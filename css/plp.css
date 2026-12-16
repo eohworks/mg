@@ -146,7 +146,8 @@ body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) .site__wide-bag-icon,
 body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) #siteWideTabletToggleIcon,
 body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) #siteWideTabletSearchToggleIcon,
 body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-bag-icon {
-  filter: invert(1);
+  /* Turns the white icon into --grey-0 (#242424): black first, then lifted to 36/255. */
+  filter: brightness(0) invert(0.1412);
 }
 
 /* On PLP the whole collapsed bar (surface + logo) hides on scroll-down, not just
