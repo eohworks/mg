@@ -78,15 +78,74 @@
   }
 }
 
-/* Home navbar: the right-hand logo container stays hidden while the bar is
-   collapsed (the About card still appears when the menu opens). */
+/* Home navbar, collapsed: the white lockup is centred in the bar, the same slot
+   as on PLP/PDP. It fades in as the hero logo fades out; js/site.js sets
+   --hero-logo-progress on the body (0 at the top, 1 once the hero logo is gone). */
+body:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-col,
+body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-col {
+  height: 24px;
+}
+
 body:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-brand,
 body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  width: auto;
+  height: auto;
+  /* Absolute items use their grid area as containing block unless reset. */
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: auto;
+  align-self: auto;
+  background: transparent;
+}
+
+body:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-wordmark,
+body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-wordmark {
+  width: auto;
+  height: 24px;
+  opacity: var(--hero-logo-progress, 0);
+  filter: brightness(0) invert(1);
+}
+
+/* Phone: the collapsed bar shows the same small white lockup, centred. */
+.site__wide-mobile-lockup {
   display: none;
 }
 
-body:not(.plp-page):not(.pdp-page) .site__menu-widget:not(.is-open) .site__wordmark-card,
+/* Level with the icon row at the top of the bar, not the middle of the tall bar. */
 body:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wide-mobile-brand {
+  position: absolute;
+  left: 50%;
+  top: var(--space-3);
+  transform: translateX(-50%);
+  padding: 0;
+  width: auto;
+  height: 24px;
+  min-height: 0;
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: auto;
+  align-self: auto;
+  background: transparent;
+}
+
+body:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wide-mobile-wordmark {
+  display: none;
+}
+
+body:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wide-mobile-lockup {
+  display: block;
+  width: auto;
+  height: 24px;
+  opacity: var(--hero-logo-progress, 0);
+  filter: brightness(0) invert(1);
+}
+
+body:not(.plp-page):not(.pdp-page) .site__menu-widget:not(.is-open) .site__wordmark-card {
   display: none;
 }
 

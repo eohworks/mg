@@ -336,7 +336,9 @@
     function updateIconsVisibility() {
       var currentY = window.scrollY;
       var scrollingDown = currentY > lastIconScrollY;
-      var hideIcons = scrollingDown && currentY > 40;
+      // Home keeps its icons visible on scroll; PLP/PDP hide them on scroll down.
+      var isHome = !document.body.classList.contains("plp-page") && !document.body.classList.contains("pdp-page");
+      var hideIcons = !isHome && scrollingDown && currentY > 40;
 
       wideMenus.forEach(function (el) {
         el.classList.toggle("is-icons-hidden", hideIcons);
@@ -366,6 +368,8 @@
     var fadeDistance = Math.max(hero.offsetHeight * 0.25, 1);
     var progress = Math.min(Math.max(window.scrollY / fadeDistance, 0), 1);
     logo.style.opacity = String(1 - progress);
+    // The navbar lockup fades in as this one fades out (css/site.css).
+    document.body.style.setProperty("--hero-logo-progress", String(progress));
   }
 
   window.addEventListener("scroll", updateHeroLogo, { passive: true });
