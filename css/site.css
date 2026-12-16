@@ -38,10 +38,65 @@
   z-index: 1;
   margin: 0;
   font-weight: 400;
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-0);
   letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: var(--grey-5);
   pointer-events: none;
+}
+
+/* Two-row brand logo in brand red, centred over the top of the hero image. */
+/* Logo width spans grid columns: sm 6 of 6, md 6 of 12, lg 9 of 18. Each span
+   works out to half the content width minus half a gutter, or the full content
+   width on sm. */
+/* Fixed to the viewport centre, so it stays put while the page scrolls and
+   fades out (js/site.js). */
+.site__image .site__hero-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: calc(100% - 2 * var(--grid-sm-margin));
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  /* md: 6 of 12 columns */
+  .site__image .site__hero-logo {
+    width: calc((100% - 2 * var(--grid-md-margin) - var(--grid-md-gutter)) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* lg: 9 of 18 columns */
+  .site__image .site__hero-logo {
+    width: calc((100% - 2 * var(--grid-lg-margin) - var(--grid-lg-gutter)) / 2);
+  }
+}
+
+/* Home navbar: the right-hand logo container stays hidden while the bar is
+   collapsed (the About card still appears when the menu opens). */
+body:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-brand,
+body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-brand {
+  display: none;
+}
+
+body:not(.plp-page):not(.pdp-page) .site__menu-widget:not(.is-open) .site__wordmark-card,
+body:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wide-mobile-brand {
+  display: none;
+}
+
+/* With the right-hand brand column gone, the collapsed bag is pinned to the
+   top right corner of the bar (24px in, level with the menu icon). */
+body:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-bag,
+body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-bag {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
 }
 
 @media (min-width: 768px) {
@@ -89,8 +144,9 @@
 .site__bottomleft-item {
   margin: 0;
   font-weight: 400;
-  font-size: var(--font-size-4);
+  font-size: var(--font-size-0);
   letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: var(--grey-5);
 }
 
@@ -170,8 +226,8 @@
 
 .site__icon-row img,
 .site__icon-btn img {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -410,8 +466,8 @@
 }
 
 .site__wide-toggle img {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -428,8 +484,8 @@
 }
 
 .site__wide-bag-icon {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -521,8 +577,8 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
 }
 
 .site__wide-search-toggle img {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -788,8 +844,12 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
     width: 100%;
   }
 
-  /* Closed sm bar: bag sits in the row, left-aligned after the search icon. */
+  /* Closed sm bar: the bag is pinned to the top right corner of the bar, on
+     the same inset as the menu icon (the bar's own padding). */
   .site__navbar-mobile:not(.is-open) .site__wide-mobile-toggle-row .site__wide-bag {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
     margin-left: 0;
   }
 
@@ -816,8 +876,8 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
   }
 
   .site__wide-mobile-toggle img {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
     display: block;
   }
 

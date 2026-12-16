@@ -15,19 +15,26 @@
 
 .plp__hero-label {
   position: absolute;
-  left: var(--space-4);
+  left: 50%;
   bottom: var(--space-4);
+  transform: translateX(-50%);
   margin: 0;
   font-weight: 400;
-  font-size: var(--font-size-6);
+  font-size: var(--font-size--1);
   line-height: 1;
   letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: var(--grey-5);
   white-space: nowrap;
 }
 
 .plp__grid {
   display: grid;
+}
+
+/* The three large cards are drawn without the white frame used on the small cards. */
+.plp__grid--primary .product__media {
+  border: 0;
 }
 
 /* Mobile: mood cards stack one per row; default cards flow 2-up. */
@@ -146,10 +153,11 @@ body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) .site__wide-bag-icon,
 body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) #siteWideTabletToggleIcon,
 body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) #siteWideTabletSearchToggleIcon,
 body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-bag-icon {
-  filter: invert(1);
+  /* Turns the white icon into --grey-0 (#242424): black first, then lifted to 36/255. */
+  filter: brightness(0) invert(0.1412);
 }
 
-/* On PLP the whole collapsed bar (surface + logo) hides on scroll-down, not just
+/* On PLP/PDP the whole collapsed bar (surface + logo) hides on scroll-down, not just
    the icon columns like HOME's transparent-over-photo treatment. */
 body:is(.plp-page, .pdp-page) .site__navbar.is-icons-hidden:not(.is-open),
 body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-icons-hidden:not(.is-open) {
