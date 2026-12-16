@@ -1,0 +1,280 @@
+.plp__hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.plp__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  display: block;
+}
+
+.plp__hero-label {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--font-size-6);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--grey-5);
+  white-space: nowrap;
+}
+
+.plp__grid {
+  display: grid;
+}
+
+/* Mobile: mood cards stack one per row; default cards flow 2-up. */
+.plp__grid--primary {
+  grid-template-columns: 1fr;
+}
+
+.plp__grid--primary .product--mood {
+  aspect-ratio: 402 / 575;
+}
+
+.plp__grid--secondary {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Tablet: first 2 mood cards sit side by side, the 3rd spans the full row. */
+  .plp__grid--primary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plp__grid--primary .product--mood {
+    aspect-ratio: 384 / 575;
+  }
+
+  .plp__grid-item--span-full {
+    grid-column: 1 / -1;
+  }
+
+  .plp__grid-item--span-full.product--mood {
+    aspect-ratio: 768 / 925;
+  }
+
+  /* Tablet: all 6 default cards flow 3-up, two full rows. */
+  .plp__grid--secondary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: all 3 mood cards and all 6 default cards sit in a single row each. */
+  .plp__grid--primary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plp__grid--primary .product--mood {
+    aspect-ratio: 426.667 / 575;
+  }
+
+  .plp__grid-item--span-full {
+    grid-column: auto;
+  }
+
+  .plp__grid--secondary {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* PLP and PDP nav bar sits on a solid surface, unlike the HOME hero overlay */
+body:is(.plp-page, .pdp-page) .site__navbar,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet {
+  background: var(--color-bg);
+  opacity: 1;
+}
+
+body:is(.plp-page, .pdp-page) .site__navbar.is-open,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open {
+  opacity: 1;
+}
+
+/* PLP's nav uses the compact "collapsed" 72px bar, not the 240px reserved-height
+   variant used on HOME (which stays transparent and never needs a background). */
+body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) .site__wide-col,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-col {
+  height: 24px;
+}
+
+/* Figma's collapsed bar centers the logo in the middle of the bar, not in a
+   trailing column like the open/HOME layouts do — center it over the bar. */
+body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) .site__wide-brand,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  width: auto;
+  height: auto;
+  /* On the grid, an absolutely positioned item with a grid-column/grid-row uses
+     that grid area as its containing block. Leave placement on auto so the
+     containing block is the whole bar and 50% is its centre. */
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: auto;
+  align-self: auto;
+}
+
+/* Collapsed bag sits flush with the bar's right padding edge. */
+body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) > .site__wide-col:nth-child(4),
+body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) > .site__wide-col:nth-child(3) {
+  margin-right: 0;
+}
+
+body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) .site__wide-wordmark,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-wordmark {
+  width: auto;
+  height: 24px;
+}
+
+/* The collapsed icons are white for use over a photo; PLP's collapsed bar always
+   has an opaque surface instead, so they need to render dark. Already-dark icons
+   swapped in by site.js on open stay untouched. */
+body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) #siteWideToggleIcon,
+body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) #siteWideSearchToggleIcon,
+body:is(.plp-page, .pdp-page) .site__navbar:not(.is-open) .site__wide-bag-icon,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) #siteWideTabletToggleIcon,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) #siteWideTabletSearchToggleIcon,
+body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-bag-icon {
+  filter: invert(1);
+}
+
+/* On PLP the whole collapsed bar (surface + logo) hides on scroll-down, not just
+   the icon columns like HOME's transparent-over-photo treatment. */
+body:is(.plp-page, .pdp-page) .site__navbar.is-icons-hidden:not(.is-open),
+body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-icons-hidden:not(.is-open) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* PLP reuses its tablet/desktop collapsed nav bar at the mobile breakpoint too,
+   instead of HOME's full-screen hamburger menu. */
+@media (max-width: 767px) {
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    box-sizing: border-box;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open {
+    background: var(--color-bg);
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-footer-visible {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__wide-tablet-bag-col {
+    align-items: flex-end;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__wide-tablet-bag-col[hidden] {
+    display: none;
+  }
+
+  /* Bag sits top right on mobile. Its column comes after the logo in the DOM,
+     so it is pulled out of flow and pinned to the bar's top right corner
+     (same 24px inset as the menu icon). */
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-tablet-bag-col {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+
+  /* The 192px fixed column width only fits a tablet-wide bar; at mobile widths
+     the collapsed (closed) columns shrink to their icon content instead, with
+     the bag pinned to the right edge. */
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-col {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  /* Closed sm bar: bag sits left-aligned in the row after search, not pinned right. */
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-tablet-bag-col {
+    margin-left: 0;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open .site__wide-brand {
+    padding: 0;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-search-toggle {
+    display: none;
+  }
+
+  /* Open state: match HOME's 2-col square-grid mobile menu layout instead of
+     the tablet's fixed-width side-by-side columns, which overflow at this width. */
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    bottom: 0;
+    align-content: start;
+    overflow-y: auto;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open .site__wide-col {
+    flex: none;
+    width: auto;
+    height: auto;
+  }
+
+  /* Reorder to match HOME's grid: toggle icons + ABOUT card share row 1,
+     the category lists span row 2 below. */
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open .site__wide-toggle-col {
+    order: 1;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open .site__wide-brand {
+    order: 2;
+    aspect-ratio: 1;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open .site__wide-search-col {
+    order: 3;
+    grid-column: span 2;
+  }
+
+  body:is(.plp-page, .pdp-page) .site__navbar-tablet.is-open .site__wide-search-row {
+    flex-direction: row;
+    gap: var(--space-3);
+  }
+}
+
+/* Product cards link to the PDP. The link fills the card so the whole card is
+   clickable; mood cards keep their text bottom-aligned. */
+.product__link {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.product--mood > .product__link {
+  justify-content: flex-end;
+}
+
+.product__link:focus-visible {
+  outline: 1px solid var(--color-text);
+  outline-offset: 2px;
+}

@@ -1,0 +1,37 @@
+/* Button component (Figma: .button). Full-width black bar with a caps label.
+   Height is capped at --space-6 (36px); the 15px label stays centred inside
+   the padding, so the cap wins over the 12px vertical padding. */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-height: var(--space-6);
+  margin: 0;
+  padding: var(--space-2) 10px;
+  border: none;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-base);
+  font-size: var(--font-size-0);
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Secondary: outlined instead of filled. Same size and type as the primary. */
+.button--secondary {
+  border: 1px solid var(--color-text);
+  background: transparent;
+  color: var(--color-text);
+}

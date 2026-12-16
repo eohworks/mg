@@ -1,0 +1,74 @@
+/* Generated from tokens.json (W3C DTCG format) — do not edit directly. */
+/* Run: python3 scripts/build-tokens.py */
+:root {
+  --space-0-333: 2px;
+  --space-0-667: 4px;
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 24px;
+  --space-5: 30px;
+  --space-6: 36px;
+
+  --font-size--6: 0.3783rem; /* ~6.05px — base × 1.15⁻⁶ */
+  --font-size--1: 0.7578rem; /* ~12.12px — base × r⁻¹ */
+  --font-size-0: 0.875rem; /* 14px — base */
+  --font-size-2: 1.1572rem; /* ~18.52px — base × 1.15² */
+  --font-size-4: 1.5304rem; /* ~24.49px — base × 1.15⁴ */
+  --font-size-6: 2.0239rem; /* ~32.38px — base × 1.15⁶ */
+  --font-size-8: 2.6766rem; /* ~42.83px — base × 1.15⁸ */
+
+  /* Neutral greyscale, 6 steps */
+  --grey-0: #000000;
+  --grey-1: #a0a0a0;
+  --grey-2: #c6c6c6;
+  --grey-3: #d9d9d9;
+  --grey-4: #ebebeb;
+  --grey-5: #ffffff;
+
+  /* Brand primitive — not yet wired into any theme color token */
+  --brand-red: #e91e1a;
+
+  /* Theme — light (default) */
+  --color-bg: #faf9f6;
+  --color-text: var(--grey-0);
+  --color-text-muted: var(--grey-1);
+  --color-label: var(--grey-2);
+  --color-dot-inactive: var(--grey-3);
+  --color-placeholder: var(--grey-4);
+
+  /* Single source of truth for the site's breakpoints (sm/md/lg today, room for an xl tier later). Reference values only — CSS media queries can't consume custom properties, so site.css's @media rules must be kept numerically in sync with these by hand. */
+  --breakpoint-sm-max: 767px;
+  --breakpoint-md-min: 768px;
+  --breakpoint-md-max: 1023px;
+  --breakpoint-lg-min: 1024px;
+
+  /* Grid — sm (<768px) */
+  --grid-sm-max-width: var(--breakpoint-sm-max);
+  --grid-sm-columns: 6;
+  --grid-sm-margin: var(--space-3);
+  --grid-sm-gutter: var(--space-3);
+
+  /* Grid — md (768–1023px) */
+  --grid-md-min-width: var(--breakpoint-md-min);
+  --grid-md-max-width: var(--breakpoint-md-max);
+  --grid-md-columns: 12;
+  --grid-md-margin: var(--space-4);
+  --grid-md-gutter: var(--space-4);
+
+  /* Grid — lg (≥1024px) */
+  --grid-lg-min-width: var(--breakpoint-lg-min);
+  --grid-lg-columns: 18;
+  --grid-lg-margin: var(--space-4);
+  --grid-lg-gutter: var(--space-4);
+}
+
+/* Theme — dark: every step mirrored (n -> 5-n) across the same 6-step scale */
+html[data-theme="dark"] {
+  --color-bg: var(--grey-0);
+  --color-text: var(--grey-5);
+  --color-text-muted: var(--grey-1);
+  --color-label: var(--grey-3);
+  --color-dot-inactive: var(--grey-1);
+  --color-placeholder: var(--grey-1);
+}
