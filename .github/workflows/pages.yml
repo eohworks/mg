@@ -1,0 +1,67 @@
+name: Publish to GitHub Pages
+
+# Every branch is published to the gh-pages branch:
+#   main          -> the site root (the live site)
+#   any other     -> /<branch-name-with-slashes-as-dashes>/, marked noindex
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the branch being published
+        uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Check out gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: Copy the site into gh-pages
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          cd pages
+          if [ "$BRANCH" = "main" ]; then
+            # Replace the root, but keep the folders of other branches.
+            EXCL=()
+            for d in */; do
+              n="${d%/}"
+              [ -e "../src/$n" ] || EXCL+=(--exclude "/$n/")
+            done
+            rsync -a --delete --exclude '/.git/' --exclude '/.github/' --exclude '/.nojekyll' "${EXCL[@]}" ../src/ ./
+          else
+            DEST="$(echo "$BRANCH" | tr '/' '-')"
+            mkdir -p "$DEST"
+            rsync -a --delete --exclude '/.git/' --exclude '/.github/' ../src/ "$DEST/"
+            # Keep branch previews out of search results.
+            find "$DEST" -name '*.html' -print0 | xargs -0 sed -i 's|<head>|<head>\n  <meta name="robots" content="noindex, nofollow">|'
+          fi
+          touch .nojekyll
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -q -m "Publish ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
+            git push -q origin gh-pages
+          fi

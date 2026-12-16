@@ -474,3 +474,11 @@
     display: none;
   }
 }
+
+/* While the bag is open, every navbar is hidden (js/site.js sets is-bag-open). */
+body.is-bag-open .site__navbar,
+body.is-bag-open .site__navbar-tablet,
+body.is-bag-open .site__navbar-mobile {
+  opacity: 0;
+  pointer-events: none;
+}
