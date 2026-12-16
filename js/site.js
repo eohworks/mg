@@ -354,3 +354,21 @@
     }, { passive: true });
   }
 })();
+
+/* Hero logo: fades out as the page scrolls. It is fully visible at the top and
+   gone once the page has scrolled a quarter of the hero's height. */
+(function () {
+  var logo = document.querySelector(".site__hero-logo");
+  var hero = document.querySelector(".site__image");
+  if (!logo || !hero) return;
+
+  function updateHeroLogo() {
+    var fadeDistance = Math.max(hero.offsetHeight * 0.25, 1);
+    var progress = Math.min(Math.max(window.scrollY / fadeDistance, 0), 1);
+    logo.style.opacity = String(1 - progress);
+  }
+
+  window.addEventListener("scroll", updateHeroLogo, { passive: true });
+  window.addEventListener("resize", updateHeroLogo);
+  updateHeroLogo();
+})();

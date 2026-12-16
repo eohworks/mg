@@ -100,10 +100,6 @@ body {
   transition: border-color 0.3s ease;
 }
 
-.product:hover .product__media {
-  border-color: var(--grey-0);
-}
-
 .product__image {
   position: absolute;
   inset: 0;
