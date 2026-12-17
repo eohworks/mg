@@ -572,26 +572,39 @@ body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-op
   position: relative;
 }
 
+/* With a count showing, the bag button reserves room on its right for the
+   hexagon, so the hexagon's right edge sits on the bar's margin and the bag
+   icon moves left. */
+.site__wide-bag:has(.site__wide-bag-count:not([hidden])) {
+  padding-right: calc(var(--space-1) + 16px);
+}
+
+/* The count sits in a hexagon (Figma .bag-icon): 16 x 18px, 6px right of the
+   bag icon, black fill with the number in white. */
 .site__wide-bag-count {
   position: absolute;
   top: 50%;
-  left: 100%;
+  right: 0;
   transform: translateY(-50%);
-  margin-left: var(--space-0-667);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 18px;
+  box-sizing: border-box;
+  padding-top: 1px;
+  background: var(--grey-0);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   font-family: var(--font-base);
   font-size: var(--font-size--1);
   line-height: 1;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
   white-space: nowrap;
   color: var(--grey-5);
 }
 
 .site__wide-bag-count[hidden] {
   display: none;
-}
-
-body:is(.plp-page, .pdp-page) .site__wide-bag-count {
-  color: var(--grey-0);
 }
 
 .site__wide-brand {
