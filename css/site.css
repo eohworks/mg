@@ -384,7 +384,8 @@ body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wid
   height: 100vh;
 }
 
-.site-wide img {
+.site-wide img,
+.site-wide video {
   width: 100%;
   height: 100%;
   object-fit: cover;
