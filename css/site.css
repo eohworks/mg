@@ -108,10 +108,9 @@ body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wid
   width: auto;
   height: 24px;
   opacity: var(--hero-logo-progress, 0);
-  filter: brightness(0) invert(1);
 }
 
-/* Phone: the collapsed bar shows the same small white lockup, centred. */
+/* Phone: the collapsed bar shows the same small lockup, centred. */
 .site__wide-mobile-lockup {
   display: none;
 }
@@ -120,7 +119,7 @@ body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wid
 body:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wide-mobile-brand {
   position: absolute;
   left: 50%;
-  top: var(--space-3);
+  top: var(--space-4);
   transform: translateX(-50%);
   padding: 0;
   width: auto;
@@ -142,7 +141,6 @@ body:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wid
   width: auto;
   height: 24px;
   opacity: var(--hero-logo-progress, 0);
-  filter: brightness(0) invert(1);
 }
 
 body:not(.plp-page):not(.pdp-page) .site__menu-widget:not(.is-open) .site__wordmark-card {
@@ -156,6 +154,26 @@ body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wid
   position: absolute;
   top: var(--space-4);
   right: var(--space-4);
+}
+
+/* Home collapsed bars: the background fades to solid --color-bg with the hero
+   logo (--hero-logo-progress). Once the bar is past halfway (body.is-home-solid,
+   set by js/site.js) the icons turn black. */
+body:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open),
+body:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open),
+body:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) {
+  background: color-mix(in srgb, var(--color-bg) calc(var(--hero-logo-progress, 0) * 100%), transparent);
+}
+
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-toggle img,
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-search-toggle img,
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar:not(.is-open) .site__wide-bag-icon,
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-toggle img,
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-search-toggle img,
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-tablet:not(.is-open) .site__wide-bag-icon,
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wide-mobile-toggle img,
+body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-open) .site__wide-bag-icon {
+  filter: brightness(0);
 }
 
 @media (min-width: 768px) {
@@ -599,6 +617,13 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
   display: none;
 }
 
+/* Home: the menu open shows no logo on any breakpoint. */
+body:not(.plp-page):not(.pdp-page) .site__navbar.is-open .site__wide-wordmark,
+body:not(.plp-page):not(.pdp-page) .site__navbar-tablet.is-open .site__wide-wordmark,
+body:not(.plp-page):not(.pdp-page) .site__navbar-mobile.is-open .site__wide-mobile-wordmark {
+  display: none;
+}
+
 .site__wide-about-col {
   padding: 0;
   overflow: hidden;
@@ -897,6 +922,23 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
     display: none;
   }
 
+  /* Closed: the icon column is only as tall as its icon row, so the bar matches
+     the md and lg collapsed bars (72px) instead of the 1:1 square column. */
+  .site__navbar-mobile:not(.is-open) .site__wide-toggle-col {
+    aspect-ratio: auto;
+  }
+
+  .site__navbar-mobile:not(.is-open) {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .site__navbar-mobile:not(.is-open) .site__wide-mobile-toggle-row,
+  .site__navbar-mobile:not(.is-open) .site__wide-mobile-toggle,
+  .site__navbar-mobile:not(.is-open) .site__wide-search-toggle {
+    height: 24px;
+  }
+
   .site__wide-mobile-toggle-row {
     display: flex;
     align-items: flex-start;
@@ -908,7 +950,7 @@ body:is(.plp-page, .pdp-page) .site__wide-bag-count {
      the same inset as the menu icon (the bar's own padding). */
   .site__navbar-mobile:not(.is-open) .site__wide-mobile-toggle-row .site__wide-bag {
     position: absolute;
-    top: var(--space-3);
+    top: var(--space-4);
     right: var(--space-3);
     margin-left: 0;
   }
