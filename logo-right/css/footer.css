@@ -61,13 +61,15 @@
   gap: var(--space-3);
 }
 
+/* Phone: one row. COUNTRY left, the symbol centred, the copyright right. The
+   outer columns are equal (1fr) so the symbol sits on the centre line. */
 .site-footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-6) 0;
-  padding: 0 var(--space-4) var(--space-4);
+  column-gap: 0;
+  padding: var(--space-4) var(--space-4);
+  background: var(--brand-red);
 }
 
 .site-footer__country,
@@ -81,29 +83,22 @@
   color: var(--color-text);
 }
 
-.site-footer__country {
-  order: 1;
-}
-
 .site-footer__copyright {
-  order: 2;
   text-align: right;
 }
 
 .site-footer__brand {
-  order: 3;
-  flex-basis: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 100%;
+  min-width: 0;
 }
 
+/* MG symbol: 48px high at every breakpoint, width follows its proportions. */
 .site-footer__brand-logo {
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 273 / 48;
+  width: auto;
+  height: 48px;
 }
 
 @media (min-width: 768px) {
@@ -129,11 +124,6 @@
   .site-footer__newsletter {
     flex: 1 1 0;
     min-width: 0;
-  }
-
-  .site-footer__brand-logo {
-    width: auto;
-    height: 48px;
   }
 
   .site-footer__bottom {
