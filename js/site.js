@@ -370,6 +370,8 @@
     logo.style.opacity = String(1 - progress);
     // The navbar lockup fades in as this one fades out (css/site.css).
     document.body.style.setProperty("--hero-logo-progress", String(progress));
+    // Home navbar icons turn black once the bar is past halfway (css/site.css).
+    document.body.classList.toggle("is-home-solid", progress >= 0.5);
   }
 
   window.addEventListener("scroll", updateHeroLogo, { passive: true });
