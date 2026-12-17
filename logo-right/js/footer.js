@@ -18,10 +18,10 @@
   if (!options.length) return;
 
   function apply(name) {
-    if (name === "roman") {
-      document.documentElement.setAttribute("data-typeface", "roman");
-    } else {
+    if (name === "jenson") {
       document.documentElement.removeAttribute("data-typeface");
+    } else {
+      document.documentElement.setAttribute("data-typeface", name);
     }
     options.forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-typeface-option") === name ? "true" : "false");
