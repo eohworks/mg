@@ -458,11 +458,15 @@ body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-op
     aspect-ratio: 1 / 1.15;
   }
 
-  /* Let the 1.15 box set the height; the image fills it rather than setting it. */
+  /* Let the 1.15 box set the height; the image fills it rather than setting it.
+     Bleed 1px top and bottom so fractional box edges don't show hairline seams. */
   .site-duo__image > a,
   .site-wide__image > a {
     position: absolute;
-    inset: 0;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 2px);
   }
 
   .site-duo__image img,
