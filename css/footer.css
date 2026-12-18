@@ -1,8 +1,8 @@
 .site-footer {
   width: 100%;
   box-sizing: border-box;
-  padding-top: 144px;
-  background: var(--color-bg);
+  padding-top: 0;
+  background: var(--brand-red);
 }
 
 .site-footer__links {
@@ -52,7 +52,7 @@
   line-height: 20px;
   letter-spacing: 0.84px;
   text-align: left;
-  color: var(--color-text-muted);
+  color: #000;
 }
 
 .site-footer__newsletter {
@@ -87,18 +87,20 @@
   text-align: right;
 }
 
+/* MG symbol sits above the menu lists, centred horizontally and aligned to the
+   bottom of its 240px container. */
 .site-footer__brand {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  height: 240px;
   min-width: 0;
 }
 
-/* MG symbol: 48px high at every breakpoint, width follows its proportions. */
 .site-footer__brand-logo {
   display: block;
   width: auto;
-  height: 48px;
+  height: 160px;
 }
 
 @media (min-width: 768px) {
@@ -136,13 +138,6 @@
   .site-footer__country {
     grid-column: 1;
     order: initial;
-  }
-
-  .site-footer__brand {
-    grid-column: 2;
-    order: initial;
-    flex-basis: auto;
-    min-width: 0;
   }
 
   .site-footer__copyright {
@@ -239,4 +234,15 @@
 
 .site-footer__typeface[aria-pressed="true"] {
   text-decoration: underline;
+}
+
+/* Subscribe block inside the footer takes the same red as the footer. */
+.site-footer .signup {
+  background: var(--brand-red);
+}
+
+/* Email field in the footer: black text and placeholder on the red. */
+.site-footer .signup__input,
+.site-footer .signup__input::placeholder {
+  color: #000;
 }
