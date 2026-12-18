@@ -52,7 +52,7 @@
   line-height: 20px;
   letter-spacing: 0.84px;
   text-align: left;
-  color: #000;
+  color: var(--color-text);
 }
 
 .site-footer__newsletter {
@@ -241,8 +241,8 @@
   background: var(--brand-red);
 }
 
-/* Email field in the footer: black text and placeholder on the red. */
+/* Email field in the footer: footer text colour on the red. */
 .site-footer .signup__input,
 .site-footer .signup__input::placeholder {
-  color: #000;
+  color: var(--color-text);
 }
