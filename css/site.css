@@ -476,6 +476,17 @@ body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-op
     inset: 0;
   }
 
+  /* iOS Safari draws a light edge around inline video. Clip the link and scale
+     the video 2% so its own edges sit outside the visible area. */
+  .site-duo__image > a,
+  .site-wide__image > a {
+    overflow: hidden;
+  }
+
+  .site-duo__video {
+    transform: scale(1.02);
+  }
+
   .site__menu-widget {
     width: 174px;
   }
