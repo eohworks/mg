@@ -433,25 +433,43 @@ body.is-home-solid:not(.plp-page):not(.pdp-page) .site__navbar-mobile:not(.is-op
 
 @media (max-width: 767px) {
 
+  /* Images below the hero: cropped to 1 : 1.15 (width : height, taller than wide), independent of viewport height. */
   .site-duo {
     flex-direction: column;
+    height: auto;
   }
 
   .site-duo__image {
     flex: none;
     width: 100%;
-    height: 50vh;
+    height: auto;
+    aspect-ratio: 1 / 1.15;
   }
 
   .site-wide {
     flex-direction: column;
-    height: 100vh;
+    height: auto;
   }
 
   .site-wide__image {
     flex: none;
     width: 100%;
-    height: 50vh;
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+  }
+
+  /* Let the 1.15 box set the height; the image fills it rather than setting it. */
+  .site-duo__image > a,
+  .site-wide__image > a {
+    position: absolute;
+    inset: 0;
+  }
+
+  .site-duo__image img,
+  .site-duo__image video,
+  .site-wide__image img {
+    position: absolute;
+    inset: 0;
   }
 
   .site__menu-widget {
