@@ -378,3 +378,42 @@
   window.addEventListener("resize", updateHeroLogo);
   updateHeroLogo();
 })();
+
+/* Home videos: make sure they autoplay. Muted + playsinline are set in the
+   markup; this also sets the muted property, retries play() when the video is
+   scrolled into view, and retries on the first touch if the browser blocked it
+   (iOS Low Power Mode and some Safari settings do). */
+(function () {
+  var videos = document.querySelectorAll("video[autoplay]");
+  if (!videos.length) return;
+
+  videos.forEach(function (video) {
+    video.muted = true;
+    video.setAttribute("playsinline", "");
+
+    var tryPlay = function () {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+
+    tryPlay();
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) tryPlay();
+          else video.pause();
+        });
+      }, { threshold: 0.25 });
+      observer.observe(video);
+    }
+
+    var resume = function () {
+      tryPlay();
+      document.removeEventListener("touchstart", resume);
+      document.removeEventListener("click", resume);
+    };
+    document.addEventListener("touchstart", resume, { passive: true });
+    document.addEventListener("click", resume);
+  });
+})();
