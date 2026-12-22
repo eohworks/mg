@@ -127,3 +127,21 @@
 .product-details__panel[hidden] {
   display: none;
 }
+
+/* Subtle reveal: fade in while sliding up 4px. Driven by js/product-details.js. */
+.product-details__panel {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.product-details__panel.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-details__panel {
+    transition: none;
+  }
+}
