@@ -38,7 +38,7 @@
   z-index: 1;
   margin: 0;
   font-weight: 400;
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-2);
   letter-spacing: 0.03em;
   color: var(--grey-5);
   pointer-events: none;
