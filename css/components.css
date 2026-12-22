@@ -1,13 +1,13 @@
 /* Typeface switch. --font-base is the single source for body text.
    Default: Adobe Jenson Pro. Set data-typeface on <html> to switch every
-   component that reads --font-base: "optima" (Optima LT Pro) or "acumin"
+   component that reads --font-base: "faculty" (Faculty Glyphic) or "acumin"
    (Acumin Pro). Both are in Typekit kit pdy4ucr. */
 :root {
   --font-base: "adobe-jenson-pro", serif;
 }
 
-:root[data-typeface="optima"] {
-  --font-base: "optima-lt-pro", sans-serif;
+:root[data-typeface="faculty"] {
+  --font-base: "faculty-glyphic", sans-serif;
 }
 
 :root[data-typeface="acumin"] {
